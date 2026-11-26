@@ -99,6 +99,11 @@
       landingPlatformMobile: 'Mobile',
       landingPlatformsNote: 'No installation required to get started — sign in from any device with a browser, or install the mobile app for on-the-go access.',
 
+      landingDownloadTitle: 'Get My Church on Your Phone',
+      landingDownloadBody: 'Record attendance, look up people, and keep up with your church from anywhere. Download the Android app on Google\u00A0Play.',
+      landingDownloadBadgeAlt: 'Get it on Google Play',
+      landingDownloadBadgeSrc: 'assets/images/google-play-badge-en.png',
+
       landingContactTitle: 'Contact us',
       landingContactSubtitle: "Have a question before you sign up? We're happy to help.",
       landingContactPhone: 'Phone',
@@ -195,6 +200,11 @@ landingHowNumber5: '٠٥',
       landingContactPhonenumber: '٠١٢٧٣٠٣٦٤٦٤',
       landingPlatformsNote: 'لا حاجة لأي تثبيت للبدء — سجّل الدخول من أي جهاز عبر المتصفح، أو ثبّت تطبيق الجوال للوصول أثناء التنقل.',
 
+      landingDownloadTitle: 'حمّل كنيستي على هاتفك',
+      landingDownloadBody: 'سجّل الحضور، وابحث عن الأفراد، وتابع كنيستك من أي مكان. نزّل تطبيق أندرويد من Google\u00A0Play.',
+      landingDownloadBadgeAlt: 'احصل عليه من Google Play',
+      landingDownloadBadgeSrc: 'assets/images/google-play-badge-ar.png',
+
       landingContactTitle: 'تواصل معنا',
       landingContactSubtitle: 'لديك سؤال قبل التسجيل؟ يسعدنا مساعدتك.',
       landingContactPhone: 'الهاتف',
@@ -230,6 +240,17 @@ landingHowNumber5: '٠٥',
   function applyTranslations() {
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       el.textContent = t(el.getAttribute('data-i18n'));
+    });
+
+    document.querySelectorAll('[data-i18n-alt]').forEach(function (el) {
+      el.alt = t(el.getAttribute('data-i18n-alt'));
+    });
+
+    document.querySelectorAll('[data-i18n-src]').forEach(function (el) {
+      var nextSrc = t(el.getAttribute('data-i18n-src'));
+      if (el.getAttribute('src') !== nextSrc) {
+        el.setAttribute('src', nextSrc);
+      }
     });
 
     root.lang = state.lang;
