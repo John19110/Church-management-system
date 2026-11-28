@@ -105,8 +105,6 @@ namespace Church.BLL.Application.Servants
 
             if (command.BirthDate.HasValue)
                 servant.BirthDate = command.BirthDate;
-            if (command.JoiningDate.HasValue)
-                servant.JoiningDate = command.JoiningDate;
             if (command.ImageFileName != null)
                 servant.ImageFileName = command.ImageFileName;
             if (command.ImageUrl != null)
@@ -244,7 +242,6 @@ namespace Church.BLL.Application.Servants
                 PhoneNumber = servant.PhoneNumber,
                 ImageUrl = ResolveServantImageUrl(servant.ImageUrl, servant.ImageFileName),
                 BirthDate = servant.BirthDate,
-                JoiningDate = servant.JoiningDate,
                 SpiritualBirthDate = null,
                 Church = servant.Church == null
                     ? null

@@ -19,7 +19,6 @@ namespace Church.API.Mapping
             return new ServantUpdateDTO
             {
                 Name = form.Name,
-                JoiningDate = form.JoiningDate,
                 BirthDate = form.BirthDate,
                 PhoneNumber = form.PhoneNumber,
             //    Classrooms = form.Classrooms,

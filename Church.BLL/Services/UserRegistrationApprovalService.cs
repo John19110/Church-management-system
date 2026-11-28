@@ -189,7 +189,6 @@ namespace Church.BLL.Services
                     Name = user.UserName ?? string.Empty,
                     PhoneNumber = user.PhoneNumber ?? string.Empty,
                     BirthDate = user.BirthDate,
-                    JoiningDate = user.JoiningDate ?? user.BirthDate,
                     ChurchId = churchId,
                     MeetingId = assignedMeetingId,
                     ImageFileName = user.ImageFileName,

@@ -233,7 +233,6 @@ namespace Church.API.Controllers
                 Name = form.Name,
                 PhoneNumber = form.PhoneNumber,
                 BirthDate = form.BirthDate,
-                JoiningDate = form.JoiningDate,
             };
 
             if (form.Image is not null && form.Image.Length > 0)

@@ -33,7 +33,9 @@ EdgeInsets appFieldScrollPadding(BuildContext context) {
 EdgeInsets appFormPadding(
   BuildContext context, {
   EdgeInsets base = const EdgeInsets.all(AppSpacing.page),
-  double extraBottom = AppSpacing.xl,
+  // Extra slack so the last fields can scroll fully above the IME after the
+  // scaffold has already consumed viewInsets (inset often reads as 0 here).
+  double extraBottom = AppSpacing.xxxl + AppSpacing.xl,
 }) {
   final keyboardInset = MediaQuery.viewInsetsOf(context).bottom;
   return base.copyWith(bottom: base.bottom + keyboardInset + extraBottom);
@@ -106,31 +108,33 @@ class AppFormScrollView extends StatelessWidget {
     final resolvedPadding = _resolveFormPadding(context, padding);
 
     return AppKeyboardDismiss(
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          final minBodyHeight =
-              (constraints.maxHeight - resolvedPadding.vertical)
-                  .clamp(0.0, double.infinity)
-                  .toDouble();
+      child: _KeyboardAwareFocusScroller(
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final minBodyHeight =
+                (constraints.maxHeight - resolvedPadding.vertical)
+                    .clamp(0.0, double.infinity)
+                    .toDouble();
 
-          return SingleChildScrollView(
-            controller: controller,
-            primary: controller == null ? primary : false,
-            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-            padding: resolvedPadding,
-            child: ConstrainedBox(
-              constraints: BoxConstraints(
-                minWidth: constraints.hasBoundedWidth
-                    ? constraints.maxWidth
-                    : 0,
-                minHeight: constraints.hasBoundedHeight ? minBodyHeight : 0,
+            return SingleChildScrollView(
+              controller: controller,
+              primary: controller == null ? primary : false,
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+              padding: resolvedPadding,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  minWidth: constraints.hasBoundedWidth
+                      ? constraints.maxWidth
+                      : 0,
+                  minHeight: constraints.hasBoundedHeight ? minBodyHeight : 0,
+                ),
+                child: crossAxisAlignment == CrossAxisAlignment.stretch
+                    ? child
+                    : Align(alignment: Alignment.topCenter, child: child),
               ),
-              child: crossAxisAlignment == CrossAxisAlignment.stretch
-                  ? child
-                  : Align(alignment: Alignment.topCenter, child: child),
-            ),
-          );
-        },
+            );
+          },
+        ),
       ),
     );
   }
@@ -162,16 +166,78 @@ class AppFormListView extends StatelessWidget {
     final resolvedPadding = _resolveFormPadding(context, padding);
 
     return AppKeyboardDismiss(
-      child: ListView(
-        controller: controller,
-        shrinkWrap: shrinkWrap,
-        physics: physics,
-        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-        padding: resolvedPadding,
-        children: children,
+      child: _KeyboardAwareFocusScroller(
+        child: ListView(
+          controller: controller,
+          shrinkWrap: shrinkWrap,
+          physics: physics,
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+          padding: resolvedPadding,
+          children: children,
+        ),
       ),
     );
   }
+}
+
+/// Re-scrolls the focused field into view when focus or keyboard metrics change.
+///
+/// [TextField] already calls [Scrollable.ensureVisible] on focus, but that often
+/// runs before the IME resize animation finishes — leaving the caret under the
+/// keyboard. Listening to focus + metrics and ensuring visibility after the
+/// next frame fixes Member / Servant / Stock / Register forms consistently.
+class _KeyboardAwareFocusScroller extends StatefulWidget {
+  final Widget child;
+
+  const _KeyboardAwareFocusScroller({required this.child});
+
+  @override
+  State<_KeyboardAwareFocusScroller> createState() =>
+      _KeyboardAwareFocusScrollerState();
+}
+
+class _KeyboardAwareFocusScrollerState extends State<_KeyboardAwareFocusScroller>
+    with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    FocusManager.instance.addListener(_scheduleEnsureVisible);
+  }
+
+  @override
+  void dispose() {
+    FocusManager.instance.removeListener(_scheduleEnsureVisible);
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeMetrics() => _scheduleEnsureVisible();
+
+  void _scheduleEnsureVisible() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final focusContext = FocusManager.instance.primaryFocus?.context;
+      if (focusContext == null) return;
+      // Only scroll when this subtree owns the focused node.
+      if (focusContext.findAncestorStateOfType<
+              _KeyboardAwareFocusScrollerState>() !=
+          this) {
+        return;
+      }
+      Scrollable.ensureVisible(
+        focusContext,
+        duration: const Duration(milliseconds: 200),
+        curve: Curves.easeOut,
+        alignment: 0.15,
+        alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+      );
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }
 
 /// Scrollable dialog/sheet body that stays above the soft keyboard.

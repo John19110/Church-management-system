@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
+import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../error/app_exception.dart';
@@ -35,11 +36,47 @@ class PickedImage {
 }
 
 /// Opens the gallery picker. Returns `null` when the user cancels.
+///
+/// Does not request camera permission.
 Future<PickedImage?> pickImageFromGallery({int imageQuality = 80}) async {
   final picked = await ImagePicker().pickImage(
     source: ImageSource.gallery,
     imageQuality: imageQuality,
   );
+  return _pickedImageFromXFile(picked);
+}
+
+/// Opens the device camera. Returns `null` when the user cancels.
+///
+/// Call [ensureCameraPermission] first on mobile. Does not request gallery access.
+Future<PickedImage?> pickImageFromCamera({int imageQuality = 80}) async {
+  try {
+    final picked = await ImagePicker().pickImage(
+      source: ImageSource.camera,
+      imageQuality: imageQuality,
+    );
+    return _pickedImageFromXFile(picked);
+  } on PlatformException catch (e) {
+    if (kDebugMode) {
+      debugPrint('pickImageFromCamera: ${e.code} ${e.message}');
+    }
+    switch (e.code) {
+      case 'camera_unavailable':
+        throw const AppException('camera_unavailable');
+      case 'camera_access_denied':
+      case 'camera_access_denied_without_prompt':
+        throw const AppException('camera_access_denied');
+      default:
+        throw AppException(
+          e.message?.trim().isNotEmpty == true
+              ? e.message!.trim()
+              : 'camera_capture_failed',
+        );
+    }
+  }
+}
+
+Future<PickedImage?> _pickedImageFromXFile(XFile? picked) async {
   if (picked == null) return null;
 
   final bytes = await picked.readAsBytes();

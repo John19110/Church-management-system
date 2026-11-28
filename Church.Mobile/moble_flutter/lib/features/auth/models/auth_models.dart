@@ -46,7 +46,6 @@ class RegisterServantDto {
   final String meetingPublicId;
   final PickedImage? image;
   final String? birthDate;
-  final String? joiningDate;
   final List<int>? classroomsIds;
   final String? preferredLanguage;
 
@@ -62,7 +61,6 @@ class RegisterServantDto {
     this.meetingPublicId = '',
     this.image,
     this.birthDate,
-    this.joiningDate,
     this.classroomsIds,
     this.preferredLanguage,
   });
@@ -76,7 +74,6 @@ class RegisterChurchSuperAdminDto {
   final String churchName;
   final PickedImage? image;
   final String? birthDate;
-  final String? joiningDate;
   final String? supportedLanguages;
   final String? defaultLanguage;
   final String? preferredLanguage;
@@ -89,7 +86,6 @@ class RegisterChurchSuperAdminDto {
     required this.churchName,
     this.image,
     this.birthDate,
-    this.joiningDate,
     this.supportedLanguages,
     this.defaultLanguage,
     this.preferredLanguage,
@@ -108,7 +104,6 @@ class RegisterMeetingAdminDto {
   final bool hasClassrooms;
   final PickedImage? image;
   final String? birthDate;
-  final String? joiningDate;
   final String? supportedLanguages;
   final String? defaultLanguage;
   final String? preferredLanguage;
@@ -125,7 +120,6 @@ class RegisterMeetingAdminDto {
     this.hasClassrooms = true,
     this.image,
     this.birthDate,
-    this.joiningDate,
     this.supportedLanguages,
     this.defaultLanguage,
     this.preferredLanguage,

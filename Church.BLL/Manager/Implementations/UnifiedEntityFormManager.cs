@@ -554,7 +554,6 @@ namespace Church.BLL.Manager.Implementations
                 ["name"] = s.Name,
                 ["phoneNumber"] = s.PhoneNumber,
                 ["birthDate"] = s.BirthDate?.ToString("yyyy-MM-dd"),
-                ["joiningDate"] = s.JoiningDate?.ToString("yyyy-MM-dd"),
                 ["classroomId"] = s.ClassroomServants?.Count > 0
                     ? string.Join(",", s.ClassroomServants.Select(cs => cs.ClassroomId).OrderBy(id => id))
                     : null,
@@ -697,7 +696,6 @@ namespace Church.BLL.Manager.Implementations
             if (values.TryGetValue("name", out var v)) update.Name = v;
             if (values.TryGetValue("phoneNumber", out v)) update.PhoneNumber = v;
             if (values.TryGetValue("birthDate", out v)) update.BirthDate = EntityFormValueSerializer.ParseDate(v);
-            if (values.TryGetValue("joiningDate", out v)) update.JoiningDate = EntityFormValueSerializer.ParseDate(v);
             if (values.TryGetValue("classroomId", out v)) update.ClassroomId = EntityFormValueSerializer.ParseInt(v);
 
             await _servantManager.UpdateAsync(update);

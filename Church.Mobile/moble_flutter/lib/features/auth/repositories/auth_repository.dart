@@ -54,7 +54,6 @@ class AuthRepository {
         if (dto.meetingPublicId.isNotEmpty)
           'MeetingPublicId': dto.meetingPublicId,
         if (dto.birthDate != null) 'BirthDate': dto.birthDate,
-        if (dto.joiningDate != null) 'JoiningDate': dto.joiningDate,
         if (dto.image != null) 'Image': dto.image!.toMultipartFile(),
         if (dto.classroomsIds != null)
           for (var i = 0; i < dto.classroomsIds!.length; i++)
@@ -86,7 +85,6 @@ class AuthRepository {
         'ConfirmPassword': dto.confirmPassword,
         'ChurchName': dto.churchName,
         if (dto.birthDate != null) 'BirthDate': dto.birthDate,
-        if (dto.joiningDate != null) 'JoiningDate': dto.joiningDate,
         if (dto.image != null) 'Image': dto.image!.toMultipartFile(),
         if (dto.supportedLanguages != null)
           'SupportedLanguages': dto.supportedLanguages,
@@ -123,7 +121,6 @@ class AuthRepository {
         'dayOfWeek': dto.dayOfWeek,
         'HasClassrooms': dto.hasClassrooms.toString(),
         if (dto.birthDate != null) 'BirthDate': dto.birthDate,
-        if (dto.joiningDate != null) 'JoiningDate': dto.joiningDate,
         if (dto.image != null) 'Image': dto.image!.toMultipartFile(),
         if (dto.supportedLanguages != null)
           'SupportedLanguages': dto.supportedLanguages,

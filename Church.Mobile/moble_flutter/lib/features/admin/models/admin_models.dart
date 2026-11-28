@@ -24,12 +24,10 @@ class AdminAddServantDto {
   final String password;
   final String confirmPassword;
   final String? birthDate;
-  final String? joiningDate;
   final List<int>? classroomsIds;
 
   // Servant profile fields (ServantAddDTO)
   final String? servantBirthDate;
-  final String? servantJoiningDate;
 
   const AdminAddServantDto({
     required this.accountName,
@@ -37,9 +35,7 @@ class AdminAddServantDto {
     required this.password,
     required this.confirmPassword,
     this.birthDate,
-    this.joiningDate,
     this.classroomsIds,
     this.servantBirthDate,
-    this.servantJoiningDate,
   });
 }

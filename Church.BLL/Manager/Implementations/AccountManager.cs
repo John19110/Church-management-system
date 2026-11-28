@@ -214,7 +214,6 @@ namespace Church.BLL.Manager.Implementations
                     PhoneNumber = phoneNumber,
                     ChurchId = church.Id,
                     BirthDate = dto.BirthDate,
-                    JoiningDate = dto.BirthDate
                 };
 
                 church.Pastor = servant;
@@ -330,7 +329,6 @@ namespace Church.BLL.Manager.Implementations
                     Name = registerMeetingAdminDTO.Name,
                     PhoneNumber = meetingPhone,
                     BirthDate = registerMeetingAdminDTO.BirthDate,
-                    JoiningDate = registerMeetingAdminDTO.JoiningDate,
                     ChurchId = church.Id,
                     MeetingId = meeting.Id
                 };
@@ -553,7 +551,6 @@ namespace Church.BLL.Manager.Implementations
                     ImageUrl = imageUrl,
                     ImageFileName = imageFileName,
                     BirthDate = registerDto.BirthDate,
-                    JoiningDate = registerDto.JoiningDate ?? registerDto.BirthDate,
                     // Pending users are NOT yet attached to a church/meeting; that happens on approval.
                     ChurchId = isApproved ? churchId : null,
                     MeetingId = isApproved ? meetingId : null,
@@ -582,7 +579,6 @@ namespace Church.BLL.Manager.Implementations
                     Name = registerDto.Name,
                     PhoneNumber = servantPhone,
                     BirthDate = registerDto.BirthDate,
-                    JoiningDate = registerDto.JoiningDate ?? registerDto.BirthDate,
                     ChurchId = churchId,
                     MeetingId = meetingId,
                     ImageFileName = imageFileName,

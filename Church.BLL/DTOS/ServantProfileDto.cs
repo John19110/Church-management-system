@@ -7,7 +7,6 @@ namespace Church.BLL.DTOS
         public string? PhoneNumber { get; set; }
         public string? ImageUrl { get; set; }
         public DateOnly? BirthDate { get; set; }
-        public DateOnly? JoiningDate { get; set; }
         public DateOnly? SpiritualBirthDate { get; set; }
         public ServantProfileChurchDto? Church { get; set; }
         public ServantProfileMeetingDto? Meeting { get; set; }
@@ -44,7 +43,6 @@ namespace Church.BLL.DTOS
         public string? Name { get; set; }
         public string? PhoneNumber { get; set; }
         public DateOnly? BirthDate { get; set; }
-        public DateOnly? JoiningDate { get; set; }
         public int? ChurchId { get; set; }
         public int? MeetingId { get; set; }
         public string? ImageFileName { get; set; }

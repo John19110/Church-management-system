@@ -24,7 +24,6 @@ namespace Church.API.Infrastructure.Database
             EnsureColumn(db, logger, table, "ImageUrl", "nvarchar(512) NULL");
             EnsureColumn(db, logger, table, "ImageFileName", "nvarchar(512) NULL");
             EnsureColumn(db, logger, table, "BirthDate", "date NULL");
-            EnsureColumn(db, logger, table, "JoiningDate", "date NULL");
 
             // Backfill: existing approved accounts become Approved; everything else stays Pending(0).
             if (ColumnExists(db, table, "RegistrationStatus") && ColumnExists(db, table, "IsApproved"))

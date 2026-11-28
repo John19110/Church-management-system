@@ -57,9 +57,6 @@ namespace Church.DAL.Models
         /// <summary>Birth date captured at registration (transferred to the Servant on approval).</summary>
         public DateOnly? BirthDate { get; set; }
 
-        /// <summary>Joining date captured at registration (transferred to the Servant on approval).</summary>
-        public DateOnly? JoiningDate { get; set; }
-
         /// <summary>Super Admin user id who approved/rejected this registration.</summary>
         public string? ApprovedByUserId { get; set; }
 

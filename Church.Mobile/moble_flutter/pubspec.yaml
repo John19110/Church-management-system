@@ -3,7 +3,7 @@ description: Church Management System — Flutter mobile client.
 
 publish_to: "none"
 
-version: 1.0.1+11
+version: 1.0.1+12
 
 environment:
   # Aligned with path_provider 2.1.6 (requires Dart ^3.10 / Flutter >=3.38).
@@ -22,6 +22,8 @@ dependencies:
   # Direct deps so we can enable Android Photo Picker (Play photo/video policy).
   image_picker_android: ^0.8.13+17
   image_picker_platform_interface: ^2.11.1
+  # Runtime camera permission + open-settings for permanently denied.
+  permission_handler: ^12.0.1
 
   # Navigation
   go_router: ^17.3.0

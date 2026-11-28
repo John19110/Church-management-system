@@ -4,6 +4,10 @@
 <dict>
 	<key>NSContactsUsageDescription</key>
 	<string>My Church needs access to your contacts only when you choose "Select from Contacts" to fill a member phone number. Contacts are not stored or uploaded.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>My Church needs camera access only when you choose "Take Photo" to set a profile or stock item image.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>My Church needs photo library access only when you choose an existing image for a profile or stock item.</string>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>

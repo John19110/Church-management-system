@@ -25,7 +25,6 @@ namespace Church.BLL.DTOS.AccountDtos
         public string ChurchName { get; set; } = string.Empty;
 
         public DateOnly? BirthDate { get; set; }
-        public DateOnly? JoiningDate { get; set; }
 
         /// <summary>Comma-separated church languages, e.g. <c>en,ar</c>.</summary>
         public string? SupportedLanguages { get; set; }

@@ -14,7 +14,6 @@ namespace Church.BLL.DTOS
 
 
         public IFormFile? Image { get; set; }   // ✅ correct way
-        public DateOnly? JoiningDate { get; set; }
         public DateOnly? BirthDate { get; set; }
         public List<int> classroomsIds { get; set; }
 

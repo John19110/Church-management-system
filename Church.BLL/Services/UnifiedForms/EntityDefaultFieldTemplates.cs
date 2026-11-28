@@ -42,10 +42,9 @@ namespace Church.BLL.Services.UnifiedForms
                     new("name", "Name", CustomFieldDataType.Text, 10, IsRequired: true, IsCritical: true),
                     new("phoneNumber", "Phone Number", CustomFieldDataType.Text, 20),
                     new("birthDate", "Birth Date", CustomFieldDataType.Date, 30),
-                    new("joiningDate", "Joining Date", CustomFieldDataType.Date, 40),
-                    new("classroomId", "Classroom", CustomFieldDataType.SingleSelect, 50,
+                    new("classroomId", "Classroom", CustomFieldDataType.SingleSelect, 40,
                         LookupEndpoint: "/api/classrooms/select"),
-                    new("imageUrl", "Photo", CustomFieldDataType.Text, 60, IsHidden: true, HideInCreate: true),
+                    new("imageUrl", "Photo", CustomFieldDataType.Text, 50, IsHidden: true, HideInCreate: true),
                 },
                 [CustomFieldEntityNames.Member] = new List<Template>
                 {

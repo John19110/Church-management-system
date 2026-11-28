@@ -11,6 +11,8 @@ import '../../../shared/widgets/common_widgets.dart';
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/error/app_exception.dart';
 import '../../../core/media/picked_image.dart';
+import '../../unified_form/widgets/unified_entity_photo_picker.dart'
+    show pickUnifiedEntityPhoto;
 import '../../../core/notifications/notification_service.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/app_colors.dart';
@@ -86,7 +88,6 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
 
   // Optional controllers
   final _birthController = TextEditingController();
-  final _joiningController = TextEditingController();
 
   PickedImage? _image;
   _RegisterType _selectedType = _RegisterType.servant;
@@ -156,7 +157,6 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     _meetingNameController.dispose();
     _weeklyAppointmentController.dispose();
     _birthController.dispose();
-    _joiningController.dispose();
     super.dispose();
   }
 
@@ -320,18 +320,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
   }
 
   Future<void> _pickImage() async {
-    try {
-      final image = await pickImageFromGallery();
-      if (image != null && mounted) setState(() => _image = image);
-    } catch (e, st) {
-      debugPrint('RegisterScreen._pickImage: $e\n$st');
-      if (mounted) {
-        showErrorSnackbar(
-          context,
-          userFriendlyMessage(e, AppLocalizations.of(context)),
-        );
-      }
-    }
+    final image = await pickUnifiedEntityPhoto(context);
+    if (image != null && mounted) setState(() => _image = image);
   }
 
   Future<void> _register() async {
@@ -386,7 +376,6 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
               requestedRole: _requestedRole,
               meetingAdminPhoneNumber: meetingAdminPhone,
               birthDate: _birthController.text.trim().nullIfEmpty,
-              joiningDate: _joiningController.text.trim().nullIfEmpty,
               image: _image,
               preferredLanguage: _preferredLanguage,
             ),
@@ -405,7 +394,6 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
               confirmPassword: _confirmPasswordController.text,
               churchName: _churchNameController.text.trim(),
               birthDate: _birthController.text.trim().nullIfEmpty,
-              joiningDate: _joiningController.text.trim().nullIfEmpty,
               image: _image,
               preferredLanguage: _preferredLanguage,
             ),
@@ -426,7 +414,6 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
               dayOfWeek: _selectedMeetingDay,
               hasClassrooms: _hasClassrooms,
               birthDate: _birthController.text.trim().nullIfEmpty,
-              joiningDate: _joiningController.text.trim().nullIfEmpty,
               image: _image,
               preferredLanguage: _preferredLanguage,
             ),
@@ -705,11 +692,6 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 AppDateField(
                   controller: _birthController,
                   label: l10n.birthDate,
-                ),
-                const SizedBox(height: AppSpacing.md),
-                AppDateField(
-                  controller: _joiningController,
-                  label: l10n.joiningDate,
                 ),
                 const SizedBox(height: AppSpacing.md),
 

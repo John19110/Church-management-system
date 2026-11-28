@@ -38,6 +38,8 @@ class _StockListScreenState extends ConsumerState<StockListScreen> {
 
   Future<void> _changeAmount(StockItemDto item, int delta) async {
     if (_pendingIds.contains(item.id)) return;
+    // Stock list only decreases quantity; reject non-negative deltas and floors at 0.
+    if (delta >= 0) return;
 
     final current = _displayAmount(item);
     final next = current + delta;
@@ -52,9 +54,7 @@ class _StockListScreenState extends ConsumerState<StockListScreen> {
     final repo = ref.read(stockItemRepositoryProvider);
 
     try {
-      final result = delta > 0
-          ? await repo.increase(item.id)
-          : await repo.decrease(item.id);
+      final result = await repo.decrease(item.id);
       if (!mounted) return;
       setState(() {
         _optimisticAmounts[item.id] = result.amount;
@@ -251,8 +251,6 @@ class _StockListScreenState extends ConsumerState<StockListScreen> {
                                     enabled: canManage,
                                     onDecrease: () =>
                                         _changeAmount(item, -1),
-                                    onIncrease: () =>
-                                        _changeAmount(item, 1),
                                   ),
                                   if (canManage)
                                     IconButton(
@@ -285,20 +283,17 @@ class _AmountStepper extends StatelessWidget {
   final bool busy;
   final bool enabled;
   final void Function() onDecrease;
-  final void Function() onIncrease;
 
   const _AmountStepper({
     required this.amount,
     required this.busy,
     required this.enabled,
     required this.onDecrease,
-    required this.onIncrease,
   });
 
   @override
   Widget build(BuildContext context) {
     final canDecrease = enabled && !busy && amount > 0;
-    final canIncrease = enabled && !busy;
 
     return Row(
       mainAxisSize: MainAxisSize.min,
@@ -326,14 +321,6 @@ class _AmountStepper extends StatelessWidget {
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
-        ),
-        IconButton.filledTonal(
-          onPressed: canIncrease ? onIncrease : null,
-          icon: const Icon(Icons.add),
-          style: IconButton.styleFrom(
-            minimumSize: const Size(44, 44),
-            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-          ),
         ),
       ],
     );

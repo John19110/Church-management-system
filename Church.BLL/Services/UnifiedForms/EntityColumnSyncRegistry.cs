@@ -23,7 +23,7 @@ namespace Church.BLL.Services.UnifiedForms
                 },
                 [CustomFieldEntityNames.Servant] = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
                 {
-                    "name", "phoneNumber", "birthDate", "joiningDate", "classroomId", "imageUrl",
+                    "name", "phoneNumber", "birthDate", "classroomId", "imageUrl",
                 },
                 [CustomFieldEntityNames.Meeting] = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
                 {

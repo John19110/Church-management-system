@@ -31,7 +31,6 @@ namespace Church.BLL.DTOS.AccountDtos
         public DateTime Weekly_appointment { get; set; }
 
         public DateOnly? BirthDate { get; set; }
-        public DateOnly? JoiningDate { get; set; }
 
         /// <summary>
         /// Whether the new meeting should be divided into classrooms.

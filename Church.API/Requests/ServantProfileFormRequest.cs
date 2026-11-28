@@ -11,7 +11,6 @@ namespace Church.API.Requests
         public string? PhoneNumber { get; set; }
 
         public DateOnly? BirthDate { get; set; }
-        public DateOnly? JoiningDate { get; set; }
 
         /// <summary>
         /// Optional “spiritual” date of birth. Not currently stored for servants in the DB model,

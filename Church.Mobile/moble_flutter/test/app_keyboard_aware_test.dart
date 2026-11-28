@@ -110,14 +110,14 @@ void main() {
       tester,
     ) async {
       final minHeight = await pumpAndReadMinHeight(tester, viewportHeight: 800);
-      expect(minHeight, 800 - AppSpacing.xl);
+      expect(minHeight, 800 - (AppSpacing.xxxl + AppSpacing.xl));
     });
 
     testWidgets('shrinks minHeight when viewport shrinks (keyboard open)', (
       tester,
     ) async {
       final minHeight = await pumpAndReadMinHeight(tester, viewportHeight: 350);
-      expect(minHeight, 350 - AppSpacing.xl);
+      expect(minHeight, 350 - (AppSpacing.xxxl + AppSpacing.xl));
     });
   });
 

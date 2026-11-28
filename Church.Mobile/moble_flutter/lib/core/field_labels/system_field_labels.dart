@@ -86,8 +86,6 @@ String? systemFieldLabel(
           return l10n.phoneNumber;
         case 'birthDate':
           return l10n.birthDate;
-        case 'joiningDate':
-          return l10n.joiningDate;
         case 'classroomId':
           return l10n.selectClassroom;
         case 'imageUrl':

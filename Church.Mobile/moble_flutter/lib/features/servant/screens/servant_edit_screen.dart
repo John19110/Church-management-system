@@ -134,57 +134,59 @@ class _ServantEditScreenState extends ConsumerState<ServantEditScreen>
           appBar: AppBar(
             title: Text(l10n.editServant),
           ),
-          body: formAsync.when(
-            loading: () => const LoadingWidget(useSkeleton: true),
-            error: (e, _) => AppErrorWidget(
-              message: userFriendlyMessage(e, l10n),
-              onRetry: () => ref.invalidate(
-                entityFormDataProvider(
-                  (entity: UnifiedEntityNames.servant, id: widget.id),
+          body: SafeArea(
+            child: formAsync.when(
+              loading: () => const LoadingWidget(useSkeleton: true),
+              error: (e, _) => AppErrorWidget(
+                message: userFriendlyMessage(e, l10n),
+                onRetry: () => ref.invalidate(
+                  entityFormDataProvider(
+                    (entity: UnifiedEntityNames.servant, id: widget.id),
+                  ),
                 ),
               ),
-            ),
-            data: (formData) {
-              syncFormController(
-                _formController,
-                formData.fields,
-                withValues: formData.fields,
-              );
+              data: (formData) {
+                syncFormController(
+                  _formController,
+                  formData.fields,
+                  withValues: formData.fields,
+                );
 
-              return Form(
-                key: _formKey,
-                child: AppFormListView(
-                  padding: const EdgeInsets.all(AppSpacing.page),
-                  children: [
-                    UnifiedEntityPhotoPicker(
-                      fields: formData.fields,
-                      pickedImage: _image,
-                      onPick: _pickImage,
-                    ),
-                    const SizedBox(height: AppSpacing.md),
-                    UnifiedEntityForm(
-                      fields: formData.fields,
-                      controller: _formController,
-                      entityName: UnifiedEntityNames.servant,
-                      canManageDefinitions: canManage,
-                    ),
-                    const SizedBox(height: AppSpacing.xl),
-                    _loading
-                        ? const Center(child: CircularProgressIndicator())
-                        : FilledButton(
-                            onPressed: formData.fields.isEmpty
-                                ? null
-                                : () {
-                                    FocusManager.instance.primaryFocus
-                                        ?.unfocus();
-                                    _submit(formData.fields);
-                                  },
-                            child: Text(l10n.save),
-                          ),
-                  ],
-                ),
-              );
-            },
+                return Form(
+                  key: _formKey,
+                  child: AppFormListView(
+                    padding: const EdgeInsets.all(AppSpacing.page),
+                    children: [
+                      UnifiedEntityPhotoPicker(
+                        fields: formData.fields,
+                        pickedImage: _image,
+                        onPick: _pickImage,
+                      ),
+                      const SizedBox(height: AppSpacing.md),
+                      UnifiedEntityForm(
+                        fields: formData.fields,
+                        controller: _formController,
+                        entityName: UnifiedEntityNames.servant,
+                        canManageDefinitions: canManage,
+                      ),
+                      const SizedBox(height: AppSpacing.xl),
+                      _loading
+                          ? const Center(child: CircularProgressIndicator())
+                          : FilledButton(
+                              onPressed: formData.fields.isEmpty
+                                  ? null
+                                  : () {
+                                      FocusManager.instance.primaryFocus
+                                          ?.unfocus();
+                                      _submit(formData.fields);
+                                    },
+                              child: Text(l10n.save),
+                            ),
+                    ],
+                  ),
+                );
+              },
+            ),
           ),
         );
       },

@@ -567,6 +567,13 @@ class AppLocalizations {
   String get memberExcelFailed => _t('memberExcelFailed');
   String get memberExcelSettingsTile => _t('memberExcelSettingsTile');
   String get tapToChangePhoto => _t('tapToChangePhoto');
+  String get takePhoto => _t('takePhoto');
+  String get chooseFromGallery => _t('chooseFromGallery');
+  String get cameraPermissionDenied => _t('cameraPermissionDenied');
+  String get cameraPermissionPermanentlyDenied =>
+      _t('cameraPermissionPermanentlyDenied');
+  String get cameraUnavailable => _t('cameraUnavailable');
+  String get cameraCaptureFailed => _t('cameraCaptureFailed');
   String get saveLabel => _t('saveLabel');
   String get done => _t('done');
   String get select => _t('select');
@@ -1426,6 +1433,16 @@ class AppLocalizations {
       'memberExcelFailed': 'Failed',
       'memberExcelSettingsTile': 'Excel Import & Export',
       'tapToChangePhoto': 'Tap to change photo',
+      'takePhoto': 'Take photo',
+      'chooseFromGallery': 'Choose from gallery',
+      'cameraPermissionDenied':
+          'Camera permission is required to take a photo.',
+      'cameraPermissionPermanentlyDenied':
+          'Camera access is blocked. Open app settings to allow the camera, then try again.',
+      'cameraUnavailable':
+          'No camera is available on this device.',
+      'cameraCaptureFailed':
+          'Could not capture a photo. Please try again.',
       'saveLabel': 'Save',
       'done': 'Done',
       'select': 'Select',
@@ -2338,6 +2355,13 @@ class AppLocalizations {
       'memberExcelFailed': 'فشل',
       'memberExcelSettingsTile': 'استيراد وتصدير Excel',
       'tapToChangePhoto': 'اضغط لتغيير الصورة',
+      'takePhoto': 'التقاط صورة',
+      'chooseFromGallery': 'اختيار من المعرض',
+      'cameraPermissionDenied': 'يلزم إذن الكاميرا لالتقاط صورة.',
+      'cameraPermissionPermanentlyDenied':
+          'تم حظر الوصول إلى الكاميرا. افتح إعدادات التطبيق للسماح ثم حاول مرة أخرى.',
+      'cameraUnavailable': 'لا توجد كاميرا متاحة على هذا الجهاز.',
+      'cameraCaptureFailed': 'تعذر التقاط الصورة. يرجى المحاولة مرة أخرى.',
       'saveLabel': 'حفظ',
       'done': 'تم',
       'select': 'اختر',

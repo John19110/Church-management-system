@@ -65,9 +65,6 @@ namespace Church.DAL.Migrations
                     b.Property<bool>("IsApproved")
                         .HasColumnType("bit");
 
-                    b.Property<DateOnly?>("JoiningDate")
-                        .HasColumnType("date");
-
                     b.Property<bool>("LockoutEnabled")
                         .HasColumnType("bit");
 
@@ -869,9 +866,6 @@ namespace Church.DAL.Migrations
 
                     b.Property<string>("ImageUrl")
                         .HasColumnType("nvarchar(max)");
-
-                    b.Property<DateOnly?>("JoiningDate")
-                        .HasColumnType("date");
 
                     b.Property<int?>("MeetingId")
                         .HasColumnType("int");

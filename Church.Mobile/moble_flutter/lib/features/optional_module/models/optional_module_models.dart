@@ -95,10 +95,12 @@ class StockItemDto {
   }
 
   String? displayDescription(bool isArabic) {
+    // Primary description field; fall back to legacy AR column for older rows.
+    if (description?.trim().isNotEmpty ?? false) return description;
     if (isArabic && (descriptionAr?.trim().isNotEmpty ?? false)) {
       return descriptionAr;
     }
-    return description;
+    return descriptionAr;
   }
 }
 

@@ -8,6 +8,7 @@ import '../../../core/l10n/app_localizations.dart';
 import '../../../core/media/picked_image.dart';
 import '../../../core/theme/app_dimens.dart';
 import '../../../shared/widgets/app_form_fields.dart';
+import '../../../shared/widgets/app_form_shell.dart';
 import '../../../shared/widgets/app_network_avatar.dart';
 import '../../../shared/widgets/common_widgets.dart';
 import '../../custom_field/widgets/dynamic_custom_fields_form.dart';
@@ -34,8 +35,7 @@ class _StockItemFormScreenState extends ConsumerState<StockItemFormScreen> {
   final _formKey = GlobalKey<FormState>();
   final _nameEn = TextEditingController();
   final _nameAr = TextEditingController();
-  final _descriptionEn = TextEditingController();
-  final _descriptionAr = TextEditingController();
+  final _description = TextEditingController();
   final _amount = TextEditingController(text: '0');
   final _customFields = DynamicCustomFieldsController();
 
@@ -48,8 +48,7 @@ class _StockItemFormScreenState extends ConsumerState<StockItemFormScreen> {
   void dispose() {
     _nameEn.dispose();
     _nameAr.dispose();
-    _descriptionEn.dispose();
-    _descriptionAr.dispose();
+    _description.dispose();
     _amount.dispose();
     _customFields.dispose();
     super.dispose();
@@ -85,17 +84,17 @@ class _StockItemFormScreenState extends ConsumerState<StockItemFormScreen> {
 
     try {
       late final int itemId;
+      final description = _description.text.trim().isEmpty
+          ? null
+          : _description.text.trim();
       if (widget.isEditing) {
         final updated = await repo.updateItem(
           id: widget.itemId!,
           name: _nameEn.text.trim(),
           nameAr: _nameAr.text.trim().isEmpty ? null : _nameAr.text.trim(),
-          description: _descriptionEn.text.trim().isEmpty
-              ? null
-              : _descriptionEn.text.trim(),
-          descriptionAr: _descriptionAr.text.trim().isEmpty
-              ? null
-              : _descriptionAr.text.trim(),
+          description: description,
+          // Single Description field owns the value; clear legacy AR column.
+          descriptionAr: null,
           amount: amount,
         );
         itemId = updated.id;
@@ -103,12 +102,8 @@ class _StockItemFormScreenState extends ConsumerState<StockItemFormScreen> {
         final created = await repo.createItem(
           name: _nameEn.text.trim(),
           nameAr: _nameAr.text.trim().isEmpty ? null : _nameAr.text.trim(),
-          description: _descriptionEn.text.trim().isEmpty
-              ? null
-              : _descriptionEn.text.trim(),
-          descriptionAr: _descriptionAr.text.trim().isEmpty
-              ? null
-              : _descriptionAr.text.trim(),
+          description: description,
+          descriptionAr: null,
           amount: amount,
         );
         itemId = created.id;
@@ -159,8 +154,11 @@ class _StockItemFormScreenState extends ConsumerState<StockItemFormScreen> {
         displayName: item.name,
         displayNameAr: item.nameAr,
       );
-      _descriptionEn.text = item.description ?? '';
-      _descriptionAr.text = item.descriptionAr ?? '';
+      // Prefer primary description; fall back so older AR-only rows still show.
+      final seededDescription = (item.description?.trim().isNotEmpty ?? false)
+          ? item.description!
+          : (item.descriptionAr ?? '');
+      _description.text = seededDescription;
       _amount.text = '${item.amount}';
       _existingImageUrl = item.imageUrl;
       _seeded = true;
@@ -198,6 +196,7 @@ class _StockItemFormScreenState extends ConsumerState<StockItemFormScreen> {
 
   Widget _buildForm(AppLocalizations l10n, AsyncValue churchAsync) {
     return Scaffold(
+      resizeToAvoidBottomInset: true,
       appBar: AppBar(
         title: Text(
           widget.isEditing ? l10n.editStockItem : l10n.addStockItem,
@@ -206,7 +205,7 @@ class _StockItemFormScreenState extends ConsumerState<StockItemFormScreen> {
       body: SafeArea(
         child: Form(
           key: _formKey,
-          child: ListView(
+          child: AppFormListView(
             padding: const EdgeInsets.all(AppSpacing.md),
             children: [
               GestureDetector(
@@ -250,15 +249,10 @@ class _StockItemFormScreenState extends ConsumerState<StockItemFormScreen> {
               ),
               const SizedBox(height: AppSpacing.md),
               AppTextField(
-                controller: _descriptionEn,
+                controller: _description,
                 label: l10n.stockDescription,
-                maxLines: 3,
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              AppTextField(
-                controller: _descriptionAr,
-                label: l10n.stockDescriptionAr,
-                maxLines: 3,
+                maxLines: 4,
+                minLines: 3,
               ),
               const SizedBox(height: AppSpacing.md),
               AppTextField(

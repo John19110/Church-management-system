@@ -12,7 +12,6 @@ namespace Church.Domain
         public string? ImageUrl { get; set; }
         public string? Name { get; set; }
         public DateOnly? BirthDate { get; set; }
-        public DateOnly? JoiningDate { get; set; }
         public string? PhoneNumber { get; set; }
         //public List<Classroom>? Classrooms { get; set; } = new();
 

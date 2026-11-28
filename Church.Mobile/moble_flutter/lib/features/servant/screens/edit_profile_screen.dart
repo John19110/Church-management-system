@@ -9,6 +9,7 @@ import '../../../core/theme/app_dimens.dart';
 import '../../../shared/widgets/app_form_shell.dart';
 import '../../../shared/widgets/common_widgets.dart';
 import '../../auth/providers/auth_providers.dart';
+import '../../auth/widgets/delete_account_section.dart';
 import '../../unified_form/models/unified_form_models.dart';
 import '../../unified_form/providers/unified_form_providers.dart';
 import '../../unified_form/utils/unified_form_controller.dart';
@@ -177,6 +178,8 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen>
                                     },
                               child: Text(l10n.saveLabel),
                             ),
+                      const SizedBox(height: AppSpacing.xxl),
+                      const DeleteAccountSection(),
                     ],
                   ),
                 ),

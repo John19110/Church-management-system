@@ -11,7 +11,7 @@ import '../../../shared/widgets/common_widgets.dart';
 import '../providers/auth_providers.dart';
 import '../utils/account_data_cleaner.dart';
 
-/// Destructive account action shown in the Settings Account / Danger zone.
+/// Compact destructive account action for Edit Profile (bottom of the form).
 class DeleteAccountSection extends ConsumerStatefulWidget {
   const DeleteAccountSection({super.key});
 
@@ -87,38 +87,32 @@ class _DeleteAccountSectionState extends ConsumerState<DeleteAccountSection> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        const Divider(height: 32),
-        Text(
-          l10n.deleteAccountWarning,
-          textAlign: TextAlign.center,
-          style: Theme.of(
-            context,
-          ).textTheme.bodySmall?.copyWith(color: AppColors.danger),
-        ),
-        const SizedBox(height: 12),
-        OutlinedButton.icon(
-          style: OutlinedButton.styleFrom(
-            foregroundColor: AppColors.danger,
-            side: const BorderSide(color: AppColors.danger),
-            minimumSize: const Size.fromHeight(48),
+    final theme = Theme.of(context);
+
+    return Center(
+      child: TextButton(
+        onPressed: _deleting ? null : _requestDeletion,
+        style: TextButton.styleFrom(
+          foregroundColor: AppColors.danger,
+          disabledForegroundColor: AppColors.danger.withValues(alpha: 0.5),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          minimumSize: Size.zero,
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          textStyle: theme.textTheme.bodySmall?.copyWith(
+            fontWeight: FontWeight.w600,
           ),
-          onPressed: _deleting ? null : _requestDeletion,
-          icon: _deleting
-              ? const SizedBox(
-                  width: 20,
-                  height: 20,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2.5,
-                    color: AppColors.danger,
-                  ),
-                )
-              : const Icon(Icons.delete_forever_outlined),
-          label: Text(_deleting ? l10n.deletingAccount : l10n.deleteAccount),
         ),
-      ],
+        child: _deleting
+            ? const SizedBox(
+                width: 16,
+                height: 16,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                  color: AppColors.danger,
+                ),
+              )
+            : Text(l10n.deleteAccount),
+      ),
     );
   }
 }

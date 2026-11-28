@@ -30,7 +30,6 @@ class ServantReadDto {
   final String? imageUrl;
   final String? name;
   final String? birthDate;
-  final String? joiningDate;
   final String? phoneNumber;
   final List<ClassroomSummaryDto> classrooms;
   final List<String> roles;
@@ -41,7 +40,6 @@ class ServantReadDto {
     this.imageUrl,
     this.name,
     this.birthDate,
-    this.joiningDate,
     this.phoneNumber,
     this.classrooms = const [],
     this.roles = const [],
@@ -56,7 +54,6 @@ class ServantReadDto {
         imageUrl: json['imageUrl'] as String?,
         name: json['name'] as String?,
         birthDate: json['birthDate'] as String?,
-        joiningDate: json['joiningDate'] as String?,
         phoneNumber: json['phoneNumber'] as String?,
         classrooms: (json['classrooms'] as List<dynamic>?)
                 ?.map((e) =>
@@ -75,7 +72,6 @@ class ServantReadDto {
         'imageUrl': imageUrl,
         'name': name,
         'birthDate': birthDate,
-        'joiningDate': joiningDate,
         'phoneNumber': phoneNumber,
         'classrooms': classrooms.map((c) => c.toJson()).toList(),
         'roles': roles,
@@ -137,7 +133,6 @@ class ServantProfileDto {
   final String? phoneNumber;
   final String? imageUrl;
   final String? birthDate;
-  final String? joiningDate;
   final String? spiritualBirthDate;
   final NamedEntityDto? church;
   final NamedEntityDto? meeting;
@@ -150,7 +145,6 @@ class ServantProfileDto {
     this.phoneNumber,
     this.imageUrl,
     this.birthDate,
-    this.joiningDate,
     this.spiritualBirthDate,
     this.church,
     this.meeting,
@@ -166,7 +160,6 @@ class ServantProfileDto {
         phoneNumber: json['phoneNumber'] as String?,
         imageUrl: json['imageUrl'] as String?,
         birthDate: json['birthDate']?.toString(),
-        joiningDate: json['joiningDate']?.toString(),
         spiritualBirthDate: (json['spiritualBirthDate'] ?? json['SpiritualBirthDate'])?.toString(),
         church: json['church'] is Map<String, dynamic>
             ? NamedEntityDto.fromJson(json['church'] as Map<String, dynamic>)
@@ -194,7 +187,6 @@ class ServantProfileDto {
         'phoneNumber': phoneNumber,
         'imageUrl': imageUrl,
         'birthDate': birthDate,
-        'joiningDate': joiningDate,
         'spiritualBirthDate': spiritualBirthDate,
         'church': church?.toJson(),
         'meeting': meeting?.toJson(),

@@ -7,6 +7,10 @@
     <uses-permission android:name="android.permission.READ_CONTACTS"/>
     <!-- Android 13+ runtime permission for posting notifications (FCM). -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <!-- Used only when the user chooses Take Photo on entity photo pickers. -->
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-feature android:name="android.hardware.camera" android:required="false"/>
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false"/>
 
     <!--
       open_filex merges broad media/storage permissions for opening arbitrary

@@ -7,7 +7,6 @@ namespace Church.API.Requests
     {
         [StringLength(100)]
         public string? Name { get; set; }
-        public DateOnly? JoiningDate { get; set; }
         public DateOnly? BirthDate { get; set; }
 
         [Phone]

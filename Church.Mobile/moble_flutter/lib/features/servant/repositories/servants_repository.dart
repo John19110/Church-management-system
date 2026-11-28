@@ -107,7 +107,6 @@ class ServantsRepository {
     String? name,
     String? phoneNumber,
     String? birthDate,
-    String? joiningDate,
     String? spiritualBirthDate,
     int? churchId,
     int? meetingId,
@@ -119,7 +118,6 @@ class ServantsRepository {
         if (name != null) 'Name': name,
         if (phoneNumber != null) 'PhoneNumber': phoneNumber,
         if (birthDate != null) 'BirthDate': birthDate,
-        if (joiningDate != null) 'JoiningDate': joiningDate,
         if (spiritualBirthDate != null) 'SpiritualBirthDate': spiritualBirthDate,
         if (churchId != null) 'ChurchId': churchId.toString(),
         if (meetingId != null) 'MeetingId': meetingId.toString(),
@@ -147,12 +145,11 @@ class ServantsRepository {
   }
 
   /// Update servant: PUT /api/Servant/{id} (multipart/form-data)
-  /// Matches ServantFormRequest: Name, JoiningDate, BirthDate, PhoneNumber, Image
+  /// Matches ServantFormRequest: Name, BirthDate, PhoneNumber, Image
   Future<void> update(
     int id, {
     String? name,
     String? phoneNumber,
-    String? joiningDate,
     String? birthDate,
     int? classroomId,
     PickedImage? image,
@@ -162,7 +159,6 @@ class ServantsRepository {
       final map = <String, dynamic>{
         if (name != null) 'Name': name,
         if (phoneNumber != null) 'PhoneNumber': phoneNumber,
-        if (joiningDate != null) 'JoiningDate': joiningDate,
         if (birthDate != null) 'BirthDate': birthDate,
         if (classroomId != null) 'ClassroomId': classroomId.toString(),
         if (image != null) 'Image': image.toMultipartFile(),
