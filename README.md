@@ -394,9 +394,13 @@ All production secrets are configured in **Azure Portal → App Service `mychurc
 | App Setting | Purpose |
 |-------------|---------|
 | `ASPNETCORE_ENVIRONMENT` | Must be `Production` |
+| `ASPNETCORE_URLS` | `http://0.0.0.0:8080` (Linux probe port; set by CI) |
+| `WEBSITES_PORT` | `8080` (tells App Service which container port to forward) |
 | `ConnectionStrings__cs` | MonsterASP SQL Server connection string |
-| `SecretKey` | JWT signing key |
-| `Cors__AllowedOrigins__0`, `__1` | Flutter Web origins on Firebase Hosting |
+| `SecretKey` | JWT signing key (≥ 32 bytes) |
+| `Cors__AllowedOrigins__0`, `__1`, `__2` | Flutter Web + GitHub Pages origins |
+
+Do **not** set `SCM_DO_BUILD_DURING_DEPLOYMENT` — the ZIP is already `dotnet publish` output. Do **not** set `WEBSITE_RUN_FROM_PACKAGE` for this `az webapp deploy --type zip` flow.
 
 `appsettings.Production.json` is gitignored and is **not** part of the deployment package; the workflow fails the build if it ever appears in the publish output.
 

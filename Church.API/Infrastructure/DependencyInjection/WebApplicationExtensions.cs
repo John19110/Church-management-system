@@ -10,7 +10,9 @@ namespace Church.API.Infrastructure.DependencyInjection
     {
         public static async Task<WebApplication> InitializeDatabaseAsync(this WebApplication app)
         {
+            app.Logger.LogInformation("Starting database migrate + schema repair…");
             await DatabaseBootstrap.ApplyMigrationsAndRepairSchemaAsync(app.Services, app.Logger);
+            app.Logger.LogInformation("Database migrate + schema repair completed.");
             return app;
         }
 
@@ -66,7 +68,15 @@ namespace Church.API.Infrastructure.DependencyInjection
                 app.UseSwaggerUI();
             }
 
-            app.UseHttpsRedirection();
+            // App Service terminates TLS at the front end and forwards plain HTTP to the
+            // container. HTTPS redirection here breaks Linux platform health probes (they
+            // ping http://127.0.0.1:<port>/) and surfaces as "worker process failed to start".
+            var runningOnAppService = !string.IsNullOrEmpty(
+                Environment.GetEnvironmentVariable("WEBSITE_SITE_NAME"));
+            if (!runningOnAppService)
+            {
+                app.UseHttpsRedirection();
+            }
 
             // Rewrite compliance directory URLs to index.html before UseStaticFiles so
             // GET/HEAD /account-deletion and /privacy-policy are served anonymously without

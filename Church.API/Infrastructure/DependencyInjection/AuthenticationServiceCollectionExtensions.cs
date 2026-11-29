@@ -16,6 +16,25 @@ namespace Church.API.Infrastructure.DependencyInjection
             this IServiceCollection services,
             IConfiguration configuration)
         {
+            // Validate eagerly at DI registration — JwtBearer options delegates are lazy and
+            // would otherwise defer a missing SecretKey until the first authenticated request,
+            // masking misconfigured App Service settings behind a "healthy" process.
+            var secretKey = configuration["SecretKey"];
+            if (string.IsNullOrWhiteSpace(secretKey))
+            {
+                throw new InvalidOperationException(
+                    "Missing required configuration value 'SecretKey'. " +
+                    "Set it in Azure App Settings (or appsettings.Production.json locally).");
+            }
+
+            // Short HMAC keys make offline brute-force of the signing secret feasible.
+            var secretKeyBytes = Encoding.UTF8.GetBytes(secretKey);
+            if (secretKeyBytes.Length < 32)
+            {
+                throw new InvalidOperationException(
+                    "Configuration value 'SecretKey' must be at least 32 bytes (256 bits) to safely sign HS256 tokens.");
+            }
+
             services.AddAuthentication(option =>
                 {
                     option.DefaultAuthenticateScheme = "jwt";
@@ -24,22 +43,6 @@ namespace Church.API.Infrastructure.DependencyInjection
                 })
                 .AddJwtBearer("jwt", options =>
                 {
-                    var secretKey = configuration["SecretKey"];
-                    if (string.IsNullOrWhiteSpace(secretKey))
-                    {
-                        throw new InvalidOperationException(
-                            "Missing required configuration value 'SecretKey'. " +
-                            "Set it in appsettings.Production.json or as an environment variable in the hosting environment.");
-                    }
-
-                    // Short HMAC keys make offline brute-force of the signing secret feasible.
-                    var secretKeyBytes = Encoding.UTF8.GetBytes(secretKey);
-                    if (secretKeyBytes.Length < 32)
-                    {
-                        throw new InvalidOperationException(
-                            "Configuration value 'SecretKey' must be at least 32 bytes (256 bits) to safely sign HS256 tokens.");
-                    }
-
                     options.MapInboundClaims = true;
                     options.TokenValidationParameters = new TokenValidationParameters
                     {

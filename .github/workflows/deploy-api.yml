@@ -173,6 +173,8 @@ jobs:
       - name: Set Azure App Service startup command
         run: |
           set -euo pipefail
+          # Explicit DLL entry point. URLs come from ASPNETCORE_URLS (set below) so we do not
+          # rely on Oryx detecting the app after ZIP deploy of prebuilt publish output.
           az webapp config set \
             --resource-group "${{ env.AZURE_RESOURCE_GROUP }}" \
             --name "${{ env.AZURE_WEBAPP_NAME }}" \
@@ -188,17 +190,39 @@ jobs:
           # "Missing required configuration 'Cors:AllowedOrigins'" and the container aborts.
           # `appsettings set` merges, so SecretKey / ConnectionStrings__cs stay untouched.
           # --output none keeps the command from echoing every app setting into the build log.
+          #
+          # ASPNETCORE_URLS + WEBSITES_PORT: custom startup `dotnet Church.API.dll` bypasses
+          # Oryx URL wiring; Linux probes hit port 8080. Do NOT set SCM_DO_BUILD_DURING_DEPLOYMENT
+          # — church-api.zip is already `dotnet publish` output.
           az webapp config appsettings set \
             --resource-group "${{ env.AZURE_RESOURCE_GROUP }}" \
             --name "${{ env.AZURE_WEBAPP_NAME }}" \
             --settings \
               "ASPNETCORE_ENVIRONMENT=Production" \
+              "ASPNETCORE_URLS=http://0.0.0.0:8080" \
+              "WEBSITES_PORT=8080" \
               "Cors__AllowedOrigins__0=${{ env.CORS_ALLOWED_ORIGIN_0 }}" \
               "Cors__AllowedOrigins__1=${{ env.CORS_ALLOWED_ORIGIN_1 }}" \
               "Cors__AllowedOrigins__2=${{ env.CORS_ALLOWED_ORIGIN_2 }}" \
               "AccountDeletion__PublicBaseUrl=https://${{ env.AZURE_WEBAPP_HOSTNAME }}" \
             --output none
-          echo "Ensured ASPNETCORE_ENVIRONMENT, Cors__AllowedOrigins__0/__1/__2, and AccountDeletion__PublicBaseUrl on ${{ env.AZURE_WEBAPP_NAME }}."
+          echo "Ensured ASPNETCORE_ENVIRONMENT, ASPNETCORE_URLS, WEBSITES_PORT, Cors__AllowedOrigins, AccountDeletion__PublicBaseUrl on ${{ env.AZURE_WEBAPP_NAME }}."
+
+      - name: Enable App Service startup diagnostics
+        run: |
+          set -euo pipefail
+          # Filesystem + container logs capture Kestrel bind address and EF migrate failures
+          # without printing connection strings (DatabaseDiagnostics redacts credentials).
+          az webapp log config \
+            --resource-group "${{ env.AZURE_RESOURCE_GROUP }}" \
+            --name "${{ env.AZURE_WEBAPP_NAME }}" \
+            --application-logging filesystem \
+            --detailed-error-messages true \
+            --docker-container-logging filesystem \
+            --level information \
+            --web-server-logging filesystem \
+            --output none
+          echo "Enabled filesystem application + container logging on ${{ env.AZURE_WEBAPP_NAME }}."
 
       - name: Deploy to Azure Web App
         run: |
