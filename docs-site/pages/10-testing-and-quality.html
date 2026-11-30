@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testing and Quality · My Church Architecture</title>
+<meta name="description" content="Command run:">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem('docs-theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-root="../">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+  <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html"><svg viewBox="0 0 32 32" aria-hidden="true" class="logo"><rect width="32" height="32" rx="8"/><path d="M16 6v20M10 12h12" stroke-width="3"/></svg><span class="brand-name">My Church</span><span class="brand-sub">Architecture</span></a>
+  <div class="search" role="search">
+    <span class="search-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+    <input type="search" id="search-input" placeholder="Search docs" autocomplete="off" spellcheck="false" aria-label="Search documentation" aria-controls="search-results" aria-expanded="false">
+    <kbd class="search-kbd">/</kbd>
+    <div class="search-results" id="search-results" role="listbox" hidden></div>
+  </div>
+  <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark theme"><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  <a class="icon-btn" href="https://github.com/John19110/Church-management-system" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository"><svg viewBox="0 0 24 24" aria-hidden="true" class="filled"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><nav aria-label="Documentation"><div class="nav-group"><p class="nav-group-title">Start here</p><ul><li><a href="../index.html"><span>Home</span></a></li><li><a href="00-system-overview.html"><span class="nav-num">00</span><span>System Overview</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Backend</p><ul><li><a href="01-backend-architecture.html"><span class="nav-num">01</span><span>Backend Architecture</span></a></li><li><a href="02-api-request-lifecycle.html"><span class="nav-num">02</span><span>API and Request Lifecycle</span></a></li><li><a href="03-business-logic-and-repositories.html"><span class="nav-num">03</span><span>Business Logic and Repository Pattern</span></a></li><li><a href="04-database-architecture.html"><span class="nav-num">04</span><span>Database Architecture</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Security</p><ul><li><a href="05-authentication-authorization.html"><span class="nav-num">05</span><span>Authentication and Authorization</span></a></li><li><a href="06-multi-tenancy.html"><span class="nav-num">06</span><span>Multi-Tenant Architecture (CRITICAL)</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Frontend</p><ul><li><a href="07-flutter-architecture.html"><span class="nav-num">07</span><span>Flutter Architecture</span></a></li><li><a href="08-frontend-backend-integration.html"><span class="nav-num">08</span><span>Frontend and Backend Integration</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Operations and quality</p><ul><li><a href="09-external-services-infrastructure.html"><span class="nav-num">09</span><span>External Services and Infrastructure</span></a></li><li><a href="10-testing-and-quality.html" class="active" aria-current="page"><span class="nav-num">10</span><span>Testing and Quality</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Guides</p><ul><li><a href="11-developer-guide.html"><span class="nav-num">11</span><span>Developer Guide</span></a></li><li><a href="12-feature-walkthroughs.html"><span class="nav-num">12</span><span>Feature Implementation Walkthroughs</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Decisions</p><ul><li><a href="13-architecture-decisions-and-technical-debt.html"><span class="nav-num">13</span><span>Architecture Decisions and Technical Debt</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Reference</p><ul><li><a href="../index.html#glossary"><span>Glossary</span></a></li></ul></div></nav><div class="nav-group nav-public"><p class="nav-group-title">Public app pages</p><ul><li><a href="../privacy-policy.html">Privacy Policy</a></li><li><a href="../account-deletion/">Account Deletion</a></li><li><a href="../images/notifications/my-church-notification.png">Notification image</a></li></ul></div></aside>
+  <div class="sidebar-backdrop" hidden></div>
+  <main id="content" class="content">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Docs</a><span aria-hidden="true">/</span><span>Operations and quality</span><span aria-hidden="true">/</span><span aria-current="page">Testing and Quality</span></nav>
+    <article class="doc">
+<h1 id="10--testing-and-quality">10 — Testing and Quality<a class="heading-anchor" href="#10--testing-and-quality" aria-label="Link to this section">#</a></h1>
+<h2 id="current-state-measured-2026-11-30">Current state (measured 2026-11-30)<a class="heading-anchor" href="#current-state-measured-2026-11-30" aria-label="Link to this section">#</a></h2>
+<p>Command run:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">PowerShell</span></div><pre><code class="hljs language-powershell">dotnet test Church.Tests/Church.Tests.csproj <span class="hljs-literal">--collect</span>:<span class="hljs-string">&quot;XPlat Code Coverage&quot;</span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Test methods (<code>[Fact]</code> / <code>[Theory]</code>)</td>
+<td>92</td>
+</tr>
+<tr>
+<td>Test cases executed (theories expand)</td>
+<td><strong>106</strong></td>
+</tr>
+<tr>
+<td>Passed / failed</td>
+<td><strong>106 / 0</strong></td>
+</tr>
+<tr>
+<td>Duration</td>
+<td>about 57 s</td>
+</tr>
+<tr>
+<td>Line coverage, all assemblies</td>
+<td><strong>21.8 %</strong></td>
+</tr>
+<tr>
+<td>Branch coverage, all assemblies</td>
+<td>21.8 %</td>
+</tr>
+</tbody></table></div>
+<p>Coverage per assembly (coverlet, Cobertura):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Assembly</th>
+<th>Line</th>
+<th>Branch</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Church.<wbr>API</code></td>
+<td>7.2 %</td>
+<td>5.4 %</td>
+</tr>
+<tr>
+<td><code>Church.<wbr>BLL</code></td>
+<td>28.4 %</td>
+<td>21.4 %</td>
+</tr>
+<tr>
+<td><code>Church.<wbr>DAL</code></td>
+<td>19.1 %</td>
+<td>32.9 % (includes generated migrations, which lowers the line number)</td>
+</tr>
+<tr>
+<td><code>Church.<wbr>Excel</code></td>
+<td>65.6 %</td>
+<td>46.3 %</td>
+</tr>
+</tbody></table></div>
+<p>The Flutter tests were <strong>not run</strong> for this documentation.</p>
+<blockquote>
+<p><code>TEST_COVERAGE_REPORT.<wbr>md</code> (2026-10-03) says tests could not run on that machine because Windows Smart App Control
+blocked unsigned <code>Church.<wbr>*.<wbr>dll</code> files. On 2026-11-30 they ran successfully on this machine. If you see tests
+hanging or failing to load assemblies on Windows, check Smart App Control first.</p>
+</blockquote>
+<h2 id="backend-test-project">Backend test project<a class="heading-anchor" href="#backend-test-project" aria-label="Link to this section">#</a></h2>
+<p><code>Church.<wbr>Tests/<wbr>Church.<wbr>Tests.<wbr>csproj</code> — xUnit 2.9, Moq 4.20, <code>Microsoft.<wbr>EntityFrameworkCore.<wbr>Sqlite</code>,
+<code>Microsoft.<wbr>AspNetCore.<wbr>Mvc.<wbr>Testing</code>, coverlet. References <code>Church.<wbr>API</code>, <code>Church.<wbr>BLL</code>, <code>Church.<wbr>Excel</code>.</p>
+<h3 id="test-style">Test style<a class="heading-anchor" href="#test-style" aria-label="Link to this section">#</a></h3>
+<p>Most tests build a <strong>real <code>ProgramContext</code> on in-memory Sqlite</strong> with a hand-made tenant:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">C#</span></div><pre><code class="hljs language-csharp"><span class="hljs-keyword">var</span> tenant = <span class="hljs-keyword">new</span> TenantContextState { ChurchId = <span class="hljs-number">1</span> };
+<span class="hljs-keyword">var</span> connection = <span class="hljs-keyword">new</span> SqliteConnection(<span class="hljs-string">&quot;Data Source=:memory:&quot;</span>);
+<span class="hljs-keyword">await</span> connection.OpenAsync();
+<span class="hljs-keyword">var</span> options = <span class="hljs-keyword">new</span> DbContextOptionsBuilder&lt;ProgramContext&gt;().UseSqlite(connection).Options;
+<span class="hljs-keyword">var</span> db = <span class="hljs-keyword">new</span> ProgramContext(options, tenant);
+<span class="hljs-keyword">await</span> db.Database.EnsureCreatedAsync();</code></pre></div>
+<p><strong>Why Sqlite and not the EF InMemory provider:</strong> Sqlite runs real SQL, so global query filters, unique indexes,
+<code>ExecuteUpdateAsync</code> and constraints behave much closer to SQL Server.</p>
+<p><strong>Limits:</strong> Sqlite is not SQL Server. SQL Server-specific behavior (filtered index syntax, retry strategy, collation,
+<code>EnableRetryOnFailure</code> + transactions) is not tested. Migrations are not executed in tests (<code>EnsureCreated</code> builds from the model).</p>
+<h3 id="what-is-covered">What is covered<a class="heading-anchor" href="#what-is-covered" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Test file</th>
+<th>Tests</th>
+<th>Area</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ProgramContextTenantFilterTests.<wbr>cs</code></td>
+<td>4</td>
+<td><strong>Tenant filters</strong>: church A cannot see church B, meeting/classroom scope</td>
+</tr>
+<tr>
+<td><code>TenantContextPopulationMiddlewareTests.<wbr>cs</code></td>
+<td>2</td>
+<td>Claims → <code>TenantContextState</code></td>
+</tr>
+<tr>
+<td><code>StockItemManagerTests.<wbr>cs</code></td>
+<td>5</td>
+<td>Stock: tenant isolation, concurrent increments, validation</td>
+</tr>
+<tr>
+<td><code>CustomFieldManagerTests.<wbr>cs</code></td>
+<td>18</td>
+<td>Custom field definitions/values, isolation, type changes. One test name, <code>Church_entity_value_save_is_broken_EntityExists_gap</code>, documents a known gap.</td>
+</tr>
+<tr>
+<td><code>CustomFieldValidatorTests.<wbr>cs</code></td>
+<td>8</td>
+<td>Value validation per data type</td>
+</tr>
+<tr>
+<td><code>CustomFeatureManagerTests.<wbr>cs</code></td>
+<td>18</td>
+<td>Custom features lifecycle, permissions, references, limits</td>
+</tr>
+<tr>
+<td><code>MemberExcelServiceTests.<wbr>cs</code></td>
+<td>14</td>
+<td>Excel template, preview, import, export</td>
+</tr>
+<tr>
+<td><code>MemberViewModeQueryTests.<wbr>cs</code></td>
+<td>4</td>
+<td>Meeting &quot;all members&quot; view mode</td>
+</tr>
+<tr>
+<td><code>MeetingAllMembersViewerTests.<wbr>cs</code></td>
+<td>1</td>
+<td>Viewer list</td>
+</tr>
+<tr>
+<td><code>AccountDeletionServiceTests.<wbr>cs</code></td>
+<td>5</td>
+<td>Deletion request / confirm flow</td>
+</tr>
+<tr>
+<td><code>AccountDeletionControllerTests.<wbr>cs</code></td>
+<td>4</td>
+<td>Deletion endpoints</td>
+</tr>
+<tr>
+<td><code>OrganizationLanguagesTests.<wbr>cs</code></td>
+<td>3</td>
+<td>Supported languages parsing</td>
+</tr>
+<tr>
+<td><code>GlobalExceptionMiddlewareTests.<wbr>cs</code></td>
+<td>1</td>
+<td>Error mapping</td>
+</tr>
+<tr>
+<td><code>LoginDtoReflectionTests.<wbr>cs</code></td>
+<td>3</td>
+<td>Login DTO shape</td>
+</tr>
+<tr>
+<td><code>ModelSnapshotSyncTests.<wbr>cs</code></td>
+<td>2</td>
+<td>Documents migration snapshot drift</td>
+</tr>
+</tbody></table></div>
+<h3 id="what-is-not-covered">What is <strong>not</strong> covered<a class="heading-anchor" href="#what-is-not-covered" aria-label="Link to this section">#</a></h3>
+<p>High-risk areas without tests:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>AccountManager</code> login and registration</td>
+<td>Entry point for every user; claims decide tenant scope</td>
+</tr>
+<tr>
+<td>JWT <code>OnTokenValidated</code> re-check</td>
+<td>Revocation of deleted/unapproved users</td>
+</tr>
+<tr>
+<td><code>MemberManager</code></td>
+<td>Most-used feature, many permission branches</td>
+</tr>
+<tr>
+<td><code>AttendanceManager</code></td>
+<td>Counters (<code>TotalNumberOfDaysAttended</code>) and criteria logic</td>
+</tr>
+<tr>
+<td><code>ClassroomManager</code>, <code>MeetingManager</code>, <code>ServantManager</code>, <code>AdminManager</code>, <code>SuperAdminManager</code></td>
+<td>Approvals and assignments</td>
+</tr>
+<tr>
+<td>Caching (<code>MemoryCacheService</code>, key builder, manager cache keys)</td>
+<td>See the cross-meeting cache risk in <a href="06-multi-tenancy.html#cache-and-tenant-isolation">06</a></td>
+</tr>
+<tr>
+<td>Controllers / full HTTP pipeline</td>
+<td><code>Mvc.<wbr>Testing</code> is referenced but no test uses <code>WebApplicationFactory</code>. <code>AccountDeletionControllerTests</code> tests the controller class directly.</td>
+</tr>
+<tr>
+<td>Schema repair classes</td>
+<td>Run on every production start</td>
+</tr>
+</tbody></table></div>
+<h2 id="flutter-tests">Flutter tests<a class="heading-anchor" href="#flutter-tests" aria-label="Link to this section">#</a></h2>
+<p>12 files in <code>Church.<wbr>Mobile/<wbr>moble_flutter/<wbr>test/</code>:</p>
+<p><code>account_deletion_test.<wbr>dart</code>, <code>api_error_mapping_test.<wbr>dart</code>, <code>app_keyboard_aware_test.<wbr>dart</code>, <code>app_text_field_test.<wbr>dart</code>,
+<code>custom_feature_labels_test.<wbr>dart</code>, <code>organization_languages_test.<wbr>dart</code>, <code>picked_image_test.<wbr>dart</code>, <code>settings_ia_test.<wbr>dart</code>,
+<code>translated_name_fields_test.<wbr>dart</code>, <code>translated_name_fields_widget_test.<wbr>dart</code>, <code>web_contact_picker_test.<wbr>dart</code>, <code>widget_test.<wbr>dart</code>.</p>
+<p>They cover error mapping, image handling, some widgets and localization helpers. There are no repository tests with a
+mocked Dio, no provider tests, and no routing/redirect tests.</p>
+<h2 id="quality-tools">Quality tools<a class="heading-anchor" href="#quality-tools" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Where</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>C# nullable reference types</td>
+<td><code>&lt;Nullable&gt;enable&lt;/<wbr>Nullable&gt;</code> in all five projects</td>
+<td>Warnings only, not errors</td>
+</tr>
+<tr>
+<td>Dart lints</td>
+<td><code>analysis_options.<wbr>yaml</code> includes <code>package:flutter_lints/<wbr>flutter.<wbr>yaml</code></td>
+<td>Run <code>flutter analyze</code></td>
+</tr>
+<tr>
+<td>CI tests</td>
+<td><code>deploy-api.<wbr>yml</code> runs <code>dotnet test</code> before every deploy; a failing test blocks the deploy</td>
+<td>Active</td>
+</tr>
+<tr>
+<td>Flutter CI</td>
+<td>None</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Code formatting / analyzers in CI</td>
+<td>None</td>
+<td>—</td>
+</tr>
+</tbody></table></div>
+<h2 id="recommended-next-tests-recommendation">Recommended next tests (Recommendation)<a class="heading-anchor" href="#recommended-next-tests-recommendation" aria-label="Link to this section">#</a></h2>
+<p>In order of risk:</p>
+<ol>
+<li><strong>Cache isolation test:</strong> two Admins of different meetings in the same church call <code>MeetingManager.<wbr>GetVisibleMeetings</code>
+and <code>MemberManager.<wbr>GetAllAsync</code>; assert each sees only their meeting. Expected to fail today.</li>
+<li><code>AccountManager.<wbr>Login</code> claims: SuperAdmin has no tenant <code>MeetingId</code>, Servant gets <code>ClassroomIds</code> and <code>Scope=Classroom</code>.</li>
+<li><code>MemberManager.<wbr>AddToClassroomAsync</code>: servant not assigned → rejected; admin of another meeting → rejected.</li>
+<li><code>AttendanceManager.<wbr>EditAttendanceAsync</code>: status change keeps <code>TotalNumberOfDaysAttended</code> correct (documents current behavior).</li>
+<li>Flutter: <code>mapDioException</code> cases for 401 non-<code>AUTH_FAILED</code>; router redirect without a token.</li>
+</ol>
+<p>How to write them: see <a href="11-developer-guide.html#task-9-write-a-backend-test">11 — Developer Guide, Task 9</a>.</p>
+<h2 id="what-to-read-next">What to read next<a class="heading-anchor" href="#what-to-read-next" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="11-developer-guide.html">11 — Developer Guide</a></li>
+</ul>
+
+    </article>
+    <nav class="pager" aria-label="Previous and next"><a class="pager-prev" href="09-external-services-infrastructure.html"><span class="pager-label">Previous</span><span class="pager-title">External Services and Infrastructure</span></a><a class="pager-next" href="11-developer-guide.html"><span class="pager-label">Next</span><span class="pager-title">Developer Guide</span></a></nav>
+    <footer class="doc-footer">
+      Generated from <a href="https://github.com/John19110/Church-management-system/blob/main/docs/architecture/10-testing-and-quality.md" target="_blank" rel="noopener noreferrer">docs/architecture/10-testing-and-quality.md</a>. Edit the Markdown, not this page.
+    </footer>
+  </main>
+  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="toc-d2"><a href="#current-state-measured-2026-11-30">Current state (measured 2026-11-30)</a></li><li class="toc-d2"><a href="#backend-test-project">Backend test project</a></li><li class="toc-d3"><a href="#test-style">Test style</a></li><li class="toc-d3"><a href="#what-is-covered">What is covered</a></li><li class="toc-d3"><a href="#what-is-not-covered">What is not covered</a></li><li class="toc-d2"><a href="#flutter-tests">Flutter tests</a></li><li class="toc-d2"><a href="#quality-tools">Quality tools</a></li><li class="toc-d2"><a href="#recommended-next-tests-recommendation">Recommended next tests (Recommendation)</a></li><li class="toc-d2"><a href="#what-to-read-next">What to read next</a></li></ul></aside>
+</div>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

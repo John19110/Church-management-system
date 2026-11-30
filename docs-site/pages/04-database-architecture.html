@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Database Architecture · My Church Architecture</title>
+<meta name="description" content="Most business tables inherit ChurchEntity:">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem('docs-theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-root="../">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+  <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html"><svg viewBox="0 0 32 32" aria-hidden="true" class="logo"><rect width="32" height="32" rx="8"/><path d="M16 6v20M10 12h12" stroke-width="3"/></svg><span class="brand-name">My Church</span><span class="brand-sub">Architecture</span></a>
+  <div class="search" role="search">
+    <span class="search-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+    <input type="search" id="search-input" placeholder="Search docs" autocomplete="off" spellcheck="false" aria-label="Search documentation" aria-controls="search-results" aria-expanded="false">
+    <kbd class="search-kbd">/</kbd>
+    <div class="search-results" id="search-results" role="listbox" hidden></div>
+  </div>
+  <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark theme"><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  <a class="icon-btn" href="https://github.com/John19110/Church-management-system" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository"><svg viewBox="0 0 24 24" aria-hidden="true" class="filled"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><nav aria-label="Documentation"><div class="nav-group"><p class="nav-group-title">Start here</p><ul><li><a href="../index.html"><span>Home</span></a></li><li><a href="00-system-overview.html"><span class="nav-num">00</span><span>System Overview</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Backend</p><ul><li><a href="01-backend-architecture.html"><span class="nav-num">01</span><span>Backend Architecture</span></a></li><li><a href="02-api-request-lifecycle.html"><span class="nav-num">02</span><span>API and Request Lifecycle</span></a></li><li><a href="03-business-logic-and-repositories.html"><span class="nav-num">03</span><span>Business Logic and Repository Pattern</span></a></li><li><a href="04-database-architecture.html" class="active" aria-current="page"><span class="nav-num">04</span><span>Database Architecture</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Security</p><ul><li><a href="05-authentication-authorization.html"><span class="nav-num">05</span><span>Authentication and Authorization</span></a></li><li><a href="06-multi-tenancy.html"><span class="nav-num">06</span><span>Multi-Tenant Architecture (CRITICAL)</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Frontend</p><ul><li><a href="07-flutter-architecture.html"><span class="nav-num">07</span><span>Flutter Architecture</span></a></li><li><a href="08-frontend-backend-integration.html"><span class="nav-num">08</span><span>Frontend and Backend Integration</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Operations and quality</p><ul><li><a href="09-external-services-infrastructure.html"><span class="nav-num">09</span><span>External Services and Infrastructure</span></a></li><li><a href="10-testing-and-quality.html"><span class="nav-num">10</span><span>Testing and Quality</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Guides</p><ul><li><a href="11-developer-guide.html"><span class="nav-num">11</span><span>Developer Guide</span></a></li><li><a href="12-feature-walkthroughs.html"><span class="nav-num">12</span><span>Feature Implementation Walkthroughs</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Decisions</p><ul><li><a href="13-architecture-decisions-and-technical-debt.html"><span class="nav-num">13</span><span>Architecture Decisions and Technical Debt</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Reference</p><ul><li><a href="../index.html#glossary"><span>Glossary</span></a></li></ul></div></nav><div class="nav-group nav-public"><p class="nav-group-title">Public app pages</p><ul><li><a href="../privacy-policy.html">Privacy Policy</a></li><li><a href="../account-deletion/">Account Deletion</a></li><li><a href="../images/notifications/my-church-notification.png">Notification image</a></li></ul></div></aside>
+  <div class="sidebar-backdrop" hidden></div>
+  <main id="content" class="content">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Docs</a><span aria-hidden="true">/</span><span>Backend</span><span aria-hidden="true">/</span><span aria-current="page">Database Architecture</span></nav>
+    <article class="doc">
+<h1 id="04--database-architecture">04 — Database Architecture<a class="heading-anchor" href="#04--database-architecture" aria-label="Link to this section">#</a></h1>
+<h2 id="overview">Overview<a class="heading-anchor" href="#overview" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Engine</td>
+<td>Microsoft SQL Server</td>
+</tr>
+<tr>
+<td>ORM</td>
+<td>EF Core 10.0.11 (SQL Server provider), code-first with migrations</td>
+</tr>
+<tr>
+<td>Context</td>
+<td><code>Church.<wbr>DAL/<wbr>DBcontext/<wbr>ProgramContext.<wbr>cs</code>, inherits <code>IdentityDbContext&lt;ApplicationUser&gt;</code></td>
+</tr>
+<tr>
+<td>Entity configuration</td>
+<td><code>Church.<wbr>DAL/<wbr>Configurations/<wbr>*Configuration.<wbr>cs</code>, loaded with <code>ApplyConfigurationsFromAssembly</code></td>
+</tr>
+<tr>
+<td>Migrations</td>
+<td><code>Church.<wbr>DAL/<wbr>Migrations</code> (22 migrations, from <code>20260618130310_initial</code> to <code>20261128190000_RemoveServantJoiningDate</code>)</td>
+</tr>
+<tr>
+<td>Design-time factory</td>
+<td><code>Church.<wbr>DAL/<wbr>DBcontext/<wbr>ProgramContextFactory.<wbr>cs</code> (reads <code>.<wbr>.<wbr>/<wbr>Church.<wbr>API/<wbr>appsettings.<wbr>json</code> + <code>appsettings.<wbr>{env}.<wbr>json</code>)</td>
+</tr>
+<tr>
+<td>Connection string key</td>
+<td><code>ConnectionStrings:cs</code></td>
+</tr>
+<tr>
+<td>Hosting</td>
+<td>MonsterASP / databaseasp.net shared SQL Server (from <code>README.<wbr>md</code>, <code>Church.<wbr>DAL/<wbr>Scripts/<wbr>README-Migrations.<wbr>md</code>)</td>
+</tr>
+</tbody></table></div>
+<h2 id="the-tenant-base-class">The tenant base class<a class="heading-anchor" href="#the-tenant-base-class" aria-label="Link to this section">#</a></h2>
+<p>Most business tables inherit <code>ChurchEntity</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">C#</span></div><pre><code class="hljs language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">abstract</span> <span class="hljs-keyword">class</span> <span class="hljs-title">ChurchEntity</span>
+{
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">int</span>? ChurchId { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; }
+    <span class="hljs-keyword">public</span> ChurchModel? Church { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; }
+
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">int</span>? MeetingId { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; }
+    <span class="hljs-keyword">public</span> Meeting? Meeting { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; }
+}</code></pre></div>
+<p><strong>Why:</strong> inheriting <code>ChurchEntity</code> automatically gives the entity a tenant query filter, an index on
+<code>ChurchId</code>, and automatic <code>ChurchId</code>/<code>MeetingId</code> stamping in <code>SaveChanges</code> (see <a href="06-multi-tenancy.html">06</a>).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Inherits <code>ChurchEntity</code></th>
+<th>Does <strong>not</strong> inherit (filtered separately or not at all)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Member</code>, <code>Servant</code>, <code>Classroom</code>, <code>ClassroomServant</code>, <code>MeetingAllMembersViewer</code>, <code>AttendanceRecord</code>, <code>AttendanceCriterion</code>, <code>Exam</code>, <code>ExamResult</code>, <code>SpiritualCurriculum</code>, <code>Tool</code>, <code>CustomFieldDefinition</code>, <code>CustomFeature</code>, <code>CustomEntity</code>, <code>CustomEntityField</code>, <code>CustomEntityPermission</code>, <code>CustomEntityRecord</code>, <code>OrganizationModuleActivation</code>, <code>StockItem</code> (19 classes)</td>
+<td><code>Church</code> (filtered by <code>Id</code>), <code>Meeting</code> (filtered by <code>ChurchId</code>), <code>AttendanceSession</code>, <code>MemberContact</code>, <code>PhoneCall</code>, <code>CustomFieldOption</code>, <code>CustomFieldValue</code>, <code>AttendanceCriterionResult</code>, <code>CustomEntityFieldOption</code>, <code>CustomEntityRecordReference</code> (all filtered through their parent); <code>AccountDeletionRequest</code>, <code>ApplicationUser</code> and the other Identity tables (<strong>not filtered</strong>)</td>
+</tr>
+</tbody></table></div>
+<p>To re-check this list, search for <code>: ChurchEntity</code> in <code>Church.<wbr>DAL</code>.</p>
+<h2 id="core-er-diagram-organization-people-attendance">Core ER diagram (organization, people, attendance)<a class="heading-anchor" href="#core-er-diagram-organization-people-attendance" aria-label="Link to this section">#</a></h2>
+<p>Built from navigation properties and <code>Configurations/<wbr>*.<wbr>cs</code>. Delete behavior is shown where it is configured explicitly.</p>
+<div class="mermaid-block"><div class="mermaid-toolbar"><span>Diagram</span><button type="button" class="mermaid-expand" aria-pressed="false">Expand</button></div><pre class="mermaid">erDiagram
+    Church ||--o{ Meeting : &quot;has (Meeting.ChurchId)&quot;
+    Church ||--o{ Member : &quot;ChurchId&quot;
+    Church ||--o{ Servant : &quot;ChurchId&quot;
+    Church |o--o| Servant : &quot;PastorId (Restrict)&quot;
+
+    Meeting ||--o{ Classroom : &quot;MeetingId&quot;
+    Meeting ||--o{ Member : &quot;MeetingId&quot;
+    Meeting ||--o{ Servant : &quot;MeetingId&quot;
+    Meeting |o--o| Servant : &quot;LeaderServantId (Restrict)&quot;
+    Meeting ||--o{ AttendanceSession : &quot;MeetingId (Restrict)&quot;
+    Meeting ||--o{ AttendanceCriterion : &quot;MeetingId (Restrict)&quot;
+    Meeting ||--o{ MeetingAllMembersViewer : &quot;Cascade&quot;
+    Servant ||--o{ MeetingAllMembersViewer : &quot;Cascade&quot;
+
+    Classroom ||--o{ Member : &quot;ClassroomId nullable (Restrict)&quot;
+    Classroom |o--o| Servant : &quot;LeaderServantId (Restrict)&quot;
+    Classroom ||--o{ ClassroomServant : &quot;ClassroomId&quot;
+    Servant ||--o{ ClassroomServant : &quot;ServantId&quot;
+    Classroom ||--o{ AttendanceSession : &quot;ClassroomId nullable (Restrict)&quot;
+
+    ApplicationUser ||--o| Servant : &quot;ApplicationUserId unique (Cascade)&quot;
+    ApplicationUser ||--o{ AccountDeletionRequest : &quot;UserId (Cascade)&quot;
+
+    Member ||--o{ MemberContact : &quot;PhoneNumbers (Cascade)&quot;
+    MemberContact ||--o{ PhoneCall : &quot;CallsHistory (Cascade)&quot;
+
+    AttendanceSession ||--o{ AttendanceRecord : &quot;Records&quot;
+    Member ||--o{ AttendanceRecord : &quot;AttendanceHistory&quot;
+    AttendanceRecord ||--o{ AttendanceCriterionResult : &quot;Cascade&quot;
+    AttendanceCriterion ||--o{ AttendanceCriterionResult : &quot;Restrict&quot;
+
+    Member ||--o{ ExamResult : &quot;NoAction&quot;
+    Meeting ||--o{ ExamResult : &quot;Restrict&quot;</pre></div>
+<h3 id="key-entities">Key entities<a class="heading-anchor" href="#key-entities" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Entity</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Church</code> (<code>Church.<wbr>DAL.<wbr>Models.<wbr>Church</code>, alias <code>ChurchModel</code> in <code>ChurchAliases.<wbr>cs</code>)</td>
+<td>Tenant root. <code>PublicId</code> (max 16, unique) is the join code. <code>SupportedLanguages</code> (default <code>&quot;en,ar&quot;</code>), <code>DefaultLanguage</code>, <code>IsCustomizationLanguagesConfigured</code>.</td>
+</tr>
+<tr>
+<td><code>Meeting</code></td>
+<td><code>PublicId</code> (unique), <code>Weekly_appointment</code> (<code>TimeOnly</code>), <code>DayOfWeek</code>, <code>HasClassrooms</code>, <code>MemberViewMode</code> (<code>AssignedOnly</code> / <code>AllAndAssigned</code>).</td>
+</tr>
+<tr>
+<td><code>Classroom</code></td>
+<td>Belongs to a meeting. <code>AgeOfMembers</code>, <code>NumberOfDisplineMembers</code>.</td>
+</tr>
+<tr>
+<td><code>ClassroomServant</code></td>
+<td>Many-to-many link Servant ↔ Classroom. Composite key (<code>ServantId</code>, <code>ClassroomId</code>).</td>
+</tr>
+<tr>
+<td><code>MeetingAllMembersViewer</code></td>
+<td>Servants allowed to see <em>all</em> members of a meeting (when <code>MemberViewMode = AllAndAssigned</code>). Composite key (<code>MeetingId</code>, <code>ServantId</code>).</td>
+</tr>
+<tr>
+<td><code>Member</code></td>
+<td>Names <code>Name1.<wbr>.<wbr>3</code>, computed <code>FullName</code>, dates, <code>TotalNumberOfDaysAttended</code>, <code>LastAttendanceDate</code>, <code>BrothersNames</code> and <code>Notes</code> stored as <code>List&lt;string&gt;</code>, image fields.</td>
+</tr>
+<tr>
+<td><code>Servant</code></td>
+<td>Profile of a login user. One-to-one with <code>ApplicationUser</code> (unique index on <code>ApplicationUserId</code>).</td>
+</tr>
+<tr>
+<td><code>ApplicationUser</code></td>
+<td>Identity user. Login is by <code>PhoneNumber</code> (unique filtered index). <code>UserName</code> index is <strong>not</strong> unique. Holds <code>ChurchId</code>, <code>MeetingId</code>, <code>IsApproved</code>, <code>RegistrationStatus</code> (Pending / Approved / Rejected), requested church/meeting/role, approval audit fields, <code>PreferredLanguage</code>.</td>
+</tr>
+<tr>
+<td><code>AttendanceSession</code></td>
+<td><code>MeetingId</code> required, <code>ClassroomId</code> optional (null = meeting-level attendance), <code>CreatedAt</code> (<code>DateOnly</code>).</td>
+</tr>
+<tr>
+<td><code>AttendanceRecord</code></td>
+<td>Unique (<code>AttendanceSessionId</code>, <code>MemberId</code>). <code>Status</code> (Present / Absent / Late / Excused). Legacy columns <code>MadeHomeWork</code>, <code>HasTools</code> are still dual-written.</td>
+</tr>
+<tr>
+<td><code>AttendanceCriterion</code></td>
+<td>Per-meeting yes/no criteria. Soft delete <code>IsDeleted</code>; unique (<code>MeetingId</code>, <code>Name</code>) filtered to non-deleted rows.</td>
+</tr>
+<tr>
+<td><code>AttendanceCriterionResult</code></td>
+<td>Value per record and criterion, with display-name snapshots so history survives renames.</td>
+</tr>
+<tr>
+<td><code>Exam</code>, <code>ExamResult</code></td>
+<td>Exams per member.</td>
+</tr>
+<tr>
+<td><code>SpiritualCurriculum</code>, <code>Tool</code></td>
+<td>Have DbSets but no feature uses them (<strong>appears unused</strong>).</td>
+</tr>
+<tr>
+<td><code>AccountDeletionRequest</code></td>
+<td>Email-confirmed deletion requests. <code>Guid</code> key, unique <code>TokenHash</code>, status, timestamps, request IP.</td>
+</tr>
+</tbody></table></div>
+<h2 id="extensibility-er-diagram-custom-fields-custom-features-optional-modules">Extensibility ER diagram (custom fields, custom features, optional modules)<a class="heading-anchor" href="#extensibility-er-diagram-custom-fields-custom-features-optional-modules" aria-label="Link to this section">#</a></h2>
+<div class="mermaid-block"><div class="mermaid-toolbar"><span>Diagram</span><button type="button" class="mermaid-expand" aria-pressed="false">Expand</button></div><pre class="mermaid">erDiagram
+    CustomFieldDefinition ||--o{ CustomFieldOption : &quot;Options (Cascade)&quot;
+    CustomFieldDefinition ||--o{ CustomFieldValue : &quot;Values (Restrict)&quot;
+
+    CustomFeature ||--o{ CustomEntity : &quot;Entities (Cascade)&quot;
+    CustomEntity ||--o{ CustomEntityField : &quot;Fields (Cascade)&quot;
+    CustomEntity ||--o{ CustomEntityPermission : &quot;Permissions (Cascade)&quot;
+    CustomEntity ||--o{ CustomEntityRecord : &quot;Records (Cascade)&quot;
+    CustomEntityField ||--o{ CustomEntityFieldOption : &quot;Options (Cascade)&quot;
+    CustomEntityField }o--o| CustomEntity : &quot;TargetEntityId (Restrict)&quot;
+    CustomEntityField ||--o{ CustomEntityRecordReference : &quot;References (Restrict)&quot;
+    CustomEntityRecord ||--o{ CustomEntityRecordReference : &quot;References (Cascade)&quot;
+    CustomEntityRecordReference }o--o| CustomEntityRecord : &quot;TargetRecordId (Restrict)&quot;
+    CustomEntityRecordReference }o--o| Member : &quot;TargetMemberId (Restrict)&quot;
+    CustomEntityRecordReference }o--o| Servant : &quot;TargetServantId (Restrict)&quot;
+
+    Church ||--o{ OrganizationModuleActivation : &quot;ChurchId&quot;
+    Church ||--o{ StockItem : &quot;ChurchId&quot;</pre></div>
+<h3 id="custom-fields-eav">Custom fields (EAV)<a class="heading-anchor" href="#custom-fields-eav" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><code>CustomFieldDefinition</code> describes a field for an entity type. <code>EntityName</code> is one of
+<code>Member</code>, <code>Classroom</code>, <code>Servant</code>, <code>Meeting</code>, <code>Church</code>, <code>StockItem</code> (<code>CustomFieldEntityNames</code>).
+<code>DataType</code> is stored as a string: Text, LongText, Number, Decimal, Boolean, Date, DateTime, Json,
+SingleSelect, MultiSelect.</li>
+<li>Built-in columns are also provisioned as definitions (<code>EntityDefaultFieldProvisioner</code>,
+<code>EntityDefaultFieldTemplates</code>) so the unified form can render built-in and custom fields together.</li>
+<li><code>CustomFieldValue</code> stores one value per (<code>EntityName</code>, <code>EntityId</code>, <code>CustomFieldDefinitionId</code>) — unique index.
+<strong>There is no foreign key from <code>EntityId</code> to the real entity table.</strong> Cleaning values is the job of the code
+(for example <code>MemberRepository.<wbr>DeleteWithDependenciesAsync</code>, <code>StockItemRepository.<wbr>DeleteAsync</code>).</li>
+</ul>
+<p><strong>Why EAV:</strong> churches want different extra fields. EAV avoids schema changes per church, at the cost
+of weaker integrity and harder queries.</p>
+<h3 id="custom-features">Custom features<a class="heading-anchor" href="#custom-features" aria-label="Link to this section">#</a></h3>
+<p>A custom feature is a small user-defined app: entities (like tables), fields (17 field types as strings),
+role permissions (<code>CanCreate</code>, <code>CanRead</code>, <code>CanUpdate</code>, <code>CanDelete</code>), and records. Record data is stored as JSON
+in <code>CustomEntityRecord.<wbr>DataJson</code>. Links between records, members and servants are real rows in
+<code>CustomEntityRecordReference</code> so references can be validated and cleaned.</p>
+<h3 id="optional-modules">Optional modules<a class="heading-anchor" href="#optional-modules" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><code>OrganizationModuleActivation</code> stores whether a module (<code>ModuleId</code>, today only <code>&quot;stock&quot;</code>) is enabled, either
+church-wide (<code>MeetingId = null</code>) or for one meeting. A meeting row overrides the church row.</li>
+<li><code>StockItem</code> stores the inventory. A check constraint keeps <code>Amount &gt;= 0</code>.</li>
+</ul>
+<h2 id="delete-behavior-summary">Delete behavior summary<a class="heading-anchor" href="#delete-behavior-summary" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Relationship</th>
+<th>Behavior</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Member → MemberContact → PhoneCall</td>
+<td>Cascade</td>
+<td>Deleting a member removes contacts and call logs.</td>
+</tr>
+<tr>
+<td>Member → AttendanceRecord, ExamResult, CustomFieldValue</td>
+<td>Not cascaded</td>
+<td><code>MemberRepository.<wbr>DeleteWithDependenciesAsync</code> deletes them first with <code>ExecuteDeleteAsync</code> + <code>IgnoreQueryFilters</code>.</td>
+</tr>
+<tr>
+<td>Classroom → Member</td>
+<td>Restrict</td>
+<td>A classroom with members cannot be deleted until members move.</td>
+</tr>
+<tr>
+<td>Meeting → AttendanceSession / AttendanceCriterion</td>
+<td>Restrict</td>
+<td>Meetings with history cannot be deleted directly.</td>
+</tr>
+<tr>
+<td>ApplicationUser → Servant</td>
+<td>Cascade</td>
+<td>Deleting a login deletes its servant profile.</td>
+</tr>
+<tr>
+<td>Church → Pastor, Meeting/Classroom → LeaderServant</td>
+<td>Restrict</td>
+<td>A servant who is a leader cannot be deleted while assigned.</td>
+</tr>
+<tr>
+<td>CustomFeature → entities → fields/permissions/records</td>
+<td>Cascade</td>
+<td>Deleting a feature removes everything inside it.</td>
+</tr>
+</tbody></table></div>
+<h2 id="migrations">Migrations<a class="heading-anchor" href="#migrations" aria-label="Link to this section">#</a></h2>
+<div class="mermaid-block"><div class="mermaid-toolbar"><span>Diagram</span><button type="button" class="mermaid-expand" aria-pressed="false">Expand</button></div><pre class="mermaid">flowchart LR
+    A[&quot;Change entity or Configuration&quot;] --&gt; B[&quot;dotnet ef migrations add Name&quot;]
+    B --&gt; C[&quot;Review generated migration and snapshot&quot;]
+    C --&gt; D[&quot;Commit&quot;]
+    D --&gt; E[&quot;Deploy API&quot;]
+    E --&gt; F[&quot;Startup: MigrationRunner.MigrateAsync&quot;]
+    F --&gt; G[&quot;Startup: schema repair classes&quot;]</pre></div>
+<p>Facts from the code:</p>
+<ul>
+<li>Migrations run <strong>automatically at API startup</strong> (<code>DatabaseBootstrap.<wbr>ApplyMigrationsAndRepairSchemaAsync</code>).</li>
+<li><code>PendingModelChangesWarning</code> is <strong>ignored</strong> in <code>DatabaseServiceCollectionExtensions.<wbr>cs</code>. Some migrations were written
+by hand and the model snapshot can be behind the model. <code>Church.<wbr>Tests/<wbr>ModelSnapshotSyncTests.<wbr>cs</code> documents this.</li>
+<li>Startup <strong>schema repair</strong> classes in <code>Church.<wbr>API/<wbr>Infrastructure/<wbr>Database/</code> (<code>PublicIdSchemaRepair</code>,
+<code>RegistrationSchemaRepair</code>, <code>CustomFieldSchemaRepair</code>, <code>IdentitySchemaRepair</code>, <code>ConstraintSchemaRepair</code>) fix columns,
+indexes and data that migrations did not reliably create. They run every startup and should be idempotent.</li>
+<li><code>Church.<wbr>DAL/<wbr>Scripts/</code> contains SQL scripts for running changes by hand in the hosting panel when your PC cannot reach the database.</li>
+<li><code>dotnet-ef</code> 10.0.11 is pinned in <code>.<wbr>config/<wbr>dotnet-tools.<wbr>json</code>.</li>
+</ul>
+<p>Commands are in <a href="11-developer-guide.html#task-3-add-a-database-column-and-migration">11 — Developer Guide</a>.</p>
+<blockquote>
+<p><strong>Risk:</strong> because the snapshot can drift, <code>dotnet ef migrations add</code> may generate unexpected
+operations (re-creating things that already exist). Always read the generated migration before committing.</p>
+</blockquote>
+<h2 id="indexes-worth-knowing">Indexes worth knowing<a class="heading-anchor" href="#indexes-worth-knowing" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><code>ChurchId</code> index on every <code>ChurchEntity</code> (added in <code>ApplyChurchIdIndexes</code>).</li>
+<li>Unique: <code>Church.<wbr>PublicId</code>, <code>Meeting.<wbr>PublicId</code>, <code>Servant.<wbr>ApplicationUserId</code>, <code>ApplicationUser.<wbr>PhoneNumber</code> (filtered),
+(<code>AttendanceSessionId</code>, <code>MemberId</code>), (<code>AttendanceRecordId</code>, <code>AttendanceCriterionId</code>),
+(<code>EntityName</code>, <code>Name</code>, <code>ChurchId</code>, <code>MeetingId</code>) for custom field definitions,
+(<code>EntityName</code>, <code>EntityId</code>, <code>CustomFieldDefinitionId</code>) for custom field values,
+<code>AccountDeletionRequest.<wbr>TokenHash</code>.</li>
+</ul>
+<h2 id="what-to-read-next">What to read next<a class="heading-anchor" href="#what-to-read-next" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="06-multi-tenancy.html">06 — Multi-Tenant Architecture</a></li>
+</ul>
+
+    </article>
+    <nav class="pager" aria-label="Previous and next"><a class="pager-prev" href="03-business-logic-and-repositories.html"><span class="pager-label">Previous</span><span class="pager-title">Business Logic and Repository Pattern</span></a><a class="pager-next" href="05-authentication-authorization.html"><span class="pager-label">Next</span><span class="pager-title">Authentication and Authorization</span></a></nav>
+    <footer class="doc-footer">
+      Generated from <a href="https://github.com/John19110/Church-management-system/blob/main/docs/architecture/04-database-architecture.md" target="_blank" rel="noopener noreferrer">docs/architecture/04-database-architecture.md</a>. Edit the Markdown, not this page.
+    </footer>
+  </main>
+  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="toc-d2"><a href="#overview">Overview</a></li><li class="toc-d2"><a href="#the-tenant-base-class">The tenant base class</a></li><li class="toc-d2"><a href="#core-er-diagram-organization-people-attendance">Core ER diagram (organization, people, attendance)</a></li><li class="toc-d3"><a href="#key-entities">Key entities</a></li><li class="toc-d2"><a href="#extensibility-er-diagram-custom-fields-custom-features-optional-modules">Extensibility ER diagram (custom fields, custom features, optional modules)</a></li><li class="toc-d3"><a href="#custom-fields-eav">Custom fields (EAV)</a></li><li class="toc-d3"><a href="#custom-features">Custom features</a></li><li class="toc-d3"><a href="#optional-modules">Optional modules</a></li><li class="toc-d2"><a href="#delete-behavior-summary">Delete behavior summary</a></li><li class="toc-d2"><a href="#migrations">Migrations</a></li><li class="toc-d2"><a href="#indexes-worth-knowing">Indexes worth knowing</a></li><li class="toc-d2"><a href="#what-to-read-next">What to read next</a></li></ul></aside>
+</div>
+<script src="../assets/vendor/mermaid.min.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

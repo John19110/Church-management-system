@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business Logic and Repository Pattern · My Church Architecture</title>
+<meta name="description" content="Each feature has:">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem('docs-theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-root="../">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+  <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html"><svg viewBox="0 0 32 32" aria-hidden="true" class="logo"><rect width="32" height="32" rx="8"/><path d="M16 6v20M10 12h12" stroke-width="3"/></svg><span class="brand-name">My Church</span><span class="brand-sub">Architecture</span></a>
+  <div class="search" role="search">
+    <span class="search-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+    <input type="search" id="search-input" placeholder="Search docs" autocomplete="off" spellcheck="false" aria-label="Search documentation" aria-controls="search-results" aria-expanded="false">
+    <kbd class="search-kbd">/</kbd>
+    <div class="search-results" id="search-results" role="listbox" hidden></div>
+  </div>
+  <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark theme"><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  <a class="icon-btn" href="https://github.com/John19110/Church-management-system" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository"><svg viewBox="0 0 24 24" aria-hidden="true" class="filled"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><nav aria-label="Documentation"><div class="nav-group"><p class="nav-group-title">Start here</p><ul><li><a href="../index.html"><span>Home</span></a></li><li><a href="00-system-overview.html"><span class="nav-num">00</span><span>System Overview</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Backend</p><ul><li><a href="01-backend-architecture.html"><span class="nav-num">01</span><span>Backend Architecture</span></a></li><li><a href="02-api-request-lifecycle.html"><span class="nav-num">02</span><span>API and Request Lifecycle</span></a></li><li><a href="03-business-logic-and-repositories.html" class="active" aria-current="page"><span class="nav-num">03</span><span>Business Logic and Repository Pattern</span></a></li><li><a href="04-database-architecture.html"><span class="nav-num">04</span><span>Database Architecture</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Security</p><ul><li><a href="05-authentication-authorization.html"><span class="nav-num">05</span><span>Authentication and Authorization</span></a></li><li><a href="06-multi-tenancy.html"><span class="nav-num">06</span><span>Multi-Tenant Architecture (CRITICAL)</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Frontend</p><ul><li><a href="07-flutter-architecture.html"><span class="nav-num">07</span><span>Flutter Architecture</span></a></li><li><a href="08-frontend-backend-integration.html"><span class="nav-num">08</span><span>Frontend and Backend Integration</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Operations and quality</p><ul><li><a href="09-external-services-infrastructure.html"><span class="nav-num">09</span><span>External Services and Infrastructure</span></a></li><li><a href="10-testing-and-quality.html"><span class="nav-num">10</span><span>Testing and Quality</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Guides</p><ul><li><a href="11-developer-guide.html"><span class="nav-num">11</span><span>Developer Guide</span></a></li><li><a href="12-feature-walkthroughs.html"><span class="nav-num">12</span><span>Feature Implementation Walkthroughs</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Decisions</p><ul><li><a href="13-architecture-decisions-and-technical-debt.html"><span class="nav-num">13</span><span>Architecture Decisions and Technical Debt</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Reference</p><ul><li><a href="../index.html#glossary"><span>Glossary</span></a></li></ul></div></nav><div class="nav-group nav-public"><p class="nav-group-title">Public app pages</p><ul><li><a href="../privacy-policy.html">Privacy Policy</a></li><li><a href="../account-deletion/">Account Deletion</a></li><li><a href="../images/notifications/my-church-notification.png">Notification image</a></li></ul></div></aside>
+  <div class="sidebar-backdrop" hidden></div>
+  <main id="content" class="content">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Docs</a><span aria-hidden="true">/</span><span>Backend</span><span aria-hidden="true">/</span><span aria-current="page">Business Logic and Repository Pattern</span></nav>
+    <article class="doc">
+<h1 id="03--business-logic-and-repository-pattern">03 — Business Logic and Repository Pattern<a class="heading-anchor" href="#03--business-logic-and-repository-pattern" aria-label="Link to this section">#</a></h1>
+<h2 id="the-pattern">The pattern<a class="heading-anchor" href="#the-pattern" aria-label="Link to this section">#</a></h2>
+<div class="mermaid-block"><div class="mermaid-toolbar"><span>Diagram</span><button type="button" class="mermaid-expand" aria-pressed="false">Expand</button></div><pre class="mermaid">flowchart LR
+    C[&quot;Controller&lt;br/&gt;Church.API/Controllers&quot;] --&gt;|&quot;IXxxManager&quot;| M[&quot;Manager&lt;br/&gt;Church.BLL/Manager/Implementations&quot;]
+    M --&gt;|&quot;IXxxRepository&quot;| R[&quot;Repository&lt;br/&gt;Church.DAL/Repository/Implementations&quot;]
+    M --&gt;|&quot;IUnitOfWork (multi-step writes)&quot;| U[&quot;UnitOfWork&quot;]
+    M --&gt;|&quot;ICacheService&quot;| CA[&quot;MemoryCacheService&quot;]
+    M --&gt;|&quot;ITenantContext / ICurrentUserContext&quot;| T[&quot;Request context&quot;]
+    R --&gt; P[&quot;ProgramContext&quot;]
+    U --&gt; P</pre></div>
+<p>Each feature has:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>Naming</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Controller</td>
+<td><code>XxxController</code></td>
+<td><code>StockItemController</code></td>
+</tr>
+<tr>
+<td>Manager interface</td>
+<td><code>Church.<wbr>BLL/<wbr>Manager/<wbr>Interfaces/<wbr>IXxxManager.<wbr>cs</code></td>
+<td><code>IStockItemManager</code></td>
+</tr>
+<tr>
+<td>Manager</td>
+<td><code>Church.<wbr>BLL/<wbr>Manager/<wbr>Implementations/<wbr>XxxManager.<wbr>cs</code></td>
+<td><code>StockItemManager</code></td>
+</tr>
+<tr>
+<td>Repository interface</td>
+<td><code>Church.<wbr>DAL/<wbr>Repository/<wbr>Interfaces/<wbr>IXxxRepository.<wbr>cs</code></td>
+<td><code>IStockItemRepository</code></td>
+</tr>
+<tr>
+<td>Repository</td>
+<td><code>Church.<wbr>DAL/<wbr>Repository/<wbr>Implementations/<wbr>XxxRepository.<wbr>cs</code></td>
+<td><code>StockItemRepository</code></td>
+</tr>
+<tr>
+<td>DTOs</td>
+<td><code>Church.<wbr>BLL/<wbr>DTOS/<wbr>.<wbr>.<wbr>.</code></td>
+<td><code>StockItemCreateDto</code>, <code>StockItemReadDto</code></td>
+</tr>
+</tbody></table></div>
+<p><strong>Why managers exist:</strong> controllers should not know business rules, and repositories should not know
+who the user is. The manager is the only place where &quot;who is calling&quot;, &quot;is this allowed&quot;, and
+&quot;what data changes&quot; meet.</p>
+<p><strong>Why interfaces:</strong> they let the DI container swap implementations, and they let tests replace a
+repository with a mock (Moq) or a real Sqlite-backed <code>ProgramContext</code>.</p>
+<p>There is <strong>no CQRS and no MediatR</strong>. Reads and writes go through the same manager.</p>
+<h2 id="what-a-manager-does">What a manager does<a class="heading-anchor" href="#what-a-manager-does" aria-label="Link to this section">#</a></h2>
+<p>A manager method usually follows the same steps. <code>StockItemManager.<wbr>CreateAsync</code> is the cleanest example:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">C#</span></div><pre><code class="hljs language-csharp"><span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">async</span> Task&lt;StockItemReadDto&gt; <span class="hljs-title">CreateAsync</span>(<span class="hljs-params">StockItemCreateDto dto</span>)</span>
+{
+    <span class="hljs-keyword">await</span> EnsureStockEnabledAsync();      <span class="hljs-comment">// 1. feature switched on? (and authenticated)</span>
+    EnsureCanManageStock();               <span class="hljs-comment">// 2. role allowed?</span>
+    ValidateWrite(dto.Name, dto.Amount);  <span class="hljs-comment">// 3. input valid? -&gt; ValidationException</span>
+
+    <span class="hljs-keyword">var</span> item = <span class="hljs-keyword">new</span> StockItem              <span class="hljs-comment">// 4. build entity</span>
+    {
+        Name = dto.Name.Trim(),
+        Amount = dto.Amount,
+        CreatedAtUtc = DateTime.UtcNow,
+        CreatedBy = _currentUser.UserId,
+        ChurchId = RequireChurchId(),                 <span class="hljs-comment">// 5. tenant from ITenantContext</span>
+        MeetingId = ResolveCreatedMeetingId()         <span class="hljs-comment">//    null for SuperAdmin = church-wide</span>
+    };
+
+    <span class="hljs-keyword">await</span> _repository.AddAsync(item);     <span class="hljs-comment">// 6. persist</span>
+    <span class="hljs-keyword">await</span> _repository.SaveChangesAsync();
+    <span class="hljs-keyword">return</span> ToDto(item);                   <span class="hljs-comment">// 7. map to DTO</span>
+}</code></pre></div>
+<p>The common steps are:</p>
+<ol>
+<li><strong>Authentication / context check.</strong> <code>ICurrentUserContext.<wbr>IsAuthenticated</code>, <code>ITenantContext.<wbr>ChurchId</code>.</li>
+<li><strong>Permission check.</strong> Role checks (<code>IsInRole(&quot;Admin&quot;)</code>), and ownership checks such as
+<code>ChurchManager.<wbr>EnsureCallerOwnsChurch</code> or <code>MemberManager.<wbr>EnsureCallerCanAccessMeetingAsync</code>.</li>
+<li><strong>Validation.</strong> Throw <code>ValidationException(Dictionary&lt;string, string[]&gt;)</code> so the client gets field errors.</li>
+<li><strong>Load / change entities</strong> through repositories.</li>
+<li><strong>Save.</strong> Either the repository saves, or the manager calls <code>SaveChangesAsync</code> / <code>IUnitOfWork</code>.</li>
+<li><strong>Invalidate cache</strong> when data changed.</li>
+<li><strong>Map to DTO.</strong> AutoMapper (<code>MappingProfile</code>) in older managers, hand-written <code>ToDto</code> in newer ones.</li>
+</ol>
+<h3 id="managers-in-the-codebase">Managers in the codebase<a class="heading-anchor" href="#managers-in-the-codebase" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Manager</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>AccountManager</code></td>
+<td>Login, all registration flows, JWT claims, language preferences</td>
+</tr>
+<tr>
+<td><code>AdminManager</code></td>
+<td>Meeting admin approvals (pending servants/users, classroom assignment)</td>
+</tr>
+<tr>
+<td><code>SuperAdminManager</code></td>
+<td>Church-level approvals (pending admins/users)</td>
+</tr>
+<tr>
+<td><code>ChurchManager</code></td>
+<td>Church settings, languages, pastor</td>
+</tr>
+<tr>
+<td><code>MeetingManager</code></td>
+<td>Meetings CRUD, visible meetings, meeting servants</td>
+</tr>
+<tr>
+<td><code>ClassroomManager</code></td>
+<td>Classrooms CRUD, visible classrooms, servant assignments</td>
+</tr>
+<tr>
+<td><code>MemberManager</code></td>
+<td>Members CRUD, meeting/classroom member lists, images</td>
+</tr>
+<tr>
+<td><code>ServantManager</code></td>
+<td>Servants CRUD, own profile</td>
+</tr>
+<tr>
+<td><code>AttendanceManager</code></td>
+<td>Attendance sessions and records</td>
+</tr>
+<tr>
+<td><code>AttendanceCriterionManager</code></td>
+<td>Configurable attendance criteria per meeting</td>
+</tr>
+<tr>
+<td><code>CustomFieldManager</code></td>
+<td>Custom field definitions and values</td>
+</tr>
+<tr>
+<td><code>CustomFeatureManager</code></td>
+<td>Custom features, entities, fields, permissions, records</td>
+</tr>
+<tr>
+<td><code>OptionalModuleManager</code></td>
+<td>Enable/disable optional modules</td>
+</tr>
+<tr>
+<td><code>StockItemManager</code></td>
+<td>Stock (inventory) module</td>
+</tr>
+<tr>
+<td><code>UnifiedEntityFormManager</code></td>
+<td>Schema-driven forms for built-in entities + custom fields</td>
+</tr>
+<tr>
+<td><code>FileManager</code></td>
+<td>Saves uploaded images to <code>wwwroot/<wbr>{folder}</code> (older file helper)</td>
+</tr>
+<tr>
+<td><code>MemberExcelService</code> (in <code>Church.<wbr>Excel</code>)</td>
+<td>Excel template, preview, import, export</td>
+</tr>
+</tbody></table></div>
+<p>Other BLL services (in <code>Church.<wbr>BLL/<wbr>Services</code>): <code>AccountDeletionService</code>, <code>PublicIdResolver</code>
+(+ church/meeting public id services), <code>UserRegistrationApprovalService</code>, <code>CustomFieldValidator</code>,
+<code>CustomFieldHelper</code>, <code>PhoneNumberNormalizer</code>, <code>ImageUploadValidator</code>, <code>ServantProfileService</code>
+(in <code>Church.<wbr>BLL/<wbr>Application/<wbr>Servants</code>).</p>
+<h2 id="what-a-repository-does">What a repository does<a class="heading-anchor" href="#what-a-repository-does" aria-label="Link to this section">#</a></h2>
+<p>Repositories wrap <code>ProgramContext</code> queries. They are thin on purpose: no role checks, no HTTP.</p>
+<p><code>StockItemRepository</code> shows the typical shapes:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">C#</span></div><pre><code class="hljs language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">async</span> Task&lt;IReadOnlyList&lt;StockItem&gt;&gt; GetAllAsync(<span class="hljs-built_in">string</span>? search = <span class="hljs-literal">null</span>)
+{
+    <span class="hljs-keyword">var</span> query = _context.StockItems.AsNoTracking().AsQueryable();   <span class="hljs-comment">// read-only: no tracking</span>
+    <span class="hljs-comment">// ... optional search filter ...</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-keyword">await</span> query.OrderBy(i =&gt; i.Name).ToListAsync();
+}
+
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">async</span> Task&lt;<span class="hljs-built_in">int</span>?&gt; TryIncreaseAmountAsync(<span class="hljs-built_in">int</span> id)
+{
+    <span class="hljs-keyword">var</span> rows = <span class="hljs-keyword">await</span> _context.StockItems
+        .Where(i =&gt; i.Id == id)
+        .ExecuteUpdateAsync(s =&gt; s.SetProperty(i =&gt; i.Amount, i =&gt; i.Amount + <span class="hljs-number">1</span>)); <span class="hljs-comment">// atomic in SQL</span>
+    <span class="hljs-comment">// ...</span>
+}</code></pre></div>
+<p>Things to know about repositories:</p>
+<ul>
+<li><strong>Tenant filters apply automatically.</strong> A repository does not add <code>Where(x =&gt; x.<wbr>ChurchId == .<wbr>.<wbr>.<wbr>)</code>;
+<code>ProgramContext</code> does it (see <a href="06-multi-tenancy.html">06</a>). <code>ExecuteUpdateAsync</code> / <code>ExecuteDeleteAsync</code>
+are also filtered.</li>
+<li><strong><code>IgnoreQueryFilters()</code> is used on purpose</strong> in a few methods: anonymous flows (login, registration by
+PublicId), cascade cleanup (<code>MemberRepository.<wbr>DeleteWithDependenciesAsync</code>, <code>StockItemRepository.<wbr>DeleteAsync</code>),
+and special views (<code>MemberRepository.<wbr>GetAllByMeetingForTenantAsync</code>, <code>GetByIdIgnoringFiltersAsync</code>).
+Every one of these must re-check <code>ChurchId</code> manually.</li>
+<li><strong><code>AsNoTracking()</code></strong> is used for reads that are not modified. Methods that return entities for editing
+(for example <code>AttendanceRepository.<wbr>Get</code>) stay tracked.</li>
+</ul>
+<h3 id="who-calls-savechanges-inconsistent">Who calls <code>SaveChanges</code>? (inconsistent)<a class="heading-anchor" href="#who-calls-savechanges-inconsistent" aria-label="Link to this section">#</a></h3>
+<p>There are two styles in the codebase:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Style</th>
+<th>Examples</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Repository saves inside the method</td>
+<td><code>ChurchRepository.<wbr>AddAsync</code>, <code>MemberRepository.<wbr>AddAsync</code>, <code>AttendanceRepository.<wbr>Take</code>, <code>ServantRepository.<wbr>EnsureServantProfileAsync</code></td>
+<td>Simple, but several calls in one operation are separate commits unless wrapped in a transaction.</td>
+</tr>
+<tr>
+<td>Manager saves explicitly</td>
+<td><code>StockItemRepository.<wbr>AddAsync</code> + <code>_repository.<wbr>SaveChangesAsync()</code>, <code>IUnitOfWork.<wbr>SaveChangesAsync()</code></td>
+<td>The manager controls when data is committed.</td>
+</tr>
+</tbody></table></div>
+<p>Before changing a repository, check which style it uses. Do not assume <code>AddAsync</code> saves.</p>
+<h2 id="unit-of-work-and-transactions">Unit of Work and transactions<a class="heading-anchor" href="#unit-of-work-and-transactions" aria-label="Link to this section">#</a></h2>
+<p><code>Church.<wbr>DAL/<wbr>Repository/<wbr>Implementations/<wbr>UnitOfWork.<wbr>cs</code> (in the global namespace) implements <code>IUnitOfWork</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">C#</span></div><pre><code class="hljs language-csharp"><span class="hljs-function"><span class="hljs-keyword">public</span> Task <span class="hljs-title">ExecuteInTransactionAsync</span>(<span class="hljs-params">Func&lt;Task&gt; operation</span>)</span>
+{
+    <span class="hljs-keyword">var</span> strategy = _context.Database.CreateExecutionStrategy();
+    <span class="hljs-keyword">return</span> strategy.ExecuteAsync(<span class="hljs-keyword">async</span> () =&gt;
+    {
+        <span class="hljs-keyword">await</span> ClearTransactionAsync();
+        _transaction = <span class="hljs-keyword">await</span> _context.Database.BeginTransactionAsync();
+        <span class="hljs-keyword">try</span>
+        {
+            <span class="hljs-keyword">await</span> operation();
+            <span class="hljs-keyword">if</span> (_transaction != <span class="hljs-literal">null</span>)
+                <span class="hljs-keyword">await</span> CommitAsync();
+        }
+        <span class="hljs-keyword">catch</span>
+        {
+            <span class="hljs-keyword">await</span> RollbackAsync();
+            <span class="hljs-keyword">throw</span>;
+        }
+    });
+}</code></pre></div>
+<p><strong>Why the execution strategy:</strong> SQL Server retry-on-failure is enabled. EF Core does not allow a
+user-started transaction outside an execution strategy when retries are on. Wrapping the whole
+operation lets EF retry the entire unit if the connection drops.</p>
+<p><strong>Who uses it:</strong> the registration flows in <code>AccountManager</code> (create church + user + servant + meeting in one
+transaction). Because all repositories share the same scoped <code>ProgramContext</code>, the repositories&#39;
+internal <code>SaveChangesAsync</code> calls happen inside the open transaction.</p>
+<blockquote>
+<p>Rule: if one user action writes more than one aggregate (for example a church <em>and</em> a user),
+use <code>_unitOfWork.<wbr>ExecuteInTransactionAsync</code>.</p>
+</blockquote>
+<h2 id="caching">Caching<a class="heading-anchor" href="#caching" aria-label="Link to this section">#</a></h2>
+<p>The server cache is in-process memory, shared by all requests on one App Service instance.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>File</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ICacheService</code></td>
+<td><code>Church.<wbr>BLL/<wbr>Abstractions/<wbr>Caching/<wbr>ICacheService.<wbr>cs</code></td>
+<td><code>GetOrCreateAsync</code>, <code>TryGetAsync</code>, <code>SetAsync</code>, <code>RemoveAsync</code>, <code>RemoveTenantSegmentAsync</code></td>
+</tr>
+<tr>
+<td><code>MemoryCacheService</code></td>
+<td><code>Church.<wbr>API/<wbr>Infrastructure/<wbr>Caching/<wbr>MemoryCacheService.<wbr>cs</code></td>
+<td>Singleton. Uses <code>IMemoryCache</code>, one in-flight factory per key (stampede protection), tracks keys per tenant for invalidation.</td>
+</tr>
+<tr>
+<td><code>ICacheKeyBuilder</code> / <code>TenantAwareCacheKeyBuilder</code></td>
+<td><code>Church.<wbr>API/<wbr>Infrastructure/<wbr>Caching/<wbr>TenantAwareCacheKeyBuilder.<wbr>cs</code></td>
+<td>Builds <code>tenant:{churchId}[:role:{role}][:user:{userId}]:{segment}:k=v</code></td>
+</tr>
+<tr>
+<td><code>ICacheContextAccessor</code> / <code>HttpCacheContextAccessor</code></td>
+<td><code>Church.<wbr>API/<wbr>Infrastructure/<wbr>Caching/<wbr>HttpCacheContextAccessor.<wbr>cs</code></td>
+<td>Gives the current tenant/role/user. Returns <code>null</code> when there is no <code>ChurchId</code>; managers then skip the cache.</td>
+</tr>
+<tr>
+<td><code>CacheTtls</code></td>
+<td><code>Church.<wbr>BLL/<wbr>Abstractions/<wbr>Caching/<wbr>CacheTtls.<wbr>cs</code></td>
+<td>Settings 30 min, Dashboard 5 min, Ministries 15 min, Statistics 2 min, ...</td>
+</tr>
+</tbody></table></div>
+<p>Typical use (<code>ChurchManager.<wbr>GetByIdAsync</code>):</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">C#</span></div><pre><code class="hljs language-csharp"><span class="hljs-keyword">var</span> ctx = _cacheContext.TryGet();
+<span class="hljs-keyword">if</span> (ctx <span class="hljs-keyword">is</span> <span class="hljs-literal">null</span>)
+    <span class="hljs-keyword">return</span> <span class="hljs-keyword">await</span> LoadChurchAsync(id);          <span class="hljs-comment">// never cache without a tenant</span>
+
+<span class="hljs-keyword">var</span> key = _cacheKeys.Tenant(<span class="hljs-string">&quot;settings&quot;</span>, (<span class="hljs-string">&quot;churchId&quot;</span>, id));
+<span class="hljs-keyword">return</span> <span class="hljs-keyword">await</span> _cache.GetOrCreateAsync(key, <span class="hljs-keyword">new</span> CacheEntryOptions(CacheTtls.Settings), ctx,
+    _ =&gt; LoadChurchAsync(id));</code></pre></div>
+<p>Invalidation after writes is by <strong>segment, for the whole church</strong>:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">C#</span></div><pre><code class="hljs language-csharp"><span class="hljs-keyword">await</span> _cache.RemoveTenantSegmentAsync(<span class="hljs-string">&quot;member-list&quot;</span>, ctx);
+<span class="hljs-keyword">await</span> _cache.RemoveTenantSegmentAsync(<span class="hljs-string">&quot;dashboard&quot;</span>, ctx);
+<span class="hljs-keyword">await</span> _cache.RemoveTenantSegmentAsync(<span class="hljs-string">&quot;statistics&quot;</span>, ctx);</code></pre></div>
+<p><code>RemoveTenantSegmentAsync</code> removes every key of that church whose text contains <code>&quot;:&quot; + segment</code>.</p>
+<blockquote>
+<p><strong>Important risk:</strong> most list keys use <code>Tenant(.<wbr>.<wbr>.<wbr>)</code> or <code>TenantRole(.<wbr>.<wbr>.<wbr>)</code> and do <strong>not</strong> include the
+meeting, classroom or user. Two users with the same role but different meetings/classrooms in the
+same church can share a cache entry for up to its TTL. Details and fix in
+<a href="06-multi-tenancy.html#cache-and-tenant-isolation">06</a> and <a href="13-architecture-decisions-and-technical-debt.html">13</a>.</p>
+</blockquote>
+<p><code>StockItemManager</code> does not cache at all. When adding a new feature, prefer <strong>no cache</strong> unless you
+have a measured performance need, and then include every scope dimension in the key.</p>
+<h2 id="automapper-vs-manual-mapping">AutoMapper vs manual mapping<a class="heading-anchor" href="#automapper-vs-manual-mapping" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><code>Church.<wbr>BLL/<wbr>AutoMapper/<wbr>MappingProfile.<wbr>cs</code> holds maps for older entities (Member, Servant, Classroom, Attendance, ...).</li>
+<li>Newer code (Stock, Church read DTO, custom features) maps by hand. Manual mapping is easier to read
+and does not hide missing fields, so it is the recommended style for new features (<strong>Recommendation</strong>).</li>
+</ul>
+<h2 id="exceptions-as-control-flow">Exceptions as control flow<a class="heading-anchor" href="#exceptions-as-control-flow" aria-label="Link to this section">#</a></h2>
+<p>Managers report problems by throwing. The middleware converts them (full table in <a href="02-api-request-lifecycle.html#error-responses">02</a>).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>You want the client to see</th>
+<th>Throw</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Field validation errors</td>
+<td><code>ValidationException(new Dictionary&lt;string,string[]&gt;{ [&quot;Field&quot;] = new[]{&quot;msg&quot;} })</code></td>
+</tr>
+<tr>
+<td>&quot;Not found&quot;</td>
+<td><code>NotFoundException(&quot;.<wbr>.<wbr>.<wbr>&quot;)</code></td>
+</tr>
+<tr>
+<td>&quot;Not allowed&quot;</td>
+<td>Today the code throws <code>UnauthorizedAccessException</code> (becomes <strong>401</strong>). See <a href="13-architecture-decisions-and-technical-debt.html">13</a> for why this is a problem.</td>
+</tr>
+<tr>
+<td>Anything with a user-visible message</td>
+<td><strong>Do not</strong> use <code>InvalidOperationException</code> or <code>ArgumentException</code>; their messages are hidden.</td>
+</tr>
+</tbody></table></div>
+<h2 id="what-to-read-next">What to read next<a class="heading-anchor" href="#what-to-read-next" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="04-database-architecture.html">04 — Database Architecture</a></li>
+<li><a href="06-multi-tenancy.html">06 — Multi-Tenant Architecture</a></li>
+</ul>
+
+    </article>
+    <nav class="pager" aria-label="Previous and next"><a class="pager-prev" href="02-api-request-lifecycle.html"><span class="pager-label">Previous</span><span class="pager-title">API and Request Lifecycle</span></a><a class="pager-next" href="04-database-architecture.html"><span class="pager-label">Next</span><span class="pager-title">Database Architecture</span></a></nav>
+    <footer class="doc-footer">
+      Generated from <a href="https://github.com/John19110/Church-management-system/blob/main/docs/architecture/03-business-logic-and-repositories.md" target="_blank" rel="noopener noreferrer">docs/architecture/03-business-logic-and-repositories.md</a>. Edit the Markdown, not this page.
+    </footer>
+  </main>
+  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="toc-d2"><a href="#the-pattern">The pattern</a></li><li class="toc-d2"><a href="#what-a-manager-does">What a manager does</a></li><li class="toc-d3"><a href="#managers-in-the-codebase">Managers in the codebase</a></li><li class="toc-d2"><a href="#what-a-repository-does">What a repository does</a></li><li class="toc-d3"><a href="#who-calls-savechanges-inconsistent">Who calls SaveChanges? (inconsistent)</a></li><li class="toc-d2"><a href="#unit-of-work-and-transactions">Unit of Work and transactions</a></li><li class="toc-d2"><a href="#caching">Caching</a></li><li class="toc-d2"><a href="#automapper-vs-manual-mapping">AutoMapper vs manual mapping</a></li><li class="toc-d2"><a href="#exceptions-as-control-flow">Exceptions as control flow</a></li><li class="toc-d2"><a href="#what-to-read-next">What to read next</a></li></ul></aside>
+</div>
+<script src="../assets/vendor/mermaid.min.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

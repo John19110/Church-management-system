@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System Overview · My Church Architecture</title>
+<meta name="description" content="My Church (كنيستي) helps churches run Sunday schools and youth meetings. Churches use it to:">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem('docs-theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-root="../">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+  <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html"><svg viewBox="0 0 32 32" aria-hidden="true" class="logo"><rect width="32" height="32" rx="8"/><path d="M16 6v20M10 12h12" stroke-width="3"/></svg><span class="brand-name">My Church</span><span class="brand-sub">Architecture</span></a>
+  <div class="search" role="search">
+    <span class="search-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+    <input type="search" id="search-input" placeholder="Search docs" autocomplete="off" spellcheck="false" aria-label="Search documentation" aria-controls="search-results" aria-expanded="false">
+    <kbd class="search-kbd">/</kbd>
+    <div class="search-results" id="search-results" role="listbox" hidden></div>
+  </div>
+  <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark theme"><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  <a class="icon-btn" href="https://github.com/John19110/Church-management-system" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository"><svg viewBox="0 0 24 24" aria-hidden="true" class="filled"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><nav aria-label="Documentation"><div class="nav-group"><p class="nav-group-title">Start here</p><ul><li><a href="../index.html"><span>Home</span></a></li><li><a href="00-system-overview.html" class="active" aria-current="page"><span class="nav-num">00</span><span>System Overview</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Backend</p><ul><li><a href="01-backend-architecture.html"><span class="nav-num">01</span><span>Backend Architecture</span></a></li><li><a href="02-api-request-lifecycle.html"><span class="nav-num">02</span><span>API and Request Lifecycle</span></a></li><li><a href="03-business-logic-and-repositories.html"><span class="nav-num">03</span><span>Business Logic and Repository Pattern</span></a></li><li><a href="04-database-architecture.html"><span class="nav-num">04</span><span>Database Architecture</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Security</p><ul><li><a href="05-authentication-authorization.html"><span class="nav-num">05</span><span>Authentication and Authorization</span></a></li><li><a href="06-multi-tenancy.html"><span class="nav-num">06</span><span>Multi-Tenant Architecture (CRITICAL)</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Frontend</p><ul><li><a href="07-flutter-architecture.html"><span class="nav-num">07</span><span>Flutter Architecture</span></a></li><li><a href="08-frontend-backend-integration.html"><span class="nav-num">08</span><span>Frontend and Backend Integration</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Operations and quality</p><ul><li><a href="09-external-services-infrastructure.html"><span class="nav-num">09</span><span>External Services and Infrastructure</span></a></li><li><a href="10-testing-and-quality.html"><span class="nav-num">10</span><span>Testing and Quality</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Guides</p><ul><li><a href="11-developer-guide.html"><span class="nav-num">11</span><span>Developer Guide</span></a></li><li><a href="12-feature-walkthroughs.html"><span class="nav-num">12</span><span>Feature Implementation Walkthroughs</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Decisions</p><ul><li><a href="13-architecture-decisions-and-technical-debt.html"><span class="nav-num">13</span><span>Architecture Decisions and Technical Debt</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Reference</p><ul><li><a href="../index.html#glossary"><span>Glossary</span></a></li></ul></div></nav><div class="nav-group nav-public"><p class="nav-group-title">Public app pages</p><ul><li><a href="../privacy-policy.html">Privacy Policy</a></li><li><a href="../account-deletion/">Account Deletion</a></li><li><a href="../images/notifications/my-church-notification.png">Notification image</a></li></ul></div></aside>
+  <div class="sidebar-backdrop" hidden></div>
+  <main id="content" class="content">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Docs</a><span aria-hidden="true">/</span><span>Start here</span><span aria-hidden="true">/</span><span aria-current="page">System Overview</span></nav>
+    <article class="doc">
+<h1 id="00--system-overview">00 — System Overview<a class="heading-anchor" href="#00--system-overview" aria-label="Link to this section">#</a></h1>
+<h2 id="what-the-system-does">What the system does<a class="heading-anchor" href="#what-the-system-does" aria-label="Link to this section">#</a></h2>
+<p>My Church (كنيستي) helps churches run Sunday schools and youth meetings. Churches use it to:</p>
+<ul>
+<li>register a church, its meetings and classrooms,</li>
+<li>manage members (children/youth) and servants (volunteer teachers),</li>
+<li>take attendance, with configurable attendance criteria,</li>
+<li>approve or reject people who self-register,</li>
+<li>add custom fields and custom &quot;features&quot; without code changes,</li>
+<li>switch on optional modules (today only <strong>stock / inventory</strong>),</li>
+<li>import and export members with Excel,</li>
+<li>let users delete their account (required by app stores).</li>
+</ul>
+<p>The app is bilingual (English and Arabic, with right-to-left layout for Arabic).</p>
+<h2 id="the-parts">The parts<a class="heading-anchor" href="#the-parts" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Folder</th>
+<th>Technology</th>
+<th>Why it exists</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Web API</td>
+<td><code>Church.<wbr>API/</code></td>
+<td>ASP.NET Core (.NET 10)</td>
+<td>Single HTTP entry point. Hosts controllers, middleware, auth, file storage, startup DB bootstrap.</td>
+</tr>
+<tr>
+<td>Business logic</td>
+<td><code>Church.<wbr>BLL/</code></td>
+<td>Class library</td>
+<td>Managers hold the rules: who may do what, validation, caching, mapping to DTOs.</td>
+</tr>
+<tr>
+<td>Data access</td>
+<td><code>Church.<wbr>DAL/</code></td>
+<td>EF Core 10 + SQL Server</td>
+<td><code>ProgramContext</code>, entities, repositories, migrations, <strong>tenant query filters</strong>.</td>
+</tr>
+<tr>
+<td>Excel</td>
+<td><code>Church.<wbr>Excel/</code></td>
+<td>ClosedXML + ExcelDataReader</td>
+<td>Member import/export (<code>MemberExcelService</code>). Separate project so the Excel libraries stay out of the BLL.</td>
+</tr>
+<tr>
+<td>Backend tests</td>
+<td><code>Church.<wbr>Tests/</code></td>
+<td>xUnit, Moq, EF Sqlite</td>
+<td>Unit/integration tests for managers, filters, middleware.</td>
+</tr>
+<tr>
+<td>Mobile + web app</td>
+<td><code>Church.<wbr>Mobile/<wbr>moble_flutter/</code></td>
+<td>Flutter, Riverpod, go_router, Dio</td>
+<td>The only user interface. Runs on Android, iOS and the web.</td>
+</tr>
+<tr>
+<td>Public pages</td>
+<td><code>docs/</code> (except <code>docs/<wbr>architecture/</code>)</td>
+<td>Static HTML</td>
+<td>Landing page, privacy policy and account-deletion pages.</td>
+</tr>
+<tr>
+<td>CI/CD</td>
+<td><code>.<wbr>github/<wbr>workflows/<wbr>deploy-api.<wbr>yml</code></td>
+<td>GitHub Actions</td>
+<td>Builds, tests and deploys the API to Azure.</td>
+</tr>
+</tbody></table></div>
+<h2 id="how-a-user-request-flows">How a user request flows<a class="heading-anchor" href="#how-a-user-request-flows" aria-label="Link to this section">#</a></h2>
+<div class="mermaid-block"><div class="mermaid-toolbar"><span>Diagram</span><button type="button" class="mermaid-expand" aria-pressed="false">Expand</button></div><pre class="mermaid">sequenceDiagram
+    participant U as User
+    participant F as Flutter app
+    participant A as Church.API
+    participant B as Church.BLL manager
+    participant D as Church.DAL repository
+    participant S as SQL Server
+
+    U-&gt;&gt;F: Taps &quot;Save&quot;
+    F-&gt;&gt;A: HTTPS request with &quot;Authorization: Bearer JWT&quot;
+    A-&gt;&gt;A: Middleware: errors, DB gate, CORS, rate limit, JWT, roles, tenant context
+    A-&gt;&gt;B: Controller calls IManager
+    B-&gt;&gt;B: Business rules, permission checks, cache
+    B-&gt;&gt;D: Calls IRepository
+    D-&gt;&gt;S: EF Core query + tenant filter
+    S--&gt;&gt;D: Rows for this church only
+    D--&gt;&gt;B: Entities
+    B--&gt;&gt;A: DTO
+    A--&gt;&gt;F: JSON (camelCase)
+    F--&gt;&gt;U: Updated screen</pre></div>
+<h2 id="layers-and-their-rules">Layers and their rules<a class="heading-anchor" href="#layers-and-their-rules" aria-label="Link to this section">#</a></h2>
+<p>The backend uses a classic layered design:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">Text</span></div><pre><code class="hljs">Controller  -&gt;  IManager (BLL)  -&gt;  IRepository (DAL)  -&gt;  ProgramContext (EF Core)  -&gt;  SQL Server</code></pre></div>
+<ul>
+<li>There is <strong>no CQRS and no MediatR</strong>. Controllers call managers directly through interfaces.</li>
+<li>Controllers should only handle HTTP (routes, status codes, model binding).</li>
+<li>Managers own business rules and permission checks.</li>
+<li>Repositories own LINQ queries.</li>
+<li><code>ProgramContext</code> enforces tenant isolation automatically (see <a href="06-multi-tenancy.html">06</a>).</li>
+</ul>
+<p>Some code breaks these rules (for example <code>AccountDeletionService</code> uses <code>ProgramContext</code> directly, and some
+BLL DTOs use <code>IFormFile</code>). These are listed in <a href="13-architecture-decisions-and-technical-debt.html">13</a>.</p>
+<h2 id="the-tenant-model-in-one-picture">The tenant model in one picture<a class="heading-anchor" href="#the-tenant-model-in-one-picture" aria-label="Link to this section">#</a></h2>
+<div class="mermaid-block"><div class="mermaid-toolbar"><span>Diagram</span><button type="button" class="mermaid-expand" aria-pressed="false">Expand</button></div><pre class="mermaid">flowchart TD
+    C[&quot;Church (tenant)&quot;] --&gt; M1[&quot;Meeting A&quot;]
+    C --&gt; M2[&quot;Meeting B&quot;]
+    M1 --&gt; CL1[&quot;Classroom 1&quot;]
+    M1 --&gt; CL2[&quot;Classroom 2&quot;]
+    CL1 --&gt; MB1[&quot;Members&quot;]
+    CL2 --&gt; MB2[&quot;Members&quot;]
+    M2 --&gt; MB3[&quot;Members (meeting without classrooms)&quot;]
+
+    SA[&quot;SuperAdmin: sees whole church&quot;] -.-&gt; C
+    AD[&quot;Admin: sees one meeting&quot;] -.-&gt; M1
+    SV[&quot;Servant: sees assigned classrooms&quot;] -.-&gt; CL1</pre></div>
+<h2 id="where-it-runs-production">Where it runs (production)<a class="heading-anchor" href="#where-it-runs-production" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Where</th>
+<th>Confirmed by</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>API</td>
+<td>Azure App Service <code>mychurchwebapp</code> (Linux, port 8080)</td>
+<td><code>.<wbr>github/<wbr>workflows/<wbr>deploy-api.<wbr>yml</code></td>
+</tr>
+<tr>
+<td>Database</td>
+<td>SQL Server hosted on MonsterASP / databaseasp.net</td>
+<td>Root <code>README.<wbr>md</code>, <code>Church.<wbr>DAL/<wbr>Scripts/<wbr>README-Migrations.<wbr>md</code>, comment in <code>Program.<wbr>cs</code></td>
+</tr>
+<tr>
+<td>Flutter Web</td>
+<td>Firebase Hosting, project <code>my-church-e838a</code></td>
+<td><code>Church.<wbr>Mobile/<wbr>moble_flutter/<wbr>firebase.<wbr>json</code> (how it is deployed is <strong>Unverified</strong>, no CI for it)</td>
+</tr>
+<tr>
+<td>Mobile apps</td>
+<td>App stores</td>
+<td><strong>Unverified</strong> (no store pipeline in the repo)</td>
+</tr>
+<tr>
+<td>Uploaded images</td>
+<td>API server disk, <code>wwwroot/<wbr>uploads</code> and <code>wwwroot/<wbr>images</code></td>
+<td><code>LocalFileStorage</code>, <code>FileManager</code></td>
+</tr>
+<tr>
+<td>Push notifications</td>
+<td>Firebase Cloud Messaging, client side only</td>
+<td><code>lib/<wbr>core/<wbr>notifications/<wbr>notification_service.<wbr>dart</code></td>
+</tr>
+</tbody></table></div>
+<p>Details in <a href="09-external-services-infrastructure.html">09</a>.</p>
+<h2 id="key-numbers-from-the-code">Key numbers (from the code)<a class="heading-anchor" href="#key-numbers-from-the-code" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>API controllers</td>
+<td>16 (plus <code>AuthResponseHelper</code>)</td>
+</tr>
+<tr>
+<td>Managers</td>
+<td>15 + <code>FileManager</code></td>
+</tr>
+<tr>
+<td>Repositories</td>
+<td>13 + <code>UnitOfWork</code></td>
+</tr>
+<tr>
+<td>EF migrations</td>
+<td>22</td>
+</tr>
+<tr>
+<td>DbSets in <code>ProgramContext</code></td>
+<td>30 (plus Identity tables)</td>
+</tr>
+<tr>
+<td>Backend tests</td>
+<td>106 test cases, all passing on 2026-11-30</td>
+</tr>
+<tr>
+<td>Flutter <code>lib/</code> Dart files</td>
+<td>229</td>
+</tr>
+<tr>
+<td>Flutter tests</td>
+<td>12 files</td>
+</tr>
+</tbody></table></div>
+<h2 id="what-to-read-next">What to read next<a class="heading-anchor" href="#what-to-read-next" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="01-backend-architecture.html">01 — Backend Architecture</a></li>
+<li><a href="06-multi-tenancy.html">06 — Multi-Tenant Architecture</a></li>
+</ul>
+
+    </article>
+    <nav class="pager" aria-label="Previous and next"><a class="pager-prev" href="../index.html"><span class="pager-label">Previous</span><span class="pager-title">Home</span></a><a class="pager-next" href="01-backend-architecture.html"><span class="pager-label">Next</span><span class="pager-title">Backend Architecture</span></a></nav>
+    <footer class="doc-footer">
+      Generated from <a href="https://github.com/John19110/Church-management-system/blob/main/docs/architecture/00-system-overview.md" target="_blank" rel="noopener noreferrer">docs/architecture/00-system-overview.md</a>. Edit the Markdown, not this page.
+    </footer>
+  </main>
+  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="toc-d2"><a href="#what-the-system-does">What the system does</a></li><li class="toc-d2"><a href="#the-parts">The parts</a></li><li class="toc-d2"><a href="#how-a-user-request-flows">How a user request flows</a></li><li class="toc-d2"><a href="#layers-and-their-rules">Layers and their rules</a></li><li class="toc-d2"><a href="#the-tenant-model-in-one-picture">The tenant model in one picture</a></li><li class="toc-d2"><a href="#where-it-runs-production">Where it runs (production)</a></li><li class="toc-d2"><a href="#key-numbers-from-the-code">Key numbers (from the code)</a></li><li class="toc-d2"><a href="#what-to-read-next">What to read next</a></li></ul></aside>
+</div>
+<script src="../assets/vendor/mermaid.min.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

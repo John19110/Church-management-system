@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-Tenant Architecture (CRITICAL) · My Church Architecture</title>
+<meta name="description" content="Why this document matters most: many churches share one database. If tenant isolation breaks, one church can read or change another church&#39;s children, phone numbers and attendance.">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem('docs-theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-root="../">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+  <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html"><svg viewBox="0 0 32 32" aria-hidden="true" class="logo"><rect width="32" height="32" rx="8"/><path d="M16 6v20M10 12h12" stroke-width="3"/></svg><span class="brand-name">My Church</span><span class="brand-sub">Architecture</span></a>
+  <div class="search" role="search">
+    <span class="search-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+    <input type="search" id="search-input" placeholder="Search docs" autocomplete="off" spellcheck="false" aria-label="Search documentation" aria-controls="search-results" aria-expanded="false">
+    <kbd class="search-kbd">/</kbd>
+    <div class="search-results" id="search-results" role="listbox" hidden></div>
+  </div>
+  <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark theme"><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  <a class="icon-btn" href="https://github.com/John19110/Church-management-system" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository"><svg viewBox="0 0 24 24" aria-hidden="true" class="filled"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><nav aria-label="Documentation"><div class="nav-group"><p class="nav-group-title">Start here</p><ul><li><a href="../index.html"><span>Home</span></a></li><li><a href="00-system-overview.html"><span class="nav-num">00</span><span>System Overview</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Backend</p><ul><li><a href="01-backend-architecture.html"><span class="nav-num">01</span><span>Backend Architecture</span></a></li><li><a href="02-api-request-lifecycle.html"><span class="nav-num">02</span><span>API and Request Lifecycle</span></a></li><li><a href="03-business-logic-and-repositories.html"><span class="nav-num">03</span><span>Business Logic and Repository Pattern</span></a></li><li><a href="04-database-architecture.html"><span class="nav-num">04</span><span>Database Architecture</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Security</p><ul><li><a href="05-authentication-authorization.html"><span class="nav-num">05</span><span>Authentication and Authorization</span></a></li><li><a href="06-multi-tenancy.html" class="active" aria-current="page"><span class="nav-num">06</span><span>Multi-Tenant Architecture (CRITICAL)</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Frontend</p><ul><li><a href="07-flutter-architecture.html"><span class="nav-num">07</span><span>Flutter Architecture</span></a></li><li><a href="08-frontend-backend-integration.html"><span class="nav-num">08</span><span>Frontend and Backend Integration</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Operations and quality</p><ul><li><a href="09-external-services-infrastructure.html"><span class="nav-num">09</span><span>External Services and Infrastructure</span></a></li><li><a href="10-testing-and-quality.html"><span class="nav-num">10</span><span>Testing and Quality</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Guides</p><ul><li><a href="11-developer-guide.html"><span class="nav-num">11</span><span>Developer Guide</span></a></li><li><a href="12-feature-walkthroughs.html"><span class="nav-num">12</span><span>Feature Implementation Walkthroughs</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Decisions</p><ul><li><a href="13-architecture-decisions-and-technical-debt.html"><span class="nav-num">13</span><span>Architecture Decisions and Technical Debt</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Reference</p><ul><li><a href="../index.html#glossary"><span>Glossary</span></a></li></ul></div></nav><div class="nav-group nav-public"><p class="nav-group-title">Public app pages</p><ul><li><a href="../privacy-policy.html">Privacy Policy</a></li><li><a href="../account-deletion/">Account Deletion</a></li><li><a href="../images/notifications/my-church-notification.png">Notification image</a></li></ul></div></aside>
+  <div class="sidebar-backdrop" hidden></div>
+  <main id="content" class="content">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Docs</a><span aria-hidden="true">/</span><span>Security</span><span aria-hidden="true">/</span><span aria-current="page">Multi-Tenant Architecture (CRITICAL)</span></nav>
+    <article class="doc">
+<h1 id="06--multi-tenant-architecture-critical">06 — Multi-Tenant Architecture (CRITICAL)<a class="heading-anchor" href="#06--multi-tenant-architecture-critical" aria-label="Link to this section">#</a></h1>
+<blockquote>
+<p><strong>Why this document matters most:</strong> many churches share one database. If tenant isolation breaks,
+one church can read or change another church&#39;s children, phone numbers and attendance. Read this
+before changing any entity, repository, query, cache key or JWT claim.</p>
+</blockquote>
+<h2 id="the-model">The model<a class="heading-anchor" href="#the-model" aria-label="Link to this section">#</a></h2>
+<p>There are three nested levels of isolation:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Key</th>
+<th>Who is limited to it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Church (tenant)</td>
+<td><code>ChurchId</code></td>
+<td>Everyone. No user can ever see another church.</td>
+</tr>
+<tr>
+<td>Meeting</td>
+<td><code>MeetingId</code></td>
+<td><code>Admin</code> (and <code>Servant</code>, whose token also carries a meeting)</td>
+</tr>
+<tr>
+<td>Classroom</td>
+<td><code>ClassroomIds</code></td>
+<td><code>Servant</code></td>
+</tr>
+</tbody></table></div>
+<p>All three come from <strong>JWT claims</strong> issued at login (see <a href="05-authentication-authorization.html#jwt-claims">05</a>).
+Nothing in a request body or query string decides the tenant.</p>
+<h2 id="how-the-tenant-flows-through-a-request">How the tenant flows through a request<a class="heading-anchor" href="#how-the-tenant-flows-through-a-request" aria-label="Link to this section">#</a></h2>
+<div class="mermaid-block"><div class="mermaid-toolbar"><span>Diagram</span><button type="button" class="mermaid-expand" aria-pressed="false">Expand</button></div><pre class="mermaid">flowchart TD
+    L[&quot;Login: AccountManager.BuildJwtClaims&lt;br/&gt;ChurchId, MeetingId, ClassroomIds, Scope&quot;] --&gt; T[&quot;JWT stored on device&quot;]
+    T --&gt; R[&quot;Request: Authorization: Bearer ...&quot;]
+    R --&gt; A[&quot;JwtBearer validates signature + lifetime&lt;br/&gt;OnTokenValidated: user exists, approved, ChurchId unchanged&quot;]
+    A --&gt; M[&quot;TenantContextPopulationMiddleware&lt;br/&gt;writes TenantContextState (scoped)&quot;]
+    M --&gt; B[&quot;Managers read ITenantContext&lt;br/&gt;(same scoped instance)&quot;]
+    M --&gt; P[&quot;ProgramContext reads ITenantContext&lt;br/&gt;global query filters + SaveChanges stamping&quot;]
+    P --&gt; SQL[&quot;SQL WHERE ChurchId = @tenant ...&quot;]</pre></div>
+<h3 id="1-middleware-churchapiinfrastructuretenanttenantcontextpopulationmiddlewarecs">1. Middleware: <code>Church.<wbr>API/<wbr>Infrastructure/<wbr>Tenant/<wbr>TenantContextPopulationMiddleware.<wbr>cs</code><a class="heading-anchor" href="#1-middleware-churchapiinfrastructuretenanttenantcontextpopulationmiddlewarecs" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">C#</span></div><pre><code class="hljs language-csharp"><span class="hljs-keyword">if</span> (<span class="hljs-built_in">int</span>.TryParse(user.FindFirst(<span class="hljs-string">&quot;ChurchId&quot;</span>)?.Value, <span class="hljs-keyword">out</span> <span class="hljs-keyword">var</span> churchId))
+    tenant.ChurchId = churchId;
+
+<span class="hljs-keyword">var</span> scopeClaim = user.FindFirst(<span class="hljs-string">&quot;Scope&quot;</span>)?.Value;
+<span class="hljs-keyword">if</span> (!<span class="hljs-built_in">string</span>.IsNullOrWhiteSpace(scopeClaim))
+    tenant.Scope = scopeClaim;
+
+<span class="hljs-comment">// ClassroomIds: comma-separated -&gt; List&lt;int&gt;</span>
+
+<span class="hljs-keyword">if</span> (!user.IsInRole(<span class="hljs-string">&quot;SuperAdmin&quot;</span>)
+    &amp;&amp; <span class="hljs-built_in">int</span>.TryParse(user.FindFirst(<span class="hljs-string">&quot;MeetingId&quot;</span>)?.Value, <span class="hljs-keyword">out</span> <span class="hljs-keyword">var</span> meetingId))
+    tenant.MeetingId = meetingId;</code></pre></div>
+<ul>
+<li>Runs <strong>after</strong> <code>UseAuthentication</code>/<code>UseAuthorization</code>, so <code>context.<wbr>User</code> is populated.</li>
+<li>SuperAdmin never gets a <code>MeetingId</code> in the tenant, which is what makes them church-wide.</li>
+<li>Values are also copied into <code>HttpContext.<wbr>Items</code> (legacy readers).</li>
+</ul>
+<h3 id="2-scoped-state-churchdalabstractions">2. Scoped state: <code>Church.<wbr>DAL/<wbr>Abstractions</code><a class="heading-anchor" href="#2-scoped-state-churchdalabstractions" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><code>ITenantContext</code> — read-only: <code>ChurchId</code>, <code>MeetingId</code>, <code>Scope</code>, <code>ClassroomIds</code>.</li>
+<li><code>TenantContextState</code> — the mutable implementation the middleware writes to.</li>
+<li><code>TenantScopes</code> — constants <code>Church</code>, <code>Meeting</code>, <code>Classroom</code>.</li>
+</ul>
+<p>Both are registered as the <strong>same scoped instance</strong> (<code>ApplicationServiceCollectionExtensions.<wbr>cs</code>), so the
+<code>ProgramContext</code> created for a request sees exactly what the middleware set.</p>
+<p><strong>Why this lives in the DAL:</strong> <code>ProgramContext</code> needs it, and the DAL must not depend on ASP.NET&#39;s <code>HttpContext</code>.
+(An older approach read <code>HttpContext</code> directly; the unused <code>ChurchMiddleware</code> and <code>MeetingMiddleware</code> are leftovers of it.)</p>
+<h3 id="3-global-query-filters-churchdaldbcontextprogramcontextcs">3. Global query filters: <code>Church.<wbr>DAL/<wbr>DBcontext/<wbr>ProgramContext.<wbr>cs</code><a class="heading-anchor" href="#3-global-query-filters-churchdaldbcontextprogramcontextcs" aria-label="Link to this section">#</a></h3>
+<p><code>OnModelCreating</code> → <code>ApplyTenantQueryFilters</code>. The rules:</p>
+<p><strong>Generic rule for every <code>ChurchEntity</code></strong> (added by reflection through <code>SetGlobalFilter&lt;T&gt;</code>):</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">C#</span></div><pre><code class="hljs language-csharp">e =&gt; CurrentChurchId.HasValue
+     &amp;&amp; e.ChurchId == CurrentChurchId
+     &amp;&amp; (!CurrentMeetingId.HasValue || e.MeetingId == CurrentMeetingId)
+     &amp;&amp; (!IsClassroomScoped || CurrentClassroomIds.Contains(EF.Property&lt;<span class="hljs-built_in">int</span>&gt;(e, <span class="hljs-string">&quot;ClassroomId&quot;</span>)))
+     <span class="hljs-comment">//  ^ classroom part only when the entity has a ClassroomId property</span></code></pre></div>
+<p><strong>Special rules</strong> (declared after the loop so they replace the generic one):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Entity</th>
+<th>Rule</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ChurchModel</code></td>
+<td><code>Id == CurrentChurchId</code></td>
+<td>A church is the tenant itself.</td>
+</tr>
+<tr>
+<td><code>Meeting</code></td>
+<td><code>ChurchId == CurrentChurchId</code> (<strong>no meeting restriction</strong>)</td>
+<td>Meeting is a tenant root, not a <code>ChurchEntity</code>. Managers enforce meeting access.</td>
+</tr>
+<tr>
+<td><code>Classroom</code></td>
+<td>church + meeting + <code>Id</code> in <code>ClassroomIds</code> when classroom-scoped</td>
+<td>Its own key is <code>Id</code>, not <code>ClassroomId</code>.</td>
+</tr>
+<tr>
+<td><code>CustomFieldDefinition</code>, <code>CustomFeature</code>, <code>CustomEntity</code>, <code>CustomEntityField</code>, <code>CustomEntityPermission</code>, <code>CustomEntityRecord</code>, <code>OrganizationModuleActivation</code>, <code>StockItem</code></td>
+<td>church + (<code>MeetingId == null</code> <strong>or</strong> current meeting)</td>
+<td>Church-wide items (created by a SuperAdmin) must be visible to meeting users.</td>
+</tr>
+<tr>
+<td><code>MemberContact</code>, <code>PhoneCall</code></td>
+<td>through <code>Member</code> (church, meeting, classroom)</td>
+<td>Dependents of a filtered parent need their own filter (EF warning 10622).</td>
+</tr>
+<tr>
+<td><code>CustomFieldOption</code>, <code>CustomFieldValue</code></td>
+<td>through <code>Definition</code></td>
+<td>Same reason.</td>
+</tr>
+<tr>
+<td><code>AttendanceCriterionResult</code></td>
+<td>through <code>AttendanceCriterion</code></td>
+<td>Same reason.</td>
+</tr>
+<tr>
+<td><code>CustomEntityFieldOption</code>, <code>CustomEntityRecordReference</code></td>
+<td>through <code>Field</code> / <code>Record</code></td>
+<td>Same reason.</td>
+</tr>
+<tr>
+<td><code>AttendanceSession</code></td>
+<td>through <code>Classroom</code> when <code>ClassroomId</code> is set, otherwise through <code>Meeting</code> (and hidden from classroom-scoped users)</td>
+<td>Sessions can be meeting-level or classroom-level.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Fail-closed:</strong> every filter starts with <code>CurrentChurchId.<wbr>HasValue &amp;&amp;</code>. A request with no tenant sees <strong>no</strong>
+tenant rows at all. A servant with scope <code>Classroom</code> and no classroom ids sees <strong>no</strong> classroom data
+(not the whole meeting). Members without a classroom are not visible to classroom-scoped servants.</p>
+<p><strong>Not filtered:</strong> <code>ApplicationUser</code> and the other Identity tables, <code>AccountDeletionRequest</code>. Code that reads users must
+check <code>ChurchId</code> itself.</p>
+<h3 id="4-automatic-stamping-on-save">4. Automatic stamping on save<a class="heading-anchor" href="#4-automatic-stamping-on-save" aria-label="Link to this section">#</a></h3>
+<p><code>SaveChanges</code> / <code>SaveChangesAsync</code> call <code>ApplyTenantValues()</code>:</p>
+<ul>
+<li>For every <strong>Added or Modified</strong> <code>ChurchEntity</code> with <code>ChurchId</code> null or 0 → set it to the tenant <code>ChurchId</code>.
+If there is no tenant <code>ChurchId</code>, it <strong>throws</strong> <code>InvalidOperationException</code> (prevents orphan rows).</li>
+<li>For every <strong>Added or Modified</strong> <code>ChurchEntity</code> with <code>MeetingId</code> null or 0 → set it to the tenant <code>MeetingId</code> if there is one.</li>
+</ul>
+<blockquote>
+<p><strong>Potential risk (from reading the code, not reproduced):</strong> the <code>MeetingId</code> stamping also applies to
+<strong>Modified</strong> rows. A church-wide row (<code>MeetingId = null</code>, for example a stock item or a custom feature
+created by a SuperAdmin) that is edited by an Admin would get the Admin&#39;s <code>MeetingId</code> and stop being
+church-wide. Test this before relying on church-wide editable data.</p>
+</blockquote>
+<h3 id="5-defense-in-depth-in-managers">5. Defense in depth in managers<a class="heading-anchor" href="#5-defense-in-depth-in-managers" aria-label="Link to this section">#</a></h3>
+<p>Filters are the safety net, but managers still check ownership, because:</p>
+<ul>
+<li>some repositories intentionally bypass filters (see below), and</li>
+<li>the <code>Meeting</code> filter is church-wide only.</li>
+</ul>
+<p>Examples:</p>
+<ul>
+<li><code>ChurchManager.<wbr>EnsureCallerOwnsChurch(id)</code> — route id must equal tenant <code>ChurchId</code>.</li>
+<li><code>MemberManager.<wbr>EnsureCallerCanAccessMeetingAsync</code> — SuperAdmin: same church; Admin: own meeting; Servant: own meeting.</li>
+<li><code>MemberManager.<wbr>AddToClassroomAsync</code> — classroom church must equal the user&#39;s church; servant must be assigned.</li>
+<li><code>StockItemManager.<wbr>RequireChurchId()</code> — explicit tenant on create.</li>
+</ul>
+<h2 id="where-filters-are-bypassed-ignorequeryfilters">Where filters are bypassed (<code>IgnoreQueryFilters</code>)<a class="heading-anchor" href="#where-filters-are-bypassed-ignorequeryfilters" aria-label="Link to this section">#</a></h2>
+<p>Every bypass is a place where a bug can leak data. Current usage (excluding tests and migrations):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Count</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>MeetingRepository.<wbr>cs</code></td>
+<td>22</td>
+<td>PublicId lookups for registration, startup repair, and <code>DeleteWithDependenciesAsync</code> (deletes a meeting&#39;s classrooms, members, exams, tools, stock, ...)</td>
+</tr>
+<tr>
+<td><code>AccountDeletionService.<wbr>cs</code></td>
+<td>14</td>
+<td>Deleting a user&#39;s data across tables</td>
+</tr>
+<tr>
+<td><code>ServantRepository.<wbr>cs</code></td>
+<td>12</td>
+<td>Login (<code>GetProfileByApplicationUserIdAsync</code> runs before a tenant exists), cleanup</td>
+</tr>
+<tr>
+<td><code>ClassroomRepository.<wbr>cs</code></td>
+<td>12</td>
+<td>Classroom cascade deletes, servant classroom ids at login</td>
+</tr>
+<tr>
+<td><code>MemberRepository.<wbr>cs</code></td>
+<td>8</td>
+<td>Cascade deletes; &quot;all members&quot; viewer mode (<code>GetAllByMeetingForTenantAsync</code>, <code>GetByIdIgnoringFiltersAsync</code>)</td>
+</tr>
+<tr>
+<td><code>ChurchRepository.<wbr>cs</code></td>
+<td>5</td>
+<td>PublicId and name checks for anonymous registration, startup repair</td>
+</tr>
+<tr>
+<td><code>StockItemRepository.<wbr>cs</code></td>
+<td>1</td>
+<td>Deleting <code>CustomFieldValues</code> of a stock item</td>
+</tr>
+<tr>
+<td><code>AuthenticationServiceCollectionExtensions.<wbr>cs</code></td>
+<td>1</td>
+<td>JWT re-check of the user</td>
+</tr>
+</tbody></table></div>
+<p>Rules for using <code>IgnoreQueryFilters()</code>:</p>
+<ol>
+<li>Only when there is no tenant yet (anonymous flows, startup) <strong>or</strong> for cascade cleanup <strong>of an id that was
+already loaded through a filtered query</strong>.</li>
+<li>Always add an explicit <code>ChurchId</code> condition when a tenant exists. <code>MemberRepository.<wbr>GetAllByMeetingForTenantAsync(churchId, meetingId)</code>
+takes the church id as a parameter for this reason, and <code>MemberManager.<wbr>LoadMemberForReadAsync</code> re-checks
+<code>unfiltered.<wbr>ChurchId != _tenantContext.<wbr>ChurchId</code>.</li>
+<li>Write a comment saying why the bypass is safe.</li>
+</ol>
+<h2 id="cache-and-tenant-isolation">Cache and tenant isolation<a class="heading-anchor" href="#cache-and-tenant-isolation" aria-label="Link to this section">#</a></h2>
+<p>The server cache (<code>MemoryCacheService</code>) is shared by all users of the instance. Keys are built by
+<code>TenantAwareCacheKeyBuilder</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">Text</span></div><pre><code class="hljs">tenant:{churchId}[:role:{role}][:user:{userId}]:{segment}:{k=v...}</code></pre></div>
+<p>So cached data never crosses <strong>churches</strong>. But many keys do not include the <strong>meeting</strong>, <strong>classroom</strong> or <strong>user</strong>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Manager</th>
+<th>Key</th>
+<th>Problem</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>MemberManager.<wbr>GetAllAsync</code></td>
+<td><code>TenantRole(role, &quot;member-list&quot;, (&quot;scope&quot;,&quot;all&quot;))</code></td>
+<td>Admin of meeting A and Admin of meeting B (same church) share one entry.</td>
+</tr>
+<tr>
+<td><code>MemberManager.<wbr>GetByIdAsync</code></td>
+<td><code>Tenant(&quot;members&quot;, (&quot;id&quot;, id))</code></td>
+<td>One entry for <strong>all roles</strong> in the church. A member cached by an Admin can be served to a Servant whose classroom filter would have hidden it.</td>
+</tr>
+<tr>
+<td><code>MemberManager.<wbr>GetSpecificClassroomAsync</code></td>
+<td><code>TenantRole(role, &quot;member-list&quot;, (&quot;classroomId&quot;, id))</code></td>
+<td>Mostly safe: classroom existence is checked through filters first.</td>
+</tr>
+<tr>
+<td><code>ClassroomManager.<wbr>GetVisibleClassrooms</code></td>
+<td><code>TenantRole(role, &quot;dashboard&quot;, (&quot;resource&quot;,&quot;classrooms&quot;), (&quot;meetingId&quot;, meetingId))</code></td>
+<td>Two servants with different classrooms share the list.</td>
+</tr>
+<tr>
+<td><code>MeetingManager.<wbr>GetMeetingsForSelection</code>, <code>GetVisibleMeetings</code></td>
+<td><code>TenantRole(role, &quot;events&quot;, (&quot;view&quot;, .<wbr>.<wbr>.<wbr>))</code></td>
+<td>The loader returns <em>the caller&#39;s own meeting</em> for Admin/Servant, but the key has no meeting or user. The first Admin&#39;s meeting list is served to every other Admin of the church.</td>
+</tr>
+<tr>
+<td><code>ServantManager</code> lists</td>
+<td><code>TenantRole(role, &quot;ministries&quot;, .<wbr>.<wbr>.<wbr>, (&quot;meetingId&quot;, .<wbr>.<wbr>.<wbr>))</code></td>
+<td><strong>Already fixed:</strong> the key includes the meeting id (see the comment in <code>ServantManager.<wbr>cs</code>). This is the pattern to copy.</td>
+</tr>
+<tr>
+<td><code>AttendanceManager</code></td>
+<td><code>Tenant(&quot;attendance&quot;, (&quot;sessionId&quot;, id))</code>, <code>Tenant(&quot;statistics&quot;, .<wbr>.<wbr>.<wbr>)</code></td>
+<td>Shared across roles and scopes.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Status:</strong> Potential cross-meeting / cross-classroom leak <strong>inside one church</strong>, for up to the TTL
+(2–30 minutes). Found by reading code; not reproduced at runtime. The query filters do not help here because
+the cached result was produced under another user&#39;s filters.</p>
+<p><strong>Fix direction (Recommendation):</strong> include <code>MeetingId</code>, scope and classroom ids (or the user id for servants)
+in every cache key whose data depends on them, or remove caching for scoped lists. See
+<a href="13-architecture-decisions-and-technical-debt.html">13</a>.</p>
+<h2 id="flutter-side">Flutter side<a class="heading-anchor" href="#flutter-side" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>The client never decides the tenant. It only shows/hides UI based on the role decoded from the JWT
+(<code>auth_role_utils.<wbr>dart</code>). This is cosmetic; the server enforces everything.</li>
+<li>Local Hive cache keys are prefixed with <code>tenant_{churchId}_.<wbr>.<wbr>.</code> (<code>lib/<wbr>core/<wbr>cache/<wbr>cache_manager.<wbr>dart</code>), and
+<code>tenant_cache_sync.<wbr>dart</code> clears the previous church&#39;s entries when <code>ChurchId</code> changes.</li>
+</ul>
+<h2 id="checklist-for-every-change">Checklist for every change<a class="heading-anchor" href="#checklist-for-every-change" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><input disabled="" type="checkbox"> New tenant-owned entity inherits <code>ChurchEntity</code> (or gets an explicit filter through its parent).</li>
+<li><input disabled="" type="checkbox"> If it has a <code>ClassroomId</code> property, the generic filter will classroom-scope it automatically. Make sure that is what you want.</li>
+<li><input disabled="" type="checkbox"> If it can be church-wide (<code>MeetingId = null</code>), add a special filter like <code>StockItem</code>.</li>
+<li><input disabled="" type="checkbox"> No <code>IgnoreQueryFilters()</code> without an explicit <code>ChurchId</code> check and a comment.</li>
+<li><input disabled="" type="checkbox"> Manager checks ownership of every id that comes from the route or body.</li>
+<li><input disabled="" type="checkbox"> Cache keys include every dimension the data depends on (church, meeting, classroom/user, role) — or no cache.</li>
+<li><input disabled="" type="checkbox"> Add a test like <code>Church.<wbr>Tests/<wbr>ProgramContextTenantFilterTests.<wbr>cs</code> (<code>ChurchA_cannot_query_ChurchB_data</code>) or
+<code>StockItemManagerTests.<wbr>ChurchB_cannot_see_ChurchA_stock</code>.</li>
+<li><input disabled="" type="checkbox"> Changes to claims are reflected in both <code>AccountManager.<wbr>BuildJwtClaims</code> and <code>TenantContextPopulationMiddleware</code>.</li>
+</ul>
+<h2 id="what-to-read-next">What to read next<a class="heading-anchor" href="#what-to-read-next" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="13-architecture-decisions-and-technical-debt.html">13 — Decisions and Technical Debt</a></li>
+<li><a href="12-feature-walkthroughs.html">12 — Feature Walkthroughs</a></li>
+</ul>
+
+    </article>
+    <nav class="pager" aria-label="Previous and next"><a class="pager-prev" href="05-authentication-authorization.html"><span class="pager-label">Previous</span><span class="pager-title">Authentication and Authorization</span></a><a class="pager-next" href="07-flutter-architecture.html"><span class="pager-label">Next</span><span class="pager-title">Flutter Architecture</span></a></nav>
+    <footer class="doc-footer">
+      Generated from <a href="https://github.com/John19110/Church-management-system/blob/main/docs/architecture/06-multi-tenancy.md" target="_blank" rel="noopener noreferrer">docs/architecture/06-multi-tenancy.md</a>. Edit the Markdown, not this page.
+    </footer>
+  </main>
+  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="toc-d2"><a href="#the-model">The model</a></li><li class="toc-d2"><a href="#how-the-tenant-flows-through-a-request">How the tenant flows through a request</a></li><li class="toc-d3"><a href="#1-middleware-churchapiinfrastructuretenanttenantcontextpopulationmiddlewarecs">1. Middleware: Church.API/Infrastructure/Tenant/TenantContextPopulationMiddleware.cs</a></li><li class="toc-d3"><a href="#2-scoped-state-churchdalabstractions">2. Scoped state: Church.DAL/Abstractions</a></li><li class="toc-d3"><a href="#3-global-query-filters-churchdaldbcontextprogramcontextcs">3. Global query filters: Church.DAL/DBcontext/ProgramContext.cs</a></li><li class="toc-d3"><a href="#4-automatic-stamping-on-save">4. Automatic stamping on save</a></li><li class="toc-d3"><a href="#5-defense-in-depth-in-managers">5. Defense in depth in managers</a></li><li class="toc-d2"><a href="#where-filters-are-bypassed-ignorequeryfilters">Where filters are bypassed (IgnoreQueryFilters)</a></li><li class="toc-d2"><a href="#cache-and-tenant-isolation">Cache and tenant isolation</a></li><li class="toc-d2"><a href="#flutter-side">Flutter side</a></li><li class="toc-d2"><a href="#checklist-for-every-change">Checklist for every change</a></li><li class="toc-d2"><a href="#what-to-read-next">What to read next</a></li></ul></aside>
+</div>
+<script src="../assets/vendor/mermaid.min.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

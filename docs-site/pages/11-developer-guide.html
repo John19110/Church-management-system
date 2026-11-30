@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Developer Guide · My Church Architecture</title>
+<meta name="description" content="Step-by-step recipes for common tasks. Commands are PowerShell from the repository root unless stated. Each command is explained. Commands marked (inferred) follow standard tooling">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem('docs-theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-root="../">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+  <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html"><svg viewBox="0 0 32 32" aria-hidden="true" class="logo"><rect width="32" height="32" rx="8"/><path d="M16 6v20M10 12h12" stroke-width="3"/></svg><span class="brand-name">My Church</span><span class="brand-sub">Architecture</span></a>
+  <div class="search" role="search">
+    <span class="search-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+    <input type="search" id="search-input" placeholder="Search docs" autocomplete="off" spellcheck="false" aria-label="Search documentation" aria-controls="search-results" aria-expanded="false">
+    <kbd class="search-kbd">/</kbd>
+    <div class="search-results" id="search-results" role="listbox" hidden></div>
+  </div>
+  <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark theme"><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  <a class="icon-btn" href="https://github.com/John19110/Church-management-system" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository"><svg viewBox="0 0 24 24" aria-hidden="true" class="filled"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><nav aria-label="Documentation"><div class="nav-group"><p class="nav-group-title">Start here</p><ul><li><a href="../index.html"><span>Home</span></a></li><li><a href="00-system-overview.html"><span class="nav-num">00</span><span>System Overview</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Backend</p><ul><li><a href="01-backend-architecture.html"><span class="nav-num">01</span><span>Backend Architecture</span></a></li><li><a href="02-api-request-lifecycle.html"><span class="nav-num">02</span><span>API and Request Lifecycle</span></a></li><li><a href="03-business-logic-and-repositories.html"><span class="nav-num">03</span><span>Business Logic and Repository Pattern</span></a></li><li><a href="04-database-architecture.html"><span class="nav-num">04</span><span>Database Architecture</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Security</p><ul><li><a href="05-authentication-authorization.html"><span class="nav-num">05</span><span>Authentication and Authorization</span></a></li><li><a href="06-multi-tenancy.html"><span class="nav-num">06</span><span>Multi-Tenant Architecture (CRITICAL)</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Frontend</p><ul><li><a href="07-flutter-architecture.html"><span class="nav-num">07</span><span>Flutter Architecture</span></a></li><li><a href="08-frontend-backend-integration.html"><span class="nav-num">08</span><span>Frontend and Backend Integration</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Operations and quality</p><ul><li><a href="09-external-services-infrastructure.html"><span class="nav-num">09</span><span>External Services and Infrastructure</span></a></li><li><a href="10-testing-and-quality.html"><span class="nav-num">10</span><span>Testing and Quality</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Guides</p><ul><li><a href="11-developer-guide.html" class="active" aria-current="page"><span class="nav-num">11</span><span>Developer Guide</span></a></li><li><a href="12-feature-walkthroughs.html"><span class="nav-num">12</span><span>Feature Implementation Walkthroughs</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Decisions</p><ul><li><a href="13-architecture-decisions-and-technical-debt.html"><span class="nav-num">13</span><span>Architecture Decisions and Technical Debt</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Reference</p><ul><li><a href="../index.html#glossary"><span>Glossary</span></a></li></ul></div></nav><div class="nav-group nav-public"><p class="nav-group-title">Public app pages</p><ul><li><a href="../privacy-policy.html">Privacy Policy</a></li><li><a href="../account-deletion/">Account Deletion</a></li><li><a href="../images/notifications/my-church-notification.png">Notification image</a></li></ul></div></aside>
+  <div class="sidebar-backdrop" hidden></div>
+  <main id="content" class="content">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Docs</a><span aria-hidden="true">/</span><span>Guides</span><span aria-hidden="true">/</span><span aria-current="page">Developer Guide</span></nav>
+    <article class="doc">
+<h1 id="11--developer-guide">11 — Developer Guide<a class="heading-anchor" href="#11--developer-guide" aria-label="Link to this section">#</a></h1>
+<p>Step-by-step recipes for common tasks. Commands are PowerShell from the repository root unless stated.
+Each command is explained. Commands marked <strong>(inferred)</strong> follow standard tooling but are not scripted anywhere in the repo.</p>
+<h2 id="prerequisites">Prerequisites<a class="heading-anchor" href="#prerequisites" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Version</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>.NET SDK</td>
+<td>10.x</td>
+<td><code>dotnet --version</code></td>
+</tr>
+<tr>
+<td>Flutter SDK</td>
+<td>Dart &gt;= 3.10 (Flutter &gt;= 3.38)</td>
+<td><code>flutter --version</code></td>
+</tr>
+<tr>
+<td>SQL Server</td>
+<td>Any reachable instance (local SQL Express/LocalDB works for development <strong>(inferred)</strong>)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Firebase CLI</td>
+<td>Only for web deploys</td>
+<td><code>firebase --version</code></td>
+</tr>
+<tr>
+<td>Azure CLI</td>
+<td>Only for production diagnostics</td>
+<td><code>az --version</code></td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="task-1-set-up-the-backend-locally">Task 1: Set up the backend locally<a class="heading-anchor" href="#task-1-set-up-the-backend-locally" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><p>Restore local .NET tools (installs the pinned <code>dotnet-ef</code> 10.0.11 from <code>.<wbr>config/<wbr>dotnet-tools.<wbr>json</code>):</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">PowerShell</span></div><pre><code class="hljs language-powershell">dotnet tool restore</code></pre></div>
+</li>
+<li><p>Restore packages for the whole solution:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">PowerShell</span></div><pre><code class="hljs language-powershell">dotnet restore Church.sln</code></pre></div>
+</li>
+<li><p>Create your local settings file. The example only contains the connection string key:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">PowerShell</span></div><pre><code class="hljs language-powershell"><span class="hljs-built_in">Copy-Item</span> Church.API/appsettings.Development.json.example Church.API/appsettings.Development.json</code></pre></div>
+</li>
+<li><p>Edit <code>Church.<wbr>API/<wbr>appsettings.<wbr>Development.<wbr>json</code> and set <strong>both</strong>:</p>
+<ul>
+<li><code>ConnectionStrings:cs</code> — your SQL Server connection string.</li>
+<li><code>SecretKey</code> — any random string of at least 32 characters. <strong>The example file does not include this key, and the API refuses to start without it.</strong></li>
+</ul>
+<p>This file is gitignored. Never commit it.</p>
+</li>
+<li><p>Build to confirm everything compiles:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">PowerShell</span></div><pre><code class="hljs language-powershell">dotnet build Church.sln</code></pre></div>
+</li>
+</ol>
+<h2 id="task-2-run-the-api-and-open-swagger">Task 2: Run the API and open Swagger<a class="heading-anchor" href="#task-2-run-the-api-and-open-swagger" aria-label="Link to this section">#</a></h2>
+<div class="code-block"><div class="code-head"><span class="code-lang">PowerShell</span></div><pre><code class="hljs language-powershell">dotnet run <span class="hljs-literal">--project</span> Church.API <span class="hljs-literal">--launch-profile</span> http</code></pre></div>
+<ul>
+<li><code>--launch-profile http</code> uses <code>Church.<wbr>API/<wbr>Properties/<wbr>launchSettings.<wbr>json</code>: <code>ASPNETCORE_ENVIRONMENT=Development</code>,
+listening on <code>http:/<wbr>/<wbr>0.<wbr>0.<wbr>0.<wbr>0:5000</code> (reachable from emulators and phones on your network).</li>
+<li>On start, the API listens immediately, then runs migrations, schema repair and role seeding in the background.
+Until that finishes, <code>/<wbr>api/<wbr>*</code> returns 503 <code>DATABASE_UNAVAILABLE</code>. Watch the console for
+<code>Database initialization succeeded</code>.</li>
+<li>Open <code>http:/<wbr>/<wbr>localhost:5000/<wbr>swagger</code>. Call <code>POST /<wbr>api/<wbr>account/<wbr>login</code>, copy the <code>token</code>, click <strong>Authorize</strong> and enter <code>Bearer &lt;token&gt;</code>.</li>
+<li>In Development, CORS allows any origin.</li>
+</ul>
+<p><code>Church.<wbr>API/<wbr>Church.<wbr>http</code> can also be used from Visual Studio / Rider to send requests.</p>
+<h2 id="task-3-add-a-database-column-and-migration">Task 3: Add a database column and migration<a class="heading-anchor" href="#task-3-add-a-database-column-and-migration" aria-label="Link to this section">#</a></h2>
+<p>Example: add <code>Notes</code> to <code>StockItem</code>.</p>
+<ol>
+<li><p>Add the property in <code>Church.<wbr>DAL/<wbr>Models/<wbr>OptionalModules/<wbr>StockItem.<wbr>cs</code>.</p>
+</li>
+<li><p>If it needs a length, index or constraint, configure it in <code>Church.<wbr>DAL/<wbr>Configurations/<wbr>OptionalModuleConfiguration.<wbr>cs</code>.</p>
+</li>
+<li><p>Create the migration:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">PowerShell</span></div><pre><code class="hljs language-powershell">dotnet ef migrations add AddStockItemNotes <span class="hljs-literal">--project</span> Church.DAL <span class="hljs-literal">--startup-project</span> Church.API</code></pre></div>
+<ul>
+<li><code>--project Church.<wbr>DAL</code> — where migrations live (the migrations assembly is <code>Church.<wbr>DAL</code>).</li>
+<li><code>--startup-project Church.<wbr>API</code> — used to load configuration. The design-time factory <code>ProgramContextFactory</code> reads
+<code>Church.<wbr>API/<wbr>appsettings.<wbr>json</code> and <code>appsettings.<wbr>{ASPNETCORE_ENVIRONMENT}.<wbr>json</code>.</li>
+</ul>
+</li>
+<li><p><strong>Open the generated file in <code>Church.<wbr>DAL/<wbr>Migrations/</code> and read it.</strong> Because the snapshot has drifted before
+(see <a href="04-database-architecture.html#migrations">04</a>), it may contain unrelated operations. Remove anything you did not intend.</p>
+</li>
+<li><p>Apply it locally:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">PowerShell</span></div><pre><code class="hljs language-powershell"><span class="hljs-variable">$env:ASPNETCORE_ENVIRONMENT</span> = <span class="hljs-string">&quot;Development&quot;</span>
+dotnet ef database update <span class="hljs-literal">--project</span> Church.DAL <span class="hljs-literal">--startup-project</span> Church.API</code></pre></div>
+<p>Or just run the API: migrations are applied automatically at startup.</p>
+</li>
+<li><p>Update DTOs, manager mapping and the Flutter model (see Task 12).</p>
+</li>
+</ol>
+<h2 id="task-4-apply-migrations-when-you-cannot-reach-the-database">Task 4: Apply migrations when you cannot reach the database<a class="heading-anchor" href="#task-4-apply-migrations-when-you-cannot-reach-the-database" aria-label="Link to this section">#</a></h2>
+<p>The hosted SQL server often blocks home IPs (error 10060). Options from <code>Church.<wbr>DAL/<wbr>Scripts/<wbr>README-Migrations.<wbr>md</code>:</p>
+<ul>
+<li><p><strong>A.</strong> Generate an idempotent SQL script and run it in the hosting panel <strong>(inferred command)</strong>:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">PowerShell</span></div><pre><code class="hljs language-powershell">dotnet ef migrations script <span class="hljs-literal">--idempotent</span> <span class="hljs-literal">--project</span> Church.DAL <span class="hljs-literal">--startup-project</span> Church.API <span class="hljs-literal">-o</span> migration.sql</code></pre></div>
+<p><code>--idempotent</code> makes the script safe to run on a database that already has some migrations.
+Do not commit <code>migration.<wbr>sql</code> unless it belongs in <code>Church.<wbr>DAL/<wbr>Scripts/</code>.</p>
+</li>
+<li><p><strong>B.</strong> Deploy the API; it migrates on startup.</p>
+</li>
+<li><p><strong>C.</strong> Run <code>dotnet ef database update</code> only if your IP is allowed.</p>
+</li>
+</ul>
+<h2 id="task-5-add-an-endpoint-to-an-existing-feature">Task 5: Add an endpoint to an existing feature<a class="heading-anchor" href="#task-5-add-an-endpoint-to-an-existing-feature" aria-label="Link to this section">#</a></h2>
+<p>Example: <code>GET /<wbr>api/<wbr>stock-items/<wbr>low?threshold=5</code>.</p>
+<ol>
+<li><p><strong>Repository</strong> — add to <code>IStockItemRepository</code> and <code>StockItemRepository</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">C#</span></div><pre><code class="hljs language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">async</span> Task&lt;IReadOnlyList&lt;StockItem&gt;&gt; GetLowAsync(<span class="hljs-built_in">int</span> threshold) =&gt;
+    <span class="hljs-keyword">await</span> _context.StockItems.AsNoTracking()
+        .Where(i =&gt; i.Amount &lt;= threshold)
+        .OrderBy(i =&gt; i.Amount)
+        .ToListAsync();</code></pre></div>
+<p>No <code>ChurchId</code> condition: the tenant filter adds it.</p>
+</li>
+<li><p><strong>Manager</strong> — add to <code>IStockItemManager</code> and <code>StockItemManager</code>, starting with <code>await EnsureStockEnabledAsync();</code>,
+validating <code>threshold</code>, and mapping with <code>ToDto</code>.</p>
+</li>
+<li><p><strong>Controller</strong> — add to <code>StockItemController</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">C#</span></div><pre><code class="hljs language-csharp">[<span class="hljs-meta">HttpGet(<span class="hljs-string">&quot;low&quot;</span>)</span>]
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">async</span> Task&lt;ActionResult&lt;IReadOnlyList&lt;StockItemReadDto&gt;&gt;&gt; GetLow([FromQuery] <span class="hljs-built_in">int</span> threshold = <span class="hljs-number">5</span>)
+    =&gt; Ok(<span class="hljs-keyword">await</span> _manager.GetLowAsync(threshold));</code></pre></div>
+<p>The class-level <code>[Authorize(Policy = OptionalModulePolicies.<wbr>UseStock)]</code> already applies.</p>
+</li>
+<li><p>Run the API and test in Swagger.</p>
+</li>
+<li><p>Add a test in <code>Church.<wbr>Tests/<wbr>StockItemManagerTests.<wbr>cs</code> (Task 9).</p>
+</li>
+</ol>
+<h2 id="task-6-add-a-new-tenant-owned-feature-backend">Task 6: Add a new tenant-owned feature (backend)<a class="heading-anchor" href="#task-6-add-a-new-tenant-owned-feature-backend" aria-label="Link to this section">#</a></h2>
+<p>Follow <a href="12-feature-walkthroughs.html#reusable-workflow-for-a-new-feature">12 — New feature workflow</a>. Short version:</p>
+<ol>
+<li>Entity in <code>Church.<wbr>DAL/<wbr>Models/<wbr>.<wbr>.<wbr>.</code> inheriting <code>ChurchEntity</code>.</li>
+<li><code>DbSet&lt;T&gt;</code> in <code>ProgramContext</code>; configuration class in <code>Church.<wbr>DAL/<wbr>Configurations</code>.</li>
+<li>If rows can be church-wide (<code>MeetingId = null</code>), add an explicit <code>HasQueryFilter</code> <strong>after</strong> the generic loop in <code>ApplyTenantQueryFilters</code> (copy the <code>StockItem</code> one).</li>
+<li>Migration (Task 3).</li>
+<li><code>IXxxRepository</code> + <code>XxxRepository</code>, register in <code>AddRepositoryServices</code>.</li>
+<li>DTOs in <code>Church.<wbr>BLL/<wbr>DTOS/<wbr>.<wbr>.<wbr>.</code>; <code>IXxxManager</code> + <code>XxxManager</code>, register in <code>AddManagerServices</code>.</li>
+<li><code>XxxController</code> in <code>Church.<wbr>API/<wbr>Controllers</code>.</li>
+<li>Tests, including a cross-church isolation test.</li>
+</ol>
+<p>Registration happens in <code>Church.<wbr>API/<wbr>Infrastructure/<wbr>DependencyInjection/<wbr>ApplicationServiceCollectionExtensions.<wbr>cs</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">C#</span></div><pre><code class="hljs language-csharp">services.AddScoped&lt;IXxxRepository, XxxRepository&gt;();   <span class="hljs-comment">// in AddRepositoryServices</span>
+services.AddScoped&lt;IXxxManager, XxxManager&gt;();         <span class="hljs-comment">// in AddManagerServices</span></code></pre></div>
+<h2 id="task-7-add-a-permission">Task 7: Add a permission<a class="heading-anchor" href="#task-7-add-a-permission" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Role check on an endpoint:</strong> <code>[Authorize(Roles = &quot;Admin,SuperAdmin&quot;)]</code> on the action.</li>
+<li><strong>Reusable policy:</strong> add a constant in <code>Church.<wbr>BLL/<wbr>Authorization/</code> (like <code>OptionalModulePolicies</code>), register it in
+<code>AuthorizationServiceCollectionExtensions.<wbr>cs</code> with <code>options.<wbr>AddPolicy(.<wbr>.<wbr>.<wbr>)</code>, and use <code>[Authorize(Policy = .<wbr>.<wbr>.<wbr>)]</code>.</li>
+<li><strong>Ownership check:</strong> in the manager (for example &quot;this classroom belongs to the caller&#39;s meeting&quot;).
+Prefer throwing an exception that maps to <strong>403</strong> if you introduce one; today the code uses <code>UnauthorizedAccessException</code> (401) — see <a href="13-architecture-decisions-and-technical-debt.html">13</a>.</li>
+<li><strong>UI:</strong> add a helper in <code>lib/<wbr>features/<wbr>auth/<wbr>utils/<wbr>auth_role_utils.<wbr>dart</code> to hide buttons. This is cosmetic only.</li>
+</ul>
+<h2 id="task-8-add-a-cached-read-safely">Task 8: Add a cached read safely<a class="heading-anchor" href="#task-8-add-a-cached-read-safely" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><p>Only cache when it is measurably needed.</p>
+</li>
+<li><p>Get the context; skip the cache if it is missing:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">C#</span></div><pre><code class="hljs language-csharp"><span class="hljs-keyword">var</span> ctx = _cacheContext.TryGet();
+<span class="hljs-keyword">if</span> (ctx <span class="hljs-keyword">is</span> <span class="hljs-literal">null</span> || <span class="hljs-built_in">string</span>.IsNullOrWhiteSpace(ctx.Role))
+    <span class="hljs-keyword">return</span> <span class="hljs-keyword">await</span> LoadAsync();</code></pre></div>
+</li>
+<li><p>Build a key that includes <strong>every</strong> dimension the result depends on. For scoped data include the meeting
+(as <code>ServantManager</code> does) and, for servants, the user id:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">C#</span></div><pre><code class="hljs language-csharp"><span class="hljs-keyword">var</span> meetingKey = _tenantContext.MeetingId <span class="hljs-keyword">is</span> <span class="hljs-built_in">int</span> mid &amp;&amp; mid &gt; <span class="hljs-number">0</span> ? (<span class="hljs-built_in">object</span>)mid : <span class="hljs-string">&quot;all&quot;</span>;
+<span class="hljs-keyword">var</span> key = _cacheKeys.TenantRole(ctx.Role!, <span class="hljs-string">&quot;my-segment&quot;</span>, (<span class="hljs-string">&quot;meetingId&quot;</span>, meetingKey));</code></pre></div>
+</li>
+<li><p>Pick a TTL from <code>CacheTtls</code>.</p>
+</li>
+<li><p>On every write, call <code>await _cache.<wbr>RemoveTenantSegmentAsync(&quot;my-segment&quot;, ctx);</code>.</p>
+</li>
+</ol>
+<h2 id="task-9-write-a-backend-test">Task 9: Write a backend test<a class="heading-anchor" href="#task-9-write-a-backend-test" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><p>Add a class in <code>Church.<wbr>Tests/</code> (namespace <code>Church.<wbr>Tests</code>).</p>
+</li>
+<li><p>Copy the Sqlite setup from <code>ProgramContextTenantFilterTests.<wbr>CreateAsync</code> or <code>StockItemManagerTests</code>.</p>
+</li>
+<li><p>Seed two churches. Act as church A by setting <code>tenant.<wbr>ChurchId = 1</code>. Assert church B data is invisible.</p>
+</li>
+<li><p>Mock <code>ICurrentUserContext</code> with Moq for role checks.</p>
+</li>
+<li><p>Run:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">PowerShell</span></div><pre><code class="hljs language-powershell">dotnet test Church.Tests/Church.Tests.csproj
+dotnet test Church.Tests/Church.Tests.csproj <span class="hljs-literal">--filter</span> <span class="hljs-string">&quot;FullyQualifiedName~StockItemManagerTests&quot;</span></code></pre></div>
+<p><code>--filter</code> runs only matching tests.</p>
+</li>
+<li><p>Optional coverage:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">PowerShell</span></div><pre><code class="hljs language-powershell">dotnet test Church.Tests/Church.Tests.csproj <span class="hljs-literal">--collect</span>:<span class="hljs-string">&quot;XPlat Code Coverage&quot;</span></code></pre></div>
+</li>
+</ol>
+<h2 id="task-10-run-the-flutter-app-against-your-local-api">Task 10: Run the Flutter app against your local API<a class="heading-anchor" href="#task-10-run-the-flutter-app-against-your-local-api" aria-label="Link to this section">#</a></h2>
+<div class="code-block"><div class="code-head"><span class="code-lang">PowerShell</span></div><pre><code class="hljs language-powershell"><span class="hljs-built_in">cd</span> Church.Mobile/moble_flutter
+flutter pub get
+flutter run <span class="hljs-literal">--dart-define</span>=API_BASE_URL=http://<span class="hljs-number">10.0</span>.<span class="hljs-number">2.2</span>:<span class="hljs-number">5000</span></code></pre></div>
+<ul>
+<li><code>flutter pub get</code> downloads Dart packages from <code>pubspec.<wbr>yaml</code> / <code>pubspec.<wbr>lock</code>.</li>
+<li><code>--dart-define=API_BASE_URL=.<wbr>.<wbr>.</code> overrides <code>AppConstants.<wbr>baseUrl</code> at compile time. <code>10.<wbr>0.<wbr>2.<wbr>2</code> is the host PC as seen from the Android emulator.
+Use <code>http:/<wbr>/<wbr>127.<wbr>0.<wbr>0.<wbr>1:5000</code> for the iOS simulator, and your PC&#39;s LAN IP for a physical phone.</li>
+<li>Without <code>--dart-define</code>, the app talks to <strong>production</strong>.</li>
+<li>For web: <code>flutter run -d chrome --dart-define=API_BASE_URL=http:/<wbr>/<wbr>localhost:5000</code> <strong>(inferred)</strong>.</li>
+<li>VS Code: <code>.<wbr>vscode/<wbr>launch.<wbr>json</code> has &quot;Flutter (church_app)&quot; and &quot;— Chrome&quot; configurations (they do not set <code>API_BASE_URL</code>).</li>
+</ul>
+<h2 id="task-11-add-a-flutter-screen-and-route">Task 11: Add a Flutter screen and route<a class="heading-anchor" href="#task-11-add-a-flutter-screen-and-route" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Create <code>lib/<wbr>features/<wbr>&lt;feature&gt;/<wbr>screens/<wbr>&lt;name&gt;_screen.<wbr>dart</code> as a <code>ConsumerWidget</code> or <code>ConsumerStatefulWidget</code>.</li>
+<li>Add a path constant in <code>AppRoutes</code> (<code>lib/<wbr>core/<wbr>routing/<wbr>app_router.<wbr>dart</code>).</li>
+<li>Add a <code>GoRoute(path: AppRoutes.<wbr>x, builder: (_, __) =&gt; const XScreen())</code> in <code>routerProvider</code>&#39;s <code>routes</code> list.</li>
+<li>Navigate with <code>context.<wbr>go(AppRoutes.<wbr>x)</code> (replace) or <code>context.<wbr>push(AppRoutes.<wbr>x)</code> (stack).</li>
+<li>Protected routes need nothing extra: the global redirect sends users without a token to <code>/<wbr>login</code>.</li>
+</ol>
+<h2 id="task-12-add-an-api-call-in-flutter">Task 12: Add an API call in Flutter<a class="heading-anchor" href="#task-12-add-an-api-call-in-flutter" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><p>Add the path to <code>lib/<wbr>core/<wbr>constants/<wbr>app_constants.<wbr>dart</code>.</p>
+</li>
+<li><p>Add/extend the model in <code>lib/<wbr>features/<wbr>&lt;feature&gt;/<wbr>models/</code> with <code>fromJson</code> (camelCase keys).</p>
+</li>
+<li><p>Add a repository method wrapped in <code>apiCall</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">Dart</span></div><pre><code class="hljs language-dart">Future&lt;<span class="hljs-built_in">List</span>&lt;StockItemDto&gt;&gt; getLow(<span class="hljs-built_in">int</span> threshold) =&gt; apiCall(() <span class="hljs-keyword">async</span> {
+  <span class="hljs-keyword">final</span> res = <span class="hljs-keyword">await</span> _dio.<span class="hljs-keyword">get</span>(<span class="hljs-string">&#x27;<span class="hljs-subst">${AppConstants.stockItemsEndpoint}</span>/low&#x27;</span>,
+      queryParameters: {<span class="hljs-string">&#x27;threshold&#x27;</span>: threshold});
+  <span class="hljs-keyword">return</span> (res.data <span class="hljs-keyword">as</span> <span class="hljs-built_in">List</span>).map((e) =&gt; StockItemDto.fromJson(e)).toList();
+});</code></pre></div>
+</li>
+<li><p>Add a provider that watches the revision counter and <code>authSessionEpochProvider</code>.</p>
+</li>
+<li><p>In the screen, <code>ref.<wbr>watch(provider).<wbr>when(data:.<wbr>.<wbr>.<wbr>, loading:.<wbr>.<wbr>.<wbr>, error:.<wbr>.<wbr>.<wbr>)</code> and show errors with <code>userFriendlyMessage</code>.</p>
+</li>
+</ol>
+<h2 id="task-13-add-a-localized-string">Task 13: Add a localized string<a class="heading-anchor" href="#task-13-add-a-localized-string" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Open <code>lib/<wbr>core/<wbr>l10n/<wbr>app_localizations.<wbr>dart</code>.</li>
+<li>Add a getter next to similar ones: <code>String get lowStock =&gt; _t(&#39;lowStock&#39;);</code></li>
+<li>Add the key to <strong>both</strong> maps inside <code>_translations</code>: the <code>&#39;en&#39;</code> map (for example <code>&#39;appTitle&#39;: &#39;My Church&#39;</code>) and the
+<code>&#39;ar&#39;</code> map (<code>&#39;appTitle&#39;: &#39;كنيستي&#39;</code>). <code>_t</code> falls back to English, then to the key itself, so a missing Arabic entry
+shows English instead of crashing.</li>
+<li>Use it in widgets: <code>AppLocalizations.<wbr>of(context).<wbr>lowStock</code>.</li>
+<li>Run <code>flutter analyze</code> to catch typos.</li>
+</ol>
+<p>There is no ARB/codegen step; the file is edited by hand.</p>
+<h2 id="task-14-upload-an-image-end-to-end">Task 14: Upload an image end to end<a class="heading-anchor" href="#task-14-upload-an-image-end-to-end" aria-label="Link to this section">#</a></h2>
+<p>Server: use <code>IFileStorage</code> in the controller (like <code>StockItemController.<wbr>UploadImage</code>):</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">C#</span></div><pre><code class="hljs language-csharp"><span class="hljs-keyword">var</span> key = <span class="hljs-keyword">await</span> _fileStorage.SaveImageAsync(image, ct, <span class="hljs-string">&quot;stock&quot;</span>);
+<span class="hljs-keyword">await</span> _manager.UpdateImageAsync(id, key, _fileStorage.GetPublicUrl(key));</code></pre></div>
+<p>Client: pick with <code>image_picker</code> → <code>PickedImage</code> → <code>FormData.<wbr>fromMap({&#39;image&#39;: picked.<wbr>toMultipartFile()})</code> → POST.
+Display with <code>resolveApiImageUrl(dto.<wbr>imageUrl)</code>.</p>
+<p>Prefer <code>IFileStorage</code> for new code; do not copy the direct <code>wwwroot/<wbr>images</code> write in <code>MemberManager</code>.</p>
+<h2 id="task-15-deploy-the-api">Task 15: Deploy the API<a class="heading-anchor" href="#task-15-deploy-the-api" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><p>Make sure tests pass locally: <code>dotnet test Church.<wbr>Tests/<wbr>Church.<wbr>Tests.<wbr>csproj</code>.</p>
+</li>
+<li><p>Merge/push to <code>main</code>. <code>.<wbr>github/<wbr>workflows/<wbr>deploy-api.<wbr>yml</code> builds, tests, publishes <strong>only</strong> <code>Church.<wbr>API</code>, deploys to
+<code>mychurchwebapp</code> and runs smoke tests. You can also start it manually (<code>workflow_dispatch</code>) in GitHub Actions.</p>
+</li>
+<li><p>Watch the run in GitHub → Actions. A failing test stops the deploy.</p>
+</li>
+<li><p>If you added a new <strong>secret</strong> setting, add it in Azure Portal → App Service → Environment variables <strong>before</strong> deploying.
+Use <code>__</code> for nesting (for example <code>Smtp__Host</code>).</p>
+</li>
+<li><p>Check startup logs if the smoke test fails <strong>(inferred command)</strong>:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">PowerShell</span></div><pre><code class="hljs language-powershell">az webapp log tail <span class="hljs-literal">-g</span> mychurchwebapp_group <span class="hljs-literal">-n</span> mychurchwebapp</code></pre></div>
+</li>
+</ol>
+<h2 id="task-16-build-and-deploy-the-flutter-apps">Task 16: Build and deploy the Flutter apps<a class="heading-anchor" href="#task-16-build-and-deploy-the-flutter-apps" aria-label="Link to this section">#</a></h2>
+<p>Web <strong>(inferred; no script in the repo)</strong>:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">PowerShell</span></div><pre><code class="hljs language-powershell"><span class="hljs-built_in">cd</span> Church.Mobile/moble_flutter
+flutter build web <span class="hljs-literal">--release</span>
+firebase deploy <span class="hljs-literal">--only</span> hosting</code></pre></div>
+<ul>
+<li><code>flutter build web</code> writes to <code>build/<wbr>web</code>, which <code>firebase.<wbr>json</code> serves.</li>
+<li><code>firebase deploy --only hosting</code> uploads it to project <code>my-church-e838a</code> (from <code>.<wbr>firebaserc</code>).</li>
+<li>The production <code>baseUrl</code> is the default, so no <code>--dart-define</code> is needed.</li>
+</ul>
+<p>Android <strong>(inferred)</strong>:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">PowerShell</span></div><pre><code class="hljs language-powershell">flutter build appbundle <span class="hljs-literal">--release</span></code></pre></div>
+<p>Produces an <code>.<wbr>aab</code> for Google Play. Signing configuration is in <code>android/</code> and is not documented here. Bump <code>version:</code> in <code>pubspec.<wbr>yaml</code> before each store release.</p>
+<hr>
+<h2 id="troubleshooting">Troubleshooting<a class="heading-anchor" href="#troubleshooting" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Where to look</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>API exits at startup: &quot;Missing required configuration value &#39;SecretKey&#39;&quot;</td>
+<td>No <code>SecretKey</code></td>
+<td><code>appsettings.<wbr>Development.<wbr>json</code> / App Service settings</td>
+</tr>
+<tr>
+<td>API exits: &quot;Missing required configuration &#39;Cors:AllowedOrigins&#39;&quot;</td>
+<td>Non-Development environment without origins</td>
+<td>App settings <code>Cors__AllowedOrigins__0</code></td>
+</tr>
+<tr>
+<td><code>/<wbr>api/<wbr>*</code> returns 503 <code>DATABASE_UNAVAILABLE</code></td>
+<td>Database still initializing or unreachable</td>
+<td>Console logs: &quot;Database initialization attempt ...&quot; ; SQL firewall</td>
+</tr>
+<tr>
+<td><code>dotnet ef</code> times out (10060)</td>
+<td>Your IP is blocked by the SQL host</td>
+<td>Task 4</td>
+</tr>
+<tr>
+<td>Flutter Web: every call is a &quot;network error&quot;</td>
+<td>CORS origin not allowed</td>
+<td>Browser DevTools → Network → OPTIONS request</td>
+</tr>
+<tr>
+<td>App says &quot;session expired&quot; while logged in</td>
+<td>Server threw <code>UnauthorizedAccessException</code> (permission or module disabled), or the 7-day token expired</td>
+<td>Server logs; log out and in</td>
+</tr>
+<tr>
+<td>Servant cannot see a newly assigned classroom</td>
+<td><code>ClassroomIds</code> are frozen in the JWT</td>
+<td>Log out and in</td>
+</tr>
+<tr>
+<td>Generic &quot;invalid operation&quot; error with no detail</td>
+<td>Manager threw <code>InvalidOperationException</code>; message is hidden</td>
+<td>Server logs</td>
+</tr>
+<tr>
+<td>Tests do not start on Windows</td>
+<td>Smart App Control blocking unsigned DLLs</td>
+<td><code>TEST_COVERAGE_REPORT.<wbr>md</code></td>
+</tr>
+</tbody></table></div>
+<h2 id="what-to-read-next">What to read next<a class="heading-anchor" href="#what-to-read-next" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="12-feature-walkthroughs.html">12 — Feature Walkthroughs</a></li>
+</ul>
+
+    </article>
+    <nav class="pager" aria-label="Previous and next"><a class="pager-prev" href="10-testing-and-quality.html"><span class="pager-label">Previous</span><span class="pager-title">Testing and Quality</span></a><a class="pager-next" href="12-feature-walkthroughs.html"><span class="pager-label">Next</span><span class="pager-title">Feature Implementation Walkthroughs</span></a></nav>
+    <footer class="doc-footer">
+      Generated from <a href="https://github.com/John19110/Church-management-system/blob/main/docs/architecture/11-developer-guide.md" target="_blank" rel="noopener noreferrer">docs/architecture/11-developer-guide.md</a>. Edit the Markdown, not this page.
+    </footer>
+  </main>
+  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="toc-d2"><a href="#prerequisites">Prerequisites</a></li><li class="toc-d2"><a href="#task-1-set-up-the-backend-locally">Task 1: Set up the backend locally</a></li><li class="toc-d2"><a href="#task-2-run-the-api-and-open-swagger">Task 2: Run the API and open Swagger</a></li><li class="toc-d2"><a href="#task-3-add-a-database-column-and-migration">Task 3: Add a database column and migration</a></li><li class="toc-d2"><a href="#task-4-apply-migrations-when-you-cannot-reach-the-database">Task 4: Apply migrations when you cannot reach the database</a></li><li class="toc-d2"><a href="#task-5-add-an-endpoint-to-an-existing-feature">Task 5: Add an endpoint to an existing feature</a></li><li class="toc-d2"><a href="#task-6-add-a-new-tenant-owned-feature-backend">Task 6: Add a new tenant-owned feature (backend)</a></li><li class="toc-d2"><a href="#task-7-add-a-permission">Task 7: Add a permission</a></li><li class="toc-d2"><a href="#task-8-add-a-cached-read-safely">Task 8: Add a cached read safely</a></li><li class="toc-d2"><a href="#task-9-write-a-backend-test">Task 9: Write a backend test</a></li><li class="toc-d2"><a href="#task-10-run-the-flutter-app-against-your-local-api">Task 10: Run the Flutter app against your local API</a></li><li class="toc-d2"><a href="#task-11-add-a-flutter-screen-and-route">Task 11: Add a Flutter screen and route</a></li><li class="toc-d2"><a href="#task-12-add-an-api-call-in-flutter">Task 12: Add an API call in Flutter</a></li><li class="toc-d2"><a href="#task-13-add-a-localized-string">Task 13: Add a localized string</a></li><li class="toc-d2"><a href="#task-14-upload-an-image-end-to-end">Task 14: Upload an image end to end</a></li><li class="toc-d2"><a href="#task-15-deploy-the-api">Task 15: Deploy the API</a></li><li class="toc-d2"><a href="#task-16-build-and-deploy-the-flutter-apps">Task 16: Build and deploy the Flutter apps</a></li><li class="toc-d2"><a href="#troubleshooting">Troubleshooting</a></li><li class="toc-d2"><a href="#what-to-read-next">What to read next</a></li></ul></aside>
+</div>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

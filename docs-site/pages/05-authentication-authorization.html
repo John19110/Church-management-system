@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Authentication and Authorization · My Church Architecture</title>
+<meta name="description" content="Scope is computed on the server from roles (AccountManager.ResolveScopeFromRoles), never taken from the client:">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem('docs-theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-root="../">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+  <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html"><svg viewBox="0 0 32 32" aria-hidden="true" class="logo"><rect width="32" height="32" rx="8"/><path d="M16 6v20M10 12h12" stroke-width="3"/></svg><span class="brand-name">My Church</span><span class="brand-sub">Architecture</span></a>
+  <div class="search" role="search">
+    <span class="search-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+    <input type="search" id="search-input" placeholder="Search docs" autocomplete="off" spellcheck="false" aria-label="Search documentation" aria-controls="search-results" aria-expanded="false">
+    <kbd class="search-kbd">/</kbd>
+    <div class="search-results" id="search-results" role="listbox" hidden></div>
+  </div>
+  <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark theme"><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  <a class="icon-btn" href="https://github.com/John19110/Church-management-system" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository"><svg viewBox="0 0 24 24" aria-hidden="true" class="filled"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><nav aria-label="Documentation"><div class="nav-group"><p class="nav-group-title">Start here</p><ul><li><a href="../index.html"><span>Home</span></a></li><li><a href="00-system-overview.html"><span class="nav-num">00</span><span>System Overview</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Backend</p><ul><li><a href="01-backend-architecture.html"><span class="nav-num">01</span><span>Backend Architecture</span></a></li><li><a href="02-api-request-lifecycle.html"><span class="nav-num">02</span><span>API and Request Lifecycle</span></a></li><li><a href="03-business-logic-and-repositories.html"><span class="nav-num">03</span><span>Business Logic and Repository Pattern</span></a></li><li><a href="04-database-architecture.html"><span class="nav-num">04</span><span>Database Architecture</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Security</p><ul><li><a href="05-authentication-authorization.html" class="active" aria-current="page"><span class="nav-num">05</span><span>Authentication and Authorization</span></a></li><li><a href="06-multi-tenancy.html"><span class="nav-num">06</span><span>Multi-Tenant Architecture (CRITICAL)</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Frontend</p><ul><li><a href="07-flutter-architecture.html"><span class="nav-num">07</span><span>Flutter Architecture</span></a></li><li><a href="08-frontend-backend-integration.html"><span class="nav-num">08</span><span>Frontend and Backend Integration</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Operations and quality</p><ul><li><a href="09-external-services-infrastructure.html"><span class="nav-num">09</span><span>External Services and Infrastructure</span></a></li><li><a href="10-testing-and-quality.html"><span class="nav-num">10</span><span>Testing and Quality</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Guides</p><ul><li><a href="11-developer-guide.html"><span class="nav-num">11</span><span>Developer Guide</span></a></li><li><a href="12-feature-walkthroughs.html"><span class="nav-num">12</span><span>Feature Implementation Walkthroughs</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Decisions</p><ul><li><a href="13-architecture-decisions-and-technical-debt.html"><span class="nav-num">13</span><span>Architecture Decisions and Technical Debt</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Reference</p><ul><li><a href="../index.html#glossary"><span>Glossary</span></a></li></ul></div></nav><div class="nav-group nav-public"><p class="nav-group-title">Public app pages</p><ul><li><a href="../privacy-policy.html">Privacy Policy</a></li><li><a href="../account-deletion/">Account Deletion</a></li><li><a href="../images/notifications/my-church-notification.png">Notification image</a></li></ul></div></aside>
+  <div class="sidebar-backdrop" hidden></div>
+  <main id="content" class="content">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Docs</a><span aria-hidden="true">/</span><span>Security</span><span aria-hidden="true">/</span><span aria-current="page">Authentication and Authorization</span></nav>
+    <article class="doc">
+<h1 id="05--authentication-and-authorization">05 — Authentication and Authorization<a class="heading-anchor" href="#05--authentication-and-authorization" aria-label="Link to this section">#</a></h1>
+<h2 id="summary">Summary<a class="heading-anchor" href="#summary" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>How it works</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Identity store</td>
+<td>ASP.NET Identity (<code>AddIdentityCore&lt;ApplicationUser&gt;</code>, <code>IdentityRole</code>, EF stores in <code>ProgramContext</code>)</td>
+</tr>
+<tr>
+<td>Login credential</td>
+<td><strong>Phone number + password</strong> (normalized by <code>PhoneNumberNormalizer</code>)</td>
+</tr>
+<tr>
+<td>Token</td>
+<td>JWT, HS256, signed with <code>SecretKey</code> (&gt;= 32 bytes), <strong>7-day lifetime</strong>, no refresh token</td>
+</tr>
+<tr>
+<td>Token storage (client)</td>
+<td><code>flutter_secure_storage</code> via <code>TokenStorage</code></td>
+</tr>
+<tr>
+<td>Revocation</td>
+<td>Every authenticated request re-reads the user from the database (<code>OnTokenValidated</code>)</td>
+</tr>
+<tr>
+<td>Roles</td>
+<td><code>SuperAdmin</code>, <code>Admin</code>, <code>Servant</code> (seeded by <code>IdentitySeeder</code>)</td>
+</tr>
+<tr>
+<td>Default rule</td>
+<td>Fallback policy: <strong>every endpoint requires an authenticated user</strong> unless <code>[AllowAnonymous]</code></td>
+</tr>
+<tr>
+<td>Approval</td>
+<td>Self-registered users are <code>Pending</code> until an Admin or SuperAdmin approves them</td>
+</tr>
+</tbody></table></div>
+<h2 id="roles-and-scopes">Roles and scopes<a class="heading-anchor" href="#roles-and-scopes" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Typical person</th>
+<th>Tenant scope claim</th>
+<th>Sees</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>SuperAdmin</code></td>
+<td>Church leader / pastor</td>
+<td><code>Church</code></td>
+<td>Whole church. <code>MeetingId</code> is <strong>not</strong> applied to the tenant even if present.</td>
+</tr>
+<tr>
+<td><code>Admin</code></td>
+<td>Meeting leader</td>
+<td><code>Meeting</code></td>
+<td>One meeting (<code>MeetingId</code> claim).</td>
+</tr>
+<tr>
+<td><code>Servant</code></td>
+<td>Teacher</td>
+<td><code>Classroom</code></td>
+<td>Assigned classrooms only (<code>ClassroomIds</code> claim).</td>
+</tr>
+</tbody></table></div>
+<p>Scope is computed on the server from roles (<code>AccountManager.<wbr>ResolveScopeFromRoles</code>), never taken from the client:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">C#</span></div><pre><code class="hljs language-csharp"><span class="hljs-keyword">if</span> (roles.Any(r =&gt; r == <span class="hljs-string">&quot;SuperAdmin&quot;</span>)) <span class="hljs-keyword">return</span> TenantScopes.Church;
+<span class="hljs-keyword">if</span> (roles.Any(r =&gt; r == <span class="hljs-string">&quot;Admin&quot;</span>))      <span class="hljs-keyword">return</span> TenantScopes.Meeting;
+<span class="hljs-keyword">return</span> TenantScopes.Classroom;</code></pre></div>
+<h2 id="login-flow">Login flow<a class="heading-anchor" href="#login-flow" aria-label="Link to this section">#</a></h2>
+<div class="mermaid-block"><div class="mermaid-toolbar"><span>Diagram</span><button type="button" class="mermaid-expand" aria-pressed="false">Expand</button></div><pre class="mermaid">sequenceDiagram
+    participant F as Flutter LoginScreen
+    participant AC as AccountController
+    participant AM as AccountManager
+    participant UM as UserManager
+    participant SR as ServantRepository
+    participant CR as ClassroomRepository
+    participant TS as JwtTokenService
+
+    F-&gt;&gt;AC: POST /api/account/login {phoneNumber, password}
+    Note over AC: [AllowAnonymous], rate limit &quot;auth&quot; 10/min/IP
+    AC-&gt;&gt;AM: Login(dto)
+    AM-&gt;&gt;AM: validate + PhoneNumberNormalizer.TryNormalize
+    AM-&gt;&gt;UM: find user by PhoneNumber
+    AM-&gt;&gt;UM: IsLockedOutAsync, CheckPasswordAsync
+    alt wrong password
+        AM-&gt;&gt;UM: AccessFailedAsync (8 failures = 15 min lockout)
+        AM--&gt;&gt;F: 401 AUTH_FAILED
+    end
+    AM-&gt;&gt;UM: ResetAccessFailedCountAsync
+    alt Rejected
+        AM--&gt;&gt;F: 403 ACCOUNT_REJECTED
+    else Pending / not approved
+        AM--&gt;&gt;F: 403 ACCOUNT_PENDING
+    end
+    AM-&gt;&gt;SR: GetProfileByApplicationUserIdAsync
+    AM-&gt;&gt;CR: GetAccessibleClassroomIdsForServantAsync
+    AM-&gt;&gt;TS: CreateAccessToken(claims) (7 days)
+    AM--&gt;&gt;F: 200 { token }</pre></div>
+<p>Security details in <code>AccountManager.<wbr>Login</code>:</p>
+<ul>
+<li>The password is checked <strong>before</strong> the approval state, so an attacker cannot learn whether a phone
+number is registered or pending without the password.</li>
+<li>Failed attempts are recorded (<code>AccessFailedAsync</code>); lockout is 8 attempts / 15 minutes
+(<code>IdentityServiceCollectionExtensions.<wbr>cs</code>).</li>
+<li>A user without <code>ChurchId</code> cannot get a token (<code>AccountNotApprovedException</code>), because a token without
+a tenant would disable the tenant filters.</li>
+</ul>
+<h3 id="jwt-claims">JWT claims<a class="heading-anchor" href="#jwt-claims" aria-label="Link to this section">#</a></h3>
+<p>Built in <code>AccountManager.<wbr>BuildJwtClaims</code>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Value</th>
+<th>Used by</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>sub</code></td>
+<td><code>ApplicationUser.<wbr>Id</code></td>
+<td><code>HttpCurrentUserContext.<wbr>UserId</code>, DB re-check</td>
+</tr>
+<tr>
+<td><code>ClaimTypes.<wbr>Name</code></td>
+<td>Servant name</td>
+<td>Display</td>
+</tr>
+<tr>
+<td><code>ClaimTypes.<wbr>MobilePhone</code></td>
+<td>Phone number</td>
+<td>Display</td>
+</tr>
+<tr>
+<td><code>ChurchId</code></td>
+<td>Church id (always present)</td>
+<td>Tenant filters, DB re-check</td>
+</tr>
+<tr>
+<td><code>MeetingId</code></td>
+<td>Meeting id (if any)</td>
+<td>Tenant filters (ignored for SuperAdmin)</td>
+</tr>
+<tr>
+<td><code>ClassroomIds</code></td>
+<td>Comma-separated ids of classrooms the servant can access</td>
+<td>Classroom-scope filters</td>
+</tr>
+<tr>
+<td><code>Scope</code></td>
+<td><code>Church</code> / <code>Meeting</code> / <code>Classroom</code></td>
+<td>Tenant filters</td>
+</tr>
+<tr>
+<td><code>ClaimTypes.<wbr>Role</code> and <code>role</code></td>
+<td>Each role, written twice</td>
+<td><code>[Authorize(Roles=.<wbr>.<wbr>.<wbr>)]</code>, Flutter role detection</td>
+</tr>
+</tbody></table></div>
+<p>The token is created in <code>Church.<wbr>API/<wbr>Infrastructure/<wbr>Auth/<wbr>JwtTokenService.<wbr>cs</code>
+(<code>CreateAccessToken(claims, lifetime ?? 7 days)</code>).</p>
+<h2 id="token-validation-on-every-request">Token validation on every request<a class="heading-anchor" href="#token-validation-on-every-request" aria-label="Link to this section">#</a></h2>
+<p>Configured in <code>AuthenticationServiceCollectionExtensions.<wbr>cs</code>:</p>
+<ul>
+<li>Scheme name <code>jwt</code>; HS256 only; lifetime validated; clock skew 30 s.</li>
+<li><strong>Issuer and audience are not validated</strong> (<code>ValidateIssuer = false</code>, <code>ValidateAudience = false</code>).</li>
+<li><code>OnTokenValidated</code> runs <code>ValidateAccountStillAuthorizedAsync</code>, which loads the user with
+<code>IgnoreQueryFilters()</code> and fails the token if:<ul>
+<li>the user no longer exists,</li>
+<li>the user is not approved anymore,</li>
+<li>the user&#39;s <code>ChurchId</code> differs from the token&#39;s <code>ChurchId</code>.</li>
+</ul>
+</li>
+<li>If that database query fails because of connectivity, the exception is re-thrown so the client gets
+503/500 instead of a misleading 401.</li>
+<li>For anonymous endpoints (login, register, deletion requests, compliance pages) an invalid leftover
+token is ignored (<code>NoResult</code>), so a stale token cannot block sign-in.</li>
+</ul>
+<p><strong>What is <em>not</em> re-checked:</strong> roles, <code>MeetingId</code> and <code>ClassroomIds</code> stay as they were when the token was
+issued. If an Admin is demoted, or a servant is assigned a new classroom, the change takes effect only after the
+user logs in again (or the 7-day token expires). See <a href="13-architecture-decisions-and-technical-debt.html">13</a>.</p>
+<p><strong>Logout</strong> (<code>POST /<wbr>api/<wbr>account/<wbr>logout</code>) returns 204 and does nothing on the server. The client deletes its token.</p>
+<h2 id="registration-flows">Registration flows<a class="heading-anchor" href="#registration-flows" aria-label="Link to this section">#</a></h2>
+<p>All registration endpoints are <code>[AllowAnonymous]</code> and rate limited. They run inside
+<code>IUnitOfWork.<wbr>ExecuteInTransactionAsync</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Creates</th>
+<th>Status after</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>POST /<wbr>api/<wbr>account/<wbr>register-church-superadmin</code> (multipart)</td>
+<td>Church (new <code>PublicId</code>), user with role <code>SuperAdmin</code>, Servant profile set as Pastor, optional image</td>
+<td>Approved → returns <code>{ token }</code></td>
+</tr>
+<tr>
+<td><code>POST /<wbr>api/<wbr>account/<wbr>register-meeting-admin-new-church</code></td>
+<td>Church, Meeting, default attendance criteria, user with role <code>Admin</code>, Servant set as meeting leader</td>
+<td>Approved → returns <code>{ token }</code></td>
+</tr>
+<tr>
+<td><code>POST /<wbr>api/<wbr>account/<wbr>register-servant</code></td>
+<td>User only (no role, no Servant yet). Joins by church or meeting <code>PublicId</code>. <code>RequestedRole</code> = <code>Servant</code>, <code>MeetingAdmin</code> or <code>ChurchAdmin</code></td>
+<td><strong>Pending</strong> → returns <code>{ registered: true }</code></td>
+</tr>
+</tbody></table></div>
+<div class="mermaid-block"><div class="mermaid-toolbar"><span>Diagram</span><button type="button" class="mermaid-expand" aria-pressed="false">Expand</button></div><pre class="mermaid">stateDiagram-v2
+    [*] --&gt; Pending: register-servant
+    Pending --&gt; Approved: Admin or SuperAdmin approves
+    Pending --&gt; Rejected: Admin or SuperAdmin rejects
+    Approved --&gt; [*]: can log in
+    Rejected --&gt; [*]: login returns ACCOUNT_REJECTED</pre></div>
+<p>Approval is implemented in <code>Church.<wbr>BLL/<wbr>Services/<wbr>UserRegistrationApprovalService.<wbr>cs</code>, called by
+<code>AdminManager</code> and <code>SuperAdminManager</code>:</p>
+<ul>
+<li><code>RequestedRole</code> maps to an Identity role: <code>Servant</code> → <code>Servant</code>, <code>MeetingAdmin</code> → <code>Admin</code>, <code>ChurchAdmin</code> → <code>SuperAdmin</code>.</li>
+<li>A meeting Admin can only approve users who registered with <strong>their</strong> meeting id.</li>
+<li>On approval a <code>Servant</code> profile is created if missing.</li>
+</ul>
+<p>Approval endpoints:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>GET /<wbr>api/<wbr>admin/<wbr>pending-servants</code>, <code>POST /<wbr>api/<wbr>admin/<wbr>servants/<wbr>{userId}/<wbr>approve</code>, <code>/<wbr>reject</code>, <code>PUT /<wbr>api/<wbr>admin/<wbr>servants/<wbr>{servantId}/<wbr>classroom</code></td>
+<td>Admin, SuperAdmin</td>
+</tr>
+<tr>
+<td><code>GET /<wbr>api/<wbr>admin/<wbr>pending-users</code>, <code>POST /<wbr>api/<wbr>admin/<wbr>users/<wbr>{userId}/<wbr>approve</code>, <code>/<wbr>reject</code></td>
+<td>Admin only</td>
+</tr>
+<tr>
+<td><code>GET /<wbr>api/<wbr>super-admin/<wbr>pending-admins</code>, <code>POST /<wbr>api/<wbr>super-admin/<wbr>admins/<wbr>{userId}/<wbr>approve</code>, <code>/<wbr>reject</code></td>
+<td>SuperAdmin</td>
+</tr>
+<tr>
+<td><code>GET /<wbr>api/<wbr>super-admin/<wbr>pending-users</code>, <code>POST /<wbr>api/<wbr>super-admin/<wbr>users/<wbr>{userId}/<wbr>approve</code>, <code>/<wbr>reject</code></td>
+<td>SuperAdmin</td>
+</tr>
+</tbody></table></div>
+<h2 id="authorization-layers">Authorization layers<a class="heading-anchor" href="#authorization-layers" aria-label="Link to this section">#</a></h2>
+<p>Authorization happens in <strong>three</strong> places. All three matter.</p>
+<div class="mermaid-block"><div class="mermaid-toolbar"><span>Diagram</span><button type="button" class="mermaid-expand" aria-pressed="false">Expand</button></div><pre class="mermaid">flowchart TD
+    R[&quot;Request with valid JWT&quot;] --&gt; A{&quot;1. Attribute / policy&lt;br/&gt;[Authorize(Roles)] or [Authorize(Policy)]&quot;}
+    A -- denied --&gt; X1[&quot;403 Forbidden (empty body)&quot;]
+    A -- allowed --&gt; B{&quot;2. Manager checks&lt;br/&gt;role + ownership&quot;}
+    B -- denied --&gt; X2[&quot;401 UNAUTHORIZED (UnauthorizedAccessException)&quot;]
+    B -- allowed --&gt; C{&quot;3. EF tenant filters&lt;br/&gt;ProgramContext&quot;}
+    C -- row not in scope --&gt; X3[&quot;Looks like &#39;not found&#39;&quot;]
+    C -- in scope --&gt; OK[&quot;Data returned&quot;]</pre></div>
+<ol>
+<li><p><strong>Attributes and policies.</strong> Controller or action attributes. Custom policies are registered in
+<code>AuthorizationServiceCollectionExtensions.<wbr>cs</code> from constants in <code>Church.<wbr>BLL/<wbr>Authorization/</code>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Policy constant</th>
+<th>Roles</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>CustomFieldPolicies.<wbr>ManageDefinitions</code></td>
+<td>SuperAdmin, Admin</td>
+</tr>
+<tr>
+<td><code>CustomFieldPolicies.<wbr>ReadDefinitions</code></td>
+<td>Any authenticated user</td>
+</tr>
+<tr>
+<td><code>CustomFieldPolicies.<wbr>WriteValues</code></td>
+<td>SuperAdmin, Admin, Servant</td>
+</tr>
+<tr>
+<td><code>CustomFeaturePolicies.<wbr>ManageMetadata</code></td>
+<td>SuperAdmin, Admin</td>
+</tr>
+<tr>
+<td><code>CustomFeaturePolicies.<wbr>UseRecords</code></td>
+<td>SuperAdmin, Admin, Servant</td>
+</tr>
+<tr>
+<td><code>OptionalModulePolicies.<wbr>ManageActivation</code></td>
+<td>SuperAdmin, Admin</td>
+</tr>
+<tr>
+<td><code>OptionalModulePolicies.<wbr>UseStock</code></td>
+<td>SuperAdmin, Admin, Servant</td>
+</tr>
+</tbody></table></div>
+</li>
+<li><p><strong>Manager checks.</strong> For example <code>MemberManager.<wbr>AddToClassroomAsync</code> verifies that a Servant is assigned to the
+classroom (<code>IsServantAssignedAsync</code>) and that an Admin&#39;s meeting owns the classroom. Custom features also check
+per-entity permissions (<code>CustomEntityPermission</code>).</p>
+</li>
+<li><p><strong>Tenant filters</strong> hide rows outside the user&#39;s church/meeting/classroom (see <a href="06-multi-tenancy.html">06</a>).</p>
+</li>
+</ol>
+<h2 id="password-and-user-rules">Password and user rules<a class="heading-anchor" href="#password-and-user-rules" aria-label="Link to this section">#</a></h2>
+<p>From <code>IdentityServiceCollectionExtensions.<wbr>cs</code>:</p>
+<ul>
+<li>Minimum 8 characters, must contain a digit and a lowercase letter.</li>
+<li>Arabic letters are allowed in user names.</li>
+<li><code>ApplicationUserValidator</code> (<code>Church.<wbr>BLL/<wbr>Identity/<wbr>ApplicationUserValidator.<wbr>cs</code>) replaces the default user validator,
+because user names are not unique (login is by phone number).</li>
+</ul>
+<h2 id="account-deletion">Account deletion<a class="heading-anchor" href="#account-deletion" aria-label="Link to this section">#</a></h2>
+<p>Required by app stores. Implemented in <code>Church.<wbr>BLL/<wbr>Services/<wbr>AccountDeletion/<wbr>AccountDeletionService.<wbr>cs</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Who</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>DELETE /<wbr>api/<wbr>account</code></td>
+<td>Logged-in user</td>
+<td>Deletes the Identity account and personal profile data. Shared church records are kept with user references cleared or anonymized.</td>
+</tr>
+<tr>
+<td><code>POST /<wbr>api/<wbr>account/<wbr>deletion-requests</code></td>
+<td>Anonymous (web form at <code>/<wbr>account-deletion</code>)</td>
+<td>Finds the account by email/phone; if it matches, stores a hashed token and emails a confirmation link. Always returns the same generic message (no account enumeration).</td>
+</tr>
+<tr>
+<td><code>POST /<wbr>api/<wbr>account/<wbr>deletion-requests/<wbr>confirm</code></td>
+<td>Anonymous (link from email)</td>
+<td>Validates the token and deletes the account.</td>
+</tr>
+</tbody></table></div>
+<p>Email is sent through <code>IEmailSender</code> → <code>SmtpEmailSender</code>. If SMTP is not configured, the email (including its body)
+is <strong>written to the log</strong> instead. Whether SMTP is configured in production is <strong>Unverified</strong>.</p>
+<h2 id="what-to-read-next">What to read next<a class="heading-anchor" href="#what-to-read-next" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="06-multi-tenancy.html">06 — Multi-Tenant Architecture</a></li>
+<li><a href="08-frontend-backend-integration.html">08 — Frontend and Backend Integration</a></li>
+</ul>
+
+    </article>
+    <nav class="pager" aria-label="Previous and next"><a class="pager-prev" href="04-database-architecture.html"><span class="pager-label">Previous</span><span class="pager-title">Database Architecture</span></a><a class="pager-next" href="06-multi-tenancy.html"><span class="pager-label">Next</span><span class="pager-title">Multi-Tenant Architecture (CRITICAL)</span></a></nav>
+    <footer class="doc-footer">
+      Generated from <a href="https://github.com/John19110/Church-management-system/blob/main/docs/architecture/05-authentication-authorization.md" target="_blank" rel="noopener noreferrer">docs/architecture/05-authentication-authorization.md</a>. Edit the Markdown, not this page.
+    </footer>
+  </main>
+  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="toc-d2"><a href="#summary">Summary</a></li><li class="toc-d2"><a href="#roles-and-scopes">Roles and scopes</a></li><li class="toc-d2"><a href="#login-flow">Login flow</a></li><li class="toc-d3"><a href="#jwt-claims">JWT claims</a></li><li class="toc-d2"><a href="#token-validation-on-every-request">Token validation on every request</a></li><li class="toc-d2"><a href="#registration-flows">Registration flows</a></li><li class="toc-d2"><a href="#authorization-layers">Authorization layers</a></li><li class="toc-d2"><a href="#password-and-user-rules">Password and user rules</a></li><li class="toc-d2"><a href="#account-deletion">Account deletion</a></li><li class="toc-d2"><a href="#what-to-read-next">What to read next</a></li></ul></aside>
+</div>
+<script src="../assets/vendor/mermaid.min.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

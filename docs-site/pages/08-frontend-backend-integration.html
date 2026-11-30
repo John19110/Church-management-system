@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frontend and Backend Integration · My Church Architecture</title>
+<meta name="description" content="This document describes the contract between the Flutter app and Church.API: URLs, headers, payloads, errors and files.">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem('docs-theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-root="../">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+  <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html"><svg viewBox="0 0 32 32" aria-hidden="true" class="logo"><rect width="32" height="32" rx="8"/><path d="M16 6v20M10 12h12" stroke-width="3"/></svg><span class="brand-name">My Church</span><span class="brand-sub">Architecture</span></a>
+  <div class="search" role="search">
+    <span class="search-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+    <input type="search" id="search-input" placeholder="Search docs" autocomplete="off" spellcheck="false" aria-label="Search documentation" aria-controls="search-results" aria-expanded="false">
+    <kbd class="search-kbd">/</kbd>
+    <div class="search-results" id="search-results" role="listbox" hidden></div>
+  </div>
+  <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark theme"><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  <a class="icon-btn" href="https://github.com/John19110/Church-management-system" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository"><svg viewBox="0 0 24 24" aria-hidden="true" class="filled"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><nav aria-label="Documentation"><div class="nav-group"><p class="nav-group-title">Start here</p><ul><li><a href="../index.html"><span>Home</span></a></li><li><a href="00-system-overview.html"><span class="nav-num">00</span><span>System Overview</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Backend</p><ul><li><a href="01-backend-architecture.html"><span class="nav-num">01</span><span>Backend Architecture</span></a></li><li><a href="02-api-request-lifecycle.html"><span class="nav-num">02</span><span>API and Request Lifecycle</span></a></li><li><a href="03-business-logic-and-repositories.html"><span class="nav-num">03</span><span>Business Logic and Repository Pattern</span></a></li><li><a href="04-database-architecture.html"><span class="nav-num">04</span><span>Database Architecture</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Security</p><ul><li><a href="05-authentication-authorization.html"><span class="nav-num">05</span><span>Authentication and Authorization</span></a></li><li><a href="06-multi-tenancy.html"><span class="nav-num">06</span><span>Multi-Tenant Architecture (CRITICAL)</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Frontend</p><ul><li><a href="07-flutter-architecture.html"><span class="nav-num">07</span><span>Flutter Architecture</span></a></li><li><a href="08-frontend-backend-integration.html" class="active" aria-current="page"><span class="nav-num">08</span><span>Frontend and Backend Integration</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Operations and quality</p><ul><li><a href="09-external-services-infrastructure.html"><span class="nav-num">09</span><span>External Services and Infrastructure</span></a></li><li><a href="10-testing-and-quality.html"><span class="nav-num">10</span><span>Testing and Quality</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Guides</p><ul><li><a href="11-developer-guide.html"><span class="nav-num">11</span><span>Developer Guide</span></a></li><li><a href="12-feature-walkthroughs.html"><span class="nav-num">12</span><span>Feature Implementation Walkthroughs</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Decisions</p><ul><li><a href="13-architecture-decisions-and-technical-debt.html"><span class="nav-num">13</span><span>Architecture Decisions and Technical Debt</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Reference</p><ul><li><a href="../index.html#glossary"><span>Glossary</span></a></li></ul></div></nav><div class="nav-group nav-public"><p class="nav-group-title">Public app pages</p><ul><li><a href="../privacy-policy.html">Privacy Policy</a></li><li><a href="../account-deletion/">Account Deletion</a></li><li><a href="../images/notifications/my-church-notification.png">Notification image</a></li></ul></div></aside>
+  <div class="sidebar-backdrop" hidden></div>
+  <main id="content" class="content">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Docs</a><span aria-hidden="true">/</span><span>Frontend</span><span aria-hidden="true">/</span><span aria-current="page">Frontend and Backend Integration</span></nav>
+    <article class="doc">
+<h1 id="08--frontend-and-backend-integration">08 — Frontend and Backend Integration<a class="heading-anchor" href="#08--frontend-and-backend-integration" aria-label="Link to this section">#</a></h1>
+<p>This document describes the contract between the Flutter app and <code>Church.<wbr>API</code>: URLs, headers, payloads, errors and files.</p>
+<h2 id="base-url">Base URL<a class="heading-anchor" href="#base-url" aria-label="Link to this section">#</a></h2>
+<p><code>lib/<wbr>core/<wbr>constants/<wbr>app_constants.<wbr>dart</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">Dart</span></div><pre><code class="hljs language-dart"><span class="hljs-keyword">static</span> <span class="hljs-keyword">const</span> <span class="hljs-built_in">String</span> baseUrl = <span class="hljs-built_in">String</span>.fromEnvironment(
+  <span class="hljs-string">&#x27;API_BASE_URL&#x27;</span>,
+  defaultValue: productionBaseUrl,   <span class="hljs-comment">// the Azure App Service host</span>
+);</code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>How to set it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Production build</td>
+<td>Nothing; the default is the production host</td>
+</tr>
+<tr>
+<td>Android emulator → local API</td>
+<td><code>flutter run --dart-define=API_BASE_URL=http:/<wbr>/<wbr>10.<wbr>0.<wbr>2.<wbr>2:5000</code></td>
+</tr>
+<tr>
+<td>iOS simulator → local API</td>
+<td><code>flutter run --dart-define=API_BASE_URL=http:/<wbr>/<wbr>127.<wbr>0.<wbr>0.<wbr>1:5000</code></td>
+</tr>
+<tr>
+<td>Physical device → local API</td>
+<td><code>--dart-define=API_BASE_URL=http:/<wbr>/<wbr>&lt;your-PC-LAN-IP&gt;:5000</code> (the <code>http</code> launch profile binds <code>0.<wbr>0.<wbr>0.<wbr>0:5000</code>)</td>
+</tr>
+</tbody></table></div>
+<p>All endpoint paths are constants in the same file (for example <code>loginEndpoint = &#39;/<wbr>api/<wbr>account/<wbr>login&#39;</code>,
+<code>stockItemsEndpoint = &#39;/<wbr>api/<wbr>stock-items&#39;</code>). <strong>When you add an API endpoint, add its path here</strong> rather than hard-coding it in a repository.</p>
+<h2 id="the-http-client-libcoreapidio_clientdart">The HTTP client (<code>lib/<wbr>core/<wbr>api/<wbr>dio_client.<wbr>dart</code>)<a class="heading-anchor" href="#the-http-client-libcoreapidio_clientdart" aria-label="Link to this section">#</a></h2>
+<div class="mermaid-block"><div class="mermaid-toolbar"><span>Diagram</span><button type="button" class="mermaid-expand" aria-pressed="false">Expand</button></div><pre class="mermaid">flowchart LR
+    R[&quot;Repository method&quot;] --&gt;|&quot;apiCall(() =&gt; dio.get(...))&quot;| A[&quot;_AuthInterceptor&lt;br/&gt;adds Bearer token&lt;br/&gt;(removed for anonymous auth paths)&quot;]
+    A --&gt; RT[&quot;DioRetryInterceptor&lt;br/&gt;2 retries on timeout / connection error&quot;]
+    RT --&gt; L[&quot;_ApiErrorLogger, _FullUrlLogger,&lt;br/&gt;LogInterceptor (debug only)&quot;]
+    L --&gt; NET[&quot;Network → Church.API&quot;]
+    NET --&gt;|&quot;error&quot;| M[&quot;mapDioException → AppException&quot;]</pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>connectTimeout</code></td>
+<td>30 s</td>
+<td>Remote database / cold starts can be slow</td>
+</tr>
+<tr>
+<td><code>sendTimeout</code></td>
+<td>30 s</td>
+<td>Image uploads</td>
+</tr>
+<tr>
+<td><code>receiveTimeout</code></td>
+<td>90 s</td>
+<td>First request after the API starts may wait for SQL</td>
+</tr>
+<tr>
+<td>Retries</td>
+<td>2, delay 800 ms × attempt</td>
+<td>Flaky mobile networks</td>
+</tr>
+</tbody></table></div>
+<p><code>apiCall&lt;T&gt;()</code> wraps every call and converts <code>DioException</code> into the app&#39;s own exception types.</p>
+<blockquote>
+<p><strong>Risk:</strong> <code>DioRetryInterceptor</code> retries <strong>every HTTP method</strong>, including <code>POST</code>, on <code>receiveTimeout</code>. If the server
+already processed the request, a retry can create a duplicate (for example a second attendance session). Also,
+Dio <code>FormData</code> cannot be re-sent once finalized, so retried multipart uploads may fail. <strong>Unverified at runtime.</strong></p>
+</blockquote>
+<h2 id="authentication-header">Authentication header<a class="heading-anchor" href="#authentication-header" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>After login, <code>AuthRepository.<wbr>login</code> saves the token with <code>TokenStorage.<wbr>saveToken</code>.</li>
+<li><code>_AuthInterceptor</code> adds <code>Authorization: Bearer &lt;token&gt;</code> to every request, except paths for which
+<code>AppConstants.<wbr>isAnonymousAuthPath(path)</code> is true: login, <code>/<wbr>api/<wbr>account/<wbr>register-*</code> and organization languages.
+The server&#39;s <code>IsAnonymousRequest</code> list covers the same paths plus deletion requests and the compliance pages,
+so a leftover expired token never blocks login.</li>
+<li>The client never refreshes tokens. A token lasts 7 days.</li>
+</ul>
+<h2 id="json-conventions">JSON conventions<a class="heading-anchor" href="#json-conventions" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Direction</th>
+<th>Convention</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Server → client</td>
+<td>camelCase properties, enums as strings, <code>TimeOnly</code> as <code>&quot;HH:mm:ss&quot;</code>, dates ISO 8601</td>
+</tr>
+<tr>
+<td>Client → server (JSON)</td>
+<td>camelCase (ASP.NET binding is case-insensitive, so PascalCase also works)</td>
+</tr>
+<tr>
+<td>Client → server (multipart)</td>
+<td>PascalCase field names matching DTO properties (<code>Name1</code>, <code>DateOfBirth</code>, <code>Image</code>)</td>
+</tr>
+<tr>
+<td>Collections in multipart</td>
+<td>Indexed keys: <code>PhoneNumbers[0].<wbr>Relation</code>, <code>PhoneNumbers[0].<wbr>PhoneNumber</code></td>
+</tr>
+</tbody></table></div>
+<p>Some models accept both casings defensively (for example <code>MemberReadDto.<wbr>fromJson</code> reads <code>id</code> or <code>Id</code>).</p>
+<h2 id="multipart-uploads">Multipart uploads<a class="heading-anchor" href="#multipart-uploads" aria-label="Link to this section">#</a></h2>
+<p>Used for: registration with photo, member create/update with image, stock image, Excel import.</p>
+<p>Example from <code>features/<wbr>member/<wbr>repositories/<wbr>members_repository.<wbr>dart</code> (simplified; the real code builds the path from
+<code>AppConstants.<wbr>classroomMembersBasePath</code> and wraps the call in <code>apiCall</code>):</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">Dart</span></div><pre><code class="hljs language-dart"><span class="hljs-keyword">final</span> map = &lt;<span class="hljs-built_in">String</span>, <span class="hljs-built_in">dynamic</span>&gt;{
+  <span class="hljs-keyword">if</span> (dto.name1 != <span class="hljs-keyword">null</span>) <span class="hljs-string">&#x27;Name1&#x27;</span>: dto.name1,
+  <span class="hljs-keyword">if</span> (dto.dateOfBirth != <span class="hljs-keyword">null</span>) <span class="hljs-string">&#x27;DateOfBirth&#x27;</span>: dto.dateOfBirth,
+  <span class="hljs-keyword">if</span> (image != <span class="hljs-keyword">null</span>) <span class="hljs-string">&#x27;Image&#x27;</span>: image.toMultipartFile(),
+};
+_appendCollections(map, dto);   <span class="hljs-comment">// PhoneNumbers[i].Relation, ...</span>
+<span class="hljs-keyword">await</span> _dio.post(<span class="hljs-string">&#x27;/api/classrooms/<span class="hljs-subst">$classroomId</span>/members&#x27;</span>,
+    queryParameters: {<span class="hljs-keyword">if</span> (meetingId != <span class="hljs-keyword">null</span>) <span class="hljs-string">&#x27;meetingId&#x27;</span>: meetingId},
+    data: FormData.fromMap(map));</code></pre></div>
+<p>Server-side limits: 8 MB request body; images <code>.<wbr>jpg/<wbr>.<wbr>jpeg/<wbr>.<wbr>png/<wbr>.<wbr>webp</code>, max 5 MB, content checked by magic bytes
+(<code>ImageUploadValidator</code>). <code>PickedImage</code> (<code>lib/<wbr>core/<wbr>media/<wbr>picked_image.<wbr>dart</code>) keeps images as bytes so the same code works on web and mobile.</p>
+<h2 id="images">Images<a class="heading-anchor" href="#images" aria-label="Link to this section">#</a></h2>
+<p>The server stores images in three different ways (see <a href="13-architecture-decisions-and-technical-debt.html">13</a>):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Writer</th>
+<th>Disk location</th>
+<th>Stored value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>LocalFileStorage</code> (<code>Church.<wbr>API/<wbr>Services/<wbr>Implementations</code>)</td>
+<td><code>wwwroot/<wbr>uploads/<wbr>{folder}/<wbr>{guid}.<wbr>ext</code></td>
+<td>Key <code>folder/<wbr>file</code>; URL is absolute <code>{scheme}:/<wbr>/<wbr>{host}/<wbr>uploads/<wbr>.<wbr>.<wbr>.</code></td>
+</tr>
+<tr>
+<td><code>FileManager</code> (<code>Church.<wbr>BLL/<wbr>Manager/<wbr>Implementations</code>)</td>
+<td><code>{webRoot}/<wbr>{folder}/<wbr>{guid}.<wbr>ext</code></td>
+<td>Relative <code>/<wbr>{folder}/<wbr>{file}</code></td>
+</tr>
+<tr>
+<td><code>MemberManager.<wbr>MapNewMemberAsync</code></td>
+<td><code>wwwroot/<wbr>images/<wbr>{guid}.<wbr>ext</code> (relative to the working directory)</td>
+<td><code>/<wbr>images/<wbr>{file}</code></td>
+</tr>
+</tbody></table></div>
+<p>The client hides this with <code>resolveApiImageUrl</code> (<code>lib/<wbr>core/<wbr>utils/<wbr>api_image_url.<wbr>dart</code>):</p>
+<ul>
+<li>Absolute URLs under <code>/<wbr>uploads/</code> or <code>/<wbr>images/</code> are <strong>rebased onto the current <code>baseUrl</code></strong> (so URLs saved by a dev host still work).</li>
+<li>Relative paths are joined to <code>baseUrl</code>.</li>
+<li>Bare file names are treated as <code>/<wbr>images/<wbr>{name}</code>.</li>
+<li>No <code>Authorization</code> header is sent for images (they are public static files; on web a custom header would trigger CORS).</li>
+</ul>
+<h2 id="error-contract">Error contract<a class="heading-anchor" href="#error-contract" aria-label="Link to this section">#</a></h2>
+<p>The server returns ProblemDetails with the error code in <code>type</code> (see <a href="02-api-request-lifecycle.html#error-responses">02</a>),
+or <code>{ success, errorCode, message, errors }</code> for model-binding errors. <code>parseApiError</code> reads <code>errorCode ?? type</code>, the
+message (preferring specific <code>message</code>/<code>detail</code> over generic titles), and the <code>errors</code> dictionary.</p>
+<p><code>mapDioException</code> (<code>lib/<wbr>core/<wbr>error/<wbr>app_exception.<wbr>dart</code>) then decides the exception type:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>Client exception</th>
+<th>What the user sees</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Connect/send/receive timeout</td>
+<td><code>ApiTimeoutException</code></td>
+<td>Timeout message</td>
+</tr>
+<tr>
+<td>Connection error / no response</td>
+<td><code>NetworkException</code></td>
+<td>Network message (on web, often a CORS problem)</td>
+</tr>
+<tr>
+<td>403 + <code>ACCOUNT_REJECTED</code></td>
+<td><code>ApiException(errorCode: ACCOUNT_REJECTED)</code></td>
+<td>Rejected message</td>
+</tr>
+<tr>
+<td>403 + <code>ACCOUNT_PENDING</code></td>
+<td><code>ApiException(errorCode: ACCOUNT_PENDING)</code></td>
+<td>Pending approval message</td>
+</tr>
+<tr>
+<td>403 on an anonymous auth path</td>
+<td><code>ApiException(errorCode: AUTH_FAILED or code)</code></td>
+<td>Login failed</td>
+</tr>
+<tr>
+<td>Other 403</td>
+<td><code>ForbiddenException</code></td>
+<td>&quot;No permission&quot;</td>
+</tr>
+<tr>
+<td>401 + <code>AUTH_FAILED</code></td>
+<td><code>ApiException(errorCode: AUTH_FAILED)</code></td>
+<td>Wrong phone/password</td>
+</tr>
+<tr>
+<td>Other 401</td>
+<td><code>UnauthorizedException</code></td>
+<td>&quot;Session expired&quot;</td>
+</tr>
+<tr>
+<td>Anything with a parsed message/code/errors</td>
+<td><code>ApiException</code> (with <code>fieldErrors</code>)</td>
+<td>Server message / field errors</td>
+</tr>
+<tr>
+<td>5xx without details</td>
+<td><code>ApiException(SERVER_ERROR)</code></td>
+<td>Generic server error</td>
+</tr>
+</tbody></table></div>
+<p><code>userFriendlyMessage</code> turns these into localized text.</p>
+<h3 id="two-integration-problems-to-know">Two integration problems to know<a class="heading-anchor" href="#two-integration-problems-to-know" aria-label="Link to this section">#</a></h3>
+<ol>
+<li><strong>401 is overloaded.</strong> The server returns 401 <code>UNAUTHORIZED</code> for <em>any</em> <code>UnauthorizedAccessException</code>, including
+&quot;this classroom is not assigned to you&quot; and &quot;stock module is disabled&quot;. The client shows &quot;session expired&quot; for all of them.</li>
+<li><strong>No global 401 handling.</strong> Nothing logs the user out or redirects to <code>/<wbr>login</code> on 401. The router only checks that a token exists.
+After 7 days the user sees errors until they log out manually.</li>
+</ol>
+<p>Both are listed with fixes in <a href="13-architecture-decisions-and-technical-debt.html">13</a>.</p>
+<h2 id="cors-flutter-web">CORS (Flutter Web)<a class="heading-anchor" href="#cors-flutter-web" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Policy <code>FlutterWeb</code> allows the origins in <code>Cors:AllowedOrigins</code> (set by the deploy workflow as <code>Cors__AllowedOrigins__0.<wbr>.<wbr>2</code>).
+Outside Development, an empty list stops the API at startup.</li>
+<li>Static images under <code>/<wbr>uploads</code> and <code>/<wbr>images</code> send <code>Access-Control-Allow-Origin: *</code> separately.</li>
+<li>If you host Flutter Web on a new domain, add that origin to the App Service settings, or the browser will block every call
+(the app shows a network error).</li>
+</ul>
+<h2 id="cache-first-reads">Cache-first reads<a class="heading-anchor" href="#cache-first-reads" aria-label="Link to this section">#</a></h2>
+<p>Some repositories (members, meetings, classrooms, servants) expose <code>Stream</code>s built with <code>CacheManager.<wbr>cacheFirstStream</code>:</p>
+<div class="mermaid-block"><div class="mermaid-toolbar"><span>Diagram</span><button type="button" class="mermaid-expand" aria-pressed="false">Expand</button></div><pre class="mermaid">sequenceDiagram
+    participant S as Screen
+    participant P as StreamProvider
+    participant C as CacheManager / Hive
+    participant A as API
+
+    S-&gt;&gt;P: watch
+    P-&gt;&gt;C: read tenant_{churchId}_key
+    C--&gt;&gt;P: cached JSON (if not expired)
+    P--&gt;&gt;S: show cached data
+    P-&gt;&gt;A: GET fresh data
+    A--&gt;&gt;P: JSON
+    P-&gt;&gt;C: save with TTL
+    P--&gt;&gt;S: show fresh data</pre></div>
+<h2 id="contract-change-checklist">Contract change checklist<a class="heading-anchor" href="#contract-change-checklist" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><input disabled="" type="checkbox"> Server DTO changed → update the Dart model <code>fromJson</code> / <code>toJson</code> (and multipart keys if used).</li>
+<li><input disabled="" type="checkbox"> New endpoint → add the path to <code>AppConstants</code>.</li>
+<li><input disabled="" type="checkbox"> New anonymous endpoint → add it to the server <code>IsAnonymousRequest</code> list <strong>and</strong> <code>AppConstants.<wbr>isAnonymousAuthPath</code>.</li>
+<li><input disabled="" type="checkbox"> New error code the UI should react to → handle it in <code>mapDioException</code> / <code>userFriendlyMessage</code>.</li>
+<li><input disabled="" type="checkbox"> Use <code>ValidationException</code> on the server for messages the user must read.</li>
+</ul>
+<h2 id="what-to-read-next">What to read next<a class="heading-anchor" href="#what-to-read-next" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="09-external-services-infrastructure.html">09 — External Services and Infrastructure</a></li>
+</ul>
+
+    </article>
+    <nav class="pager" aria-label="Previous and next"><a class="pager-prev" href="07-flutter-architecture.html"><span class="pager-label">Previous</span><span class="pager-title">Flutter Architecture</span></a><a class="pager-next" href="09-external-services-infrastructure.html"><span class="pager-label">Next</span><span class="pager-title">External Services and Infrastructure</span></a></nav>
+    <footer class="doc-footer">
+      Generated from <a href="https://github.com/John19110/Church-management-system/blob/main/docs/architecture/08-frontend-backend-integration.md" target="_blank" rel="noopener noreferrer">docs/architecture/08-frontend-backend-integration.md</a>. Edit the Markdown, not this page.
+    </footer>
+  </main>
+  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="toc-d2"><a href="#base-url">Base URL</a></li><li class="toc-d2"><a href="#the-http-client-libcoreapidio_clientdart">The HTTP client (lib/core/api/dio_client.dart)</a></li><li class="toc-d2"><a href="#authentication-header">Authentication header</a></li><li class="toc-d2"><a href="#json-conventions">JSON conventions</a></li><li class="toc-d2"><a href="#multipart-uploads">Multipart uploads</a></li><li class="toc-d2"><a href="#images">Images</a></li><li class="toc-d2"><a href="#error-contract">Error contract</a></li><li class="toc-d3"><a href="#two-integration-problems-to-know">Two integration problems to know</a></li><li class="toc-d2"><a href="#cors-flutter-web">CORS (Flutter Web)</a></li><li class="toc-d2"><a href="#cache-first-reads">Cache-first reads</a></li><li class="toc-d2"><a href="#contract-change-checklist">Contract change checklist</a></li><li class="toc-d2"><a href="#what-to-read-next">What to read next</a></li></ul></aside>
+</div>
+<script src="../assets/vendor/mermaid.min.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

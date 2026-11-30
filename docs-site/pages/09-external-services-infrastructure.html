@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>External Services and Infrastructure · My Church Architecture</title>
+<meta name="description" content="This document lists names of settings and services only. It never contains passwords, keys, connection strings or tokens. Keep it that way.">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem('docs-theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-root="../">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+  <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html"><svg viewBox="0 0 32 32" aria-hidden="true" class="logo"><rect width="32" height="32" rx="8"/><path d="M16 6v20M10 12h12" stroke-width="3"/></svg><span class="brand-name">My Church</span><span class="brand-sub">Architecture</span></a>
+  <div class="search" role="search">
+    <span class="search-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+    <input type="search" id="search-input" placeholder="Search docs" autocomplete="off" spellcheck="false" aria-label="Search documentation" aria-controls="search-results" aria-expanded="false">
+    <kbd class="search-kbd">/</kbd>
+    <div class="search-results" id="search-results" role="listbox" hidden></div>
+  </div>
+  <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark theme"><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  <a class="icon-btn" href="https://github.com/John19110/Church-management-system" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository"><svg viewBox="0 0 24 24" aria-hidden="true" class="filled"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><nav aria-label="Documentation"><div class="nav-group"><p class="nav-group-title">Start here</p><ul><li><a href="../index.html"><span>Home</span></a></li><li><a href="00-system-overview.html"><span class="nav-num">00</span><span>System Overview</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Backend</p><ul><li><a href="01-backend-architecture.html"><span class="nav-num">01</span><span>Backend Architecture</span></a></li><li><a href="02-api-request-lifecycle.html"><span class="nav-num">02</span><span>API and Request Lifecycle</span></a></li><li><a href="03-business-logic-and-repositories.html"><span class="nav-num">03</span><span>Business Logic and Repository Pattern</span></a></li><li><a href="04-database-architecture.html"><span class="nav-num">04</span><span>Database Architecture</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Security</p><ul><li><a href="05-authentication-authorization.html"><span class="nav-num">05</span><span>Authentication and Authorization</span></a></li><li><a href="06-multi-tenancy.html"><span class="nav-num">06</span><span>Multi-Tenant Architecture (CRITICAL)</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Frontend</p><ul><li><a href="07-flutter-architecture.html"><span class="nav-num">07</span><span>Flutter Architecture</span></a></li><li><a href="08-frontend-backend-integration.html"><span class="nav-num">08</span><span>Frontend and Backend Integration</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Operations and quality</p><ul><li><a href="09-external-services-infrastructure.html" class="active" aria-current="page"><span class="nav-num">09</span><span>External Services and Infrastructure</span></a></li><li><a href="10-testing-and-quality.html"><span class="nav-num">10</span><span>Testing and Quality</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Guides</p><ul><li><a href="11-developer-guide.html"><span class="nav-num">11</span><span>Developer Guide</span></a></li><li><a href="12-feature-walkthroughs.html"><span class="nav-num">12</span><span>Feature Implementation Walkthroughs</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Decisions</p><ul><li><a href="13-architecture-decisions-and-technical-debt.html"><span class="nav-num">13</span><span>Architecture Decisions and Technical Debt</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Reference</p><ul><li><a href="../index.html#glossary"><span>Glossary</span></a></li></ul></div></nav><div class="nav-group nav-public"><p class="nav-group-title">Public app pages</p><ul><li><a href="../privacy-policy.html">Privacy Policy</a></li><li><a href="../account-deletion/">Account Deletion</a></li><li><a href="../images/notifications/my-church-notification.png">Notification image</a></li></ul></div></aside>
+  <div class="sidebar-backdrop" hidden></div>
+  <main id="content" class="content">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Docs</a><span aria-hidden="true">/</span><span>Operations and quality</span><span aria-hidden="true">/</span><span aria-current="page">External Services and Infrastructure</span></nav>
+    <article class="doc">
+<h1 id="09--external-services-and-infrastructure">09 — External Services and Infrastructure<a class="heading-anchor" href="#09--external-services-and-infrastructure" aria-label="Link to this section">#</a></h1>
+<blockquote>
+<p>This document lists <strong>names</strong> of settings and services only. It never contains passwords, keys, connection
+strings or tokens. Keep it that way.</p>
+</blockquote>
+<h2 id="infrastructure-map">Infrastructure map<a class="heading-anchor" href="#infrastructure-map" aria-label="Link to this section">#</a></h2>
+<div class="mermaid-block"><div class="mermaid-toolbar"><span>Diagram</span><button type="button" class="mermaid-expand" aria-pressed="false">Expand</button></div><pre class="mermaid">flowchart TB
+    subgraph GitHub
+        GH[&quot;Repository (main branch)&quot;]
+        GA[&quot;GitHub Actions&lt;br/&gt;deploy-api.yml&quot;]
+        GP[&quot;GitHub Pages (deploy-docs.yml)&lt;br/&gt;architecture docs site, privacy, account deletion&quot;]
+    end
+
+    subgraph Azure
+        AS[&quot;App Service mychurchwebapp&lt;br/&gt;Linux, .NET 10, port 8080&lt;br/&gt;resource group mychurchwebapp_group&quot;]
+        MI[&quot;Managed identity mychurchwebapp-deploy&lt;br/&gt;(OIDC federated credential)&quot;]
+        DISK[&quot;App Service disk&lt;br/&gt;wwwroot/uploads, wwwroot/images&quot;]
+    end
+
+    subgraph Firebase[&quot;Firebase project my-church-e838a&quot;]
+        FH[&quot;Hosting: Flutter Web build/web&quot;]
+        FCM[&quot;Cloud Messaging&quot;]
+    end
+
+    SQL[(&quot;SQL Server&lt;br/&gt;MonsterASP / databaseasp.net&quot;)]
+    SMTP[&quot;SMTP server (optional)&quot;]
+    STORES[&quot;Google Play / App Store&lt;br/&gt;(Unverified)&quot;]
+
+    GH --&gt; GA
+    GA --&gt;|&quot;OIDC login&quot;| MI
+    MI --&gt;|&quot;zip deploy&quot;| AS
+    AS --&gt; SQL
+    AS --&gt; DISK
+    AS --&gt; SMTP
+    FH --&gt;|&quot;HTTPS + CORS&quot;| AS
+    GP --&gt;|&quot;HTTPS + CORS (account deletion form)&quot;| AS
+    FCM -.-&gt; STORES</pre></div>
+<h2 id="azure-app-service-api">Azure App Service (API)<a class="heading-anchor" href="#azure-app-service-api" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>App name</td>
+<td><code>mychurchwebapp</code></td>
+<td><code>.<wbr>github/<wbr>workflows/<wbr>deploy-api.<wbr>yml</code></td>
+</tr>
+<tr>
+<td>Resource group</td>
+<td><code>mychurchwebapp_group</code></td>
+<td>same</td>
+</tr>
+<tr>
+<td>Region</td>
+<td>Germany West Central (from the hostname)</td>
+<td>same</td>
+</tr>
+<tr>
+<td>OS / runtime</td>
+<td>Linux, .NET 10</td>
+<td>same (<code>DOTNET_VERSION: &quot;10.<wbr>x&quot;</code>)</td>
+</tr>
+<tr>
+<td>Startup command</td>
+<td><code>dotnet Church.<wbr>API.<wbr>dll</code></td>
+<td>set by the workflow</td>
+</tr>
+<tr>
+<td>Listening</td>
+<td><code>ASPNETCORE_URLS=http:/<wbr>/<wbr>0.<wbr>0.<wbr>0.<wbr>0:8080</code>, <code>WEBSITES_PORT=8080</code></td>
+<td>set by the workflow; <code>Program.<wbr>ConfigureAppServiceListening</code> also honors <code>PORT</code></td>
+</tr>
+<tr>
+<td>Old app</td>
+<td><code>mychurch</code> (UAE North) is still running as a fallback but <strong>receives no deploys</strong></td>
+<td>workflow header comment</td>
+</tr>
+</tbody></table></div>
+<h3 id="app-settings">App settings<a class="heading-anchor" href="#app-settings" aria-label="Link to this section">#</a></h3>
+<p>The workflow <strong>sets</strong> these (non-secret) settings on every deploy:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ASPNETCORE_ENVIRONMENT</code></td>
+<td><code>Production</code></td>
+</tr>
+<tr>
+<td><code>ASPNETCORE_URLS</code>, <code>WEBSITES_PORT</code></td>
+<td>Port 8080</td>
+</tr>
+<tr>
+<td><code>Cors__AllowedOrigins__0</code>, <code>__1</code>, <code>__2</code></td>
+<td>Firebase Hosting domains (<code>*.<wbr>web.<wbr>app</code>, <code>*.<wbr>firebaseapp.<wbr>com</code>) and the GitHub Pages origin</td>
+</tr>
+<tr>
+<td><code>AccountDeletion__PublicBaseUrl</code></td>
+<td>Public URL used in deletion confirmation links</td>
+</tr>
+</tbody></table></div>
+<p>These must be set <strong>manually</strong> in the Azure portal (the workflow never touches them):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ConnectionStrings__cs</code></td>
+<td>SQL Server connection</td>
+</tr>
+<tr>
+<td><code>SecretKey</code></td>
+<td>JWT signing key (&gt;= 32 bytes, or the API refuses to start)</td>
+</tr>
+<tr>
+<td><code>Smtp__*</code></td>
+<td>Only if deletion emails should really be sent (<strong>Unverified</strong> whether set)</td>
+</tr>
+<tr>
+<td><code>Swagger__EnableInProduction</code></td>
+<td>Optional; off by default</td>
+</tr>
+</tbody></table></div>
+<p><code>appsettings.<wbr>Production.<wbr>json</code> is gitignored and the workflow fails if it appears in the publish output.</p>
+<h2 id="cicd-githubworkflowsdeploy-apiyml">CI/CD: <code>.<wbr>github/<wbr>workflows/<wbr>deploy-api.<wbr>yml</code><a class="heading-anchor" href="#cicd-githubworkflowsdeploy-apiyml" aria-label="Link to this section">#</a></h2>
+<p>Triggers: push to <code>main</code>, or manual run (<code>workflow_dispatch</code>).</p>
+<div class="mermaid-block"><div class="mermaid-toolbar"><span>Diagram</span><button type="button" class="mermaid-expand" aria-pressed="false">Expand</button></div><pre class="mermaid">flowchart TD
+    A[&quot;push to main&quot;] --&gt; B[&quot;Build job (ubuntu)&quot;]
+    B --&gt; B1[&quot;dotnet restore API + Tests&quot;]
+    B1 --&gt; B2[&quot;dotnet build Release&quot;]
+    B2 --&gt; B3[&quot;dotnet test Church.Tests (must pass)&quot;]
+    B3 --&gt; B4[&quot;dotnet publish Church.API ONLY&quot;]
+    B4 --&gt; B5[&quot;Verify: exactly one runtimeconfig.json,&lt;br/&gt;no appsettings.Production.json&quot;]
+    B5 --&gt; B6[&quot;zip + upload artifact&quot;]
+    B6 --&gt; C[&quot;Deploy job&quot;]
+    C --&gt; C1[&quot;Azure login (OIDC, no stored password)&quot;]
+    C1 --&gt; C2[&quot;Set startup command + app settings&quot;]
+    C2 --&gt; C3[&quot;Enable filesystem logging&quot;]
+    C3 --&gt; C4[&quot;az webapp deploy --type zip --clean true --restart true&quot;]
+    C4 --&gt; C5[&quot;Smoke test: GET / = 204/200 (30 tries x 10s)&quot;]
+    C5 --&gt; C6[&quot;GET /account-deletion = 200&quot;]
+    C6 --&gt; C7[&quot;CORS preflight on /api/account/login&quot;]</pre></div>
+<p><strong>Why &quot;publish Church.API only&quot;:</strong> publishing the whole solution produced several <code>*.<wbr>runtimeconfig.<wbr>json</code> files, and Azure
+started the wrong DLL. The verification step guards against that regression.</p>
+<p><strong>Why OIDC:</strong> no publish profile or password is stored in GitHub. The identity has &quot;Website Contributor&quot; on this one app only.</p>
+<blockquote>
+<p><strong>Potential risk — uploaded files and <code>--clean true</code>:</strong> uploaded images are written inside the deployed folder
+(<code>wwwroot/<wbr>uploads</code>, <code>wwwroot/<wbr>images</code> under the content root). <code>az webapp deploy --clean true</code> cleans the target directory
+before deploying. If the target is the same folder, <strong>every deploy may delete user-uploaded photos</strong>.
+<strong>Unverified</strong> — check on the App Service (Kudu / SSH) whether images survive a deploy.</p>
+</blockquote>
+<p>There is <strong>no CI</strong> for the Flutter app (no build, test or Firebase deploy workflow in the repository).</p>
+<h2 id="database-host">Database host<a class="heading-anchor" href="#database-host" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Provider</td>
+<td>MonsterASP / databaseasp.net shared SQL Server</td>
+<td>root <code>README.<wbr>md</code>, <code>Church.<wbr>DAL/<wbr>Scripts/<wbr>README-Migrations.<wbr>md</code>, comment in <code>Program.<wbr>cs</code></td>
+</tr>
+<tr>
+<td>Network</td>
+<td>Public internet from Azure. The SQL host firewall must allow the App Service outbound IPs.</td>
+<td>root <code>README.<wbr>md</code></td>
+</tr>
+<tr>
+<td>Local access</td>
+<td>Often blocked from home PCs (error 10060). Use the hosting panel to run scripts from <code>Church.<wbr>DAL/<wbr>Scripts/</code>.</td>
+<td><code>README-Migrations.<wbr>md</code></td>
+</tr>
+</tbody></table></div>
+<p>Resilience built for this host: long connect timeout (120 s), EF retry on failure, the startup <code>DatabaseStartupGate</code>
+and retry loop, and 503 <code>DATABASE_UNAVAILABLE</code> responses. A comment in <code>lib/<wbr>core/<wbr>api/<wbr>dio_client.<wbr>dart</code> mentions
+&quot;Azure SQL Serverless&quot;; this does not match the documented MonsterASP host and looks outdated.</p>
+<h2 id="file-storage">File storage<a class="heading-anchor" href="#file-storage" aria-label="Link to this section">#</a></h2>
+<p>Files are stored on the App Service local disk (<code>wwwroot/<wbr>uploads/<wbr>.<wbr>.<wbr>.</code> and <code>wwwroot/<wbr>images/<wbr>.<wbr>.<wbr>.</code>) and served by <code>UseStaticFiles</code>.</p>
+<p>Consequences:</p>
+<ul>
+<li>Files are public to anyone who knows the URL (random GUID names).</li>
+<li>Scaling out to more than one instance would break file consistency (each instance has its own view unless the disk is shared).</li>
+<li>Backups of uploaded images are <strong>Unknown</strong>.</li>
+<li>See the <code>--clean true</code> risk above.</li>
+</ul>
+<p><code>IFileStorage</code> (<code>Church.<wbr>API/<wbr>Services/<wbr>Interfaces/<wbr>IFileStorage.<wbr>cs</code>) is the abstraction to swap in cloud storage later (<strong>Recommendation</strong>: Azure Blob Storage).</p>
+<h2 id="firebase">Firebase<a class="heading-anchor" href="#firebase" aria-label="Link to this section">#</a></h2>
+<p>Configuration: <code>Church.<wbr>Mobile/<wbr>moble_flutter/<wbr>firebase.<wbr>json</code>, <code>.<wbr>firebaserc</code>, <code>android/<wbr>app/<wbr>google-services.<wbr>json</code>,
+and the gitignored <code>lib/<wbr>firebase_options.<wbr>dart</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Hosting</strong></td>
+<td>Serves <code>build/<wbr>web</code>. Rewrites <code>/</code> and <code>/<wbr>landing</code> to <code>/<wbr>landing/<wbr>index.<wbr>html</code> (static marketing page), and everything else to <code>index.<wbr>html</code> (Flutter). <code>index.<wbr>html</code>, <code>main.<wbr>dart.<wbr>js</code>, <code>flutter_bootstrap.<wbr>js</code>, <code>flutter_service_worker.<wbr>js</code> are served with <code>no-cache</code>. Deployment is manual (<code>firebase deploy</code>), <strong>Unverified</strong> — no script in the repo.</td>
+</tr>
+<tr>
+<td><strong>Cloud Messaging</strong></td>
+<td>Client receives messages (foreground, background, tap navigation). The device token is <strong>not</strong> registered with the backend (<code>AppConstants.<wbr>deviceTokenEndpoint = &#39;&#39;</code>). The backend has <strong>no</strong> Firebase code. So pushes can only be sent from the Firebase console, not per user.</td>
+</tr>
+<tr>
+<td>Auth, Firestore, Storage</td>
+<td>Not used.</td>
+</tr>
+</tbody></table></div>
+<h2 id="email-smtp">Email (SMTP)<a class="heading-anchor" href="#email-smtp" aria-label="Link to this section">#</a></h2>
+<p><code>Church.<wbr>API/<wbr>Infrastructure/<wbr>Email/<wbr>SmtpEmailSender.<wbr>cs</code> (singleton), options <code>SmtpEmailOptions</code> (section <code>Smtp</code>).
+Only used for account deletion confirmation emails.</p>
+<p>If <code>Smtp:Host</code> (and the rest) are not configured, the sender logs a warning <strong>and logs the full email body</strong>, which
+contains the confirmation link. Anyone with access to the logs could then confirm a deletion.
+Make sure SMTP is configured in production, or change this behavior (see <a href="13-architecture-decisions-and-technical-debt.html">13</a>).</p>
+<h2 id="static-public-pages">Static public pages<a class="heading-anchor" href="#static-public-pages" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><code>Church.<wbr>API/<wbr>wwwroot/<wbr>account-deletion</code> and <code>privacy-policy</code>, served anonymously by the API (the deploy smoke test checks <code>/<wbr>account-deletion</code>).</li>
+<li><code>docs/<wbr>privacy-policy.<wbr>html</code>, <code>docs/<wbr>privacy-policy/</code>, <code>docs/<wbr>account-deletion/</code>, <code>docs/<wbr>images/</code> for GitHub Pages
+(origin allowed in CORS).</li>
+</ul>
+<h2 id="documentation-website-github-pages">Documentation website (GitHub Pages)<a class="heading-anchor" href="#documentation-website-github-pages" aria-label="Link to this section">#</a></h2>
+<p>GitHub Pages is deployed by <code>.<wbr>github/<wbr>workflows/<wbr>deploy-docs.<wbr>yml</code> (Pages source: <strong>GitHub Actions</strong>).
+The workflow runs <code>node docs-site/<wbr>scripts/<wbr>build.<wbr>mjs --site _site</code>, which:</p>
+<ol>
+<li>Converts every <code>docs/<wbr>architecture/<wbr>*.<wbr>md</code> file into a static HTML page (<code>docs-site/<wbr>index.<wbr>html</code> and <code>docs-site/<wbr>pages/</code>).</li>
+<li>Copies the whole <code>docs/</code> folder into <code>_site/</code> so the privacy policy, account deletion page and images keep their URLs.</li>
+<li>Adds the documentation website on top, so the site root shows the docs.</li>
+</ol>
+<p>It runs on pushes to <code>main</code> that touch <code>docs/<wbr>**</code>, <code>docs-site/<wbr>**</code> or the workflow file, and on manual runs.
+Note that <code>deploy-api.<wbr>yml</code> has no path filter, so any push to <code>main</code> (even docs-only) also redeploys the API.</p>
+<ul>
+<li><code>Church.<wbr>Mobile/<wbr>moble_flutter/<wbr>web/<wbr>landing</code> (served by Firebase Hosting at <code>/</code>).</li>
+</ul>
+<h2 id="logging-and-monitoring">Logging and monitoring<a class="heading-anchor" href="#logging-and-monitoring" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>ASP.NET logging to console / App Service filesystem logs (enabled by the workflow).</li>
+<li><code>DatabaseDiagnostics.<wbr>LogConnectionTarget</code> logs only the server and database name, never credentials.</li>
+<li><code>MemoryCacheService</code> logs cache events at Information level.</li>
+<li><strong>No</strong> Application Insights or other APM is configured in code (<strong>Unverified</strong> whether enabled in the portal).</li>
+</ul>
+<h2 id="proxy-related-settings-unverified">Proxy-related settings (Unverified)<a class="heading-anchor" href="#proxy-related-settings-unverified" aria-label="Link to this section">#</a></h2>
+<p>There is no <code>UseForwardedHeaders</code> in the API. Two features depend on the real client address/scheme:</p>
+<ul>
+<li><strong>Rate limiting</strong> partitions by <code>Connection.<wbr>RemoteIpAddress</code>. The code comment in
+<code>RateLimitingServiceCollectionExtensions.<wbr>cs</code> warns that behind a proxy all users may share one bucket
+(then 10 logins/minute for <em>everyone</em>).</li>
+<li><code>LocalFileStorage.<wbr>GetPublicUrl</code> builds <code>{Request.<wbr>Scheme}:/<wbr>/<wbr>{Request.<wbr>Host}/<wbr>uploads/<wbr>.<wbr>.<wbr>.</code>. Behind TLS termination the scheme may be <code>http</code>.
+The Flutter app rebases these URLs onto its <code>baseUrl</code>, so this is hidden on the client.</li>
+</ul>
+<p>Whether Azure App Service Linux forwards these automatically for this app is <strong>Unverified</strong>.</p>
+<h2 id="what-to-read-next">What to read next<a class="heading-anchor" href="#what-to-read-next" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="10-testing-and-quality.html">10 — Testing and Quality</a></li>
+</ul>
+
+    </article>
+    <nav class="pager" aria-label="Previous and next"><a class="pager-prev" href="08-frontend-backend-integration.html"><span class="pager-label">Previous</span><span class="pager-title">Frontend and Backend Integration</span></a><a class="pager-next" href="10-testing-and-quality.html"><span class="pager-label">Next</span><span class="pager-title">Testing and Quality</span></a></nav>
+    <footer class="doc-footer">
+      Generated from <a href="https://github.com/John19110/Church-management-system/blob/main/docs/architecture/09-external-services-infrastructure.md" target="_blank" rel="noopener noreferrer">docs/architecture/09-external-services-infrastructure.md</a>. Edit the Markdown, not this page.
+    </footer>
+  </main>
+  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="toc-d2"><a href="#infrastructure-map">Infrastructure map</a></li><li class="toc-d2"><a href="#azure-app-service-api">Azure App Service (API)</a></li><li class="toc-d3"><a href="#app-settings">App settings</a></li><li class="toc-d2"><a href="#cicd-githubworkflowsdeploy-apiyml">CI/CD: .github/workflows/deploy-api.yml</a></li><li class="toc-d2"><a href="#database-host">Database host</a></li><li class="toc-d2"><a href="#file-storage">File storage</a></li><li class="toc-d2"><a href="#firebase">Firebase</a></li><li class="toc-d2"><a href="#email-smtp">Email (SMTP)</a></li><li class="toc-d2"><a href="#static-public-pages">Static public pages</a></li><li class="toc-d2"><a href="#documentation-website-github-pages">Documentation website (GitHub Pages)</a></li><li class="toc-d2"><a href="#logging-and-monitoring">Logging and monitoring</a></li><li class="toc-d2"><a href="#proxy-related-settings-unverified">Proxy-related settings (Unverified)</a></li><li class="toc-d2"><a href="#what-to-read-next">What to read next</a></li></ul></aside>
+</div>
+<script src="../assets/vendor/mermaid.min.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

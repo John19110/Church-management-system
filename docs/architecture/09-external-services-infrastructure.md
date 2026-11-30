@@ -10,7 +10,7 @@ flowchart TB
     subgraph GitHub
         GH["Repository (main branch)"]
         GA["GitHub Actions<br/>deploy-api.yml"]
-        GP["GitHub Pages<br/>docs/ (landing, privacy, account deletion)"]
+        GP["GitHub Pages (deploy-docs.yml)<br/>architecture docs site, privacy, account deletion"]
     end
 
     subgraph Azure
@@ -156,7 +156,20 @@ Make sure SMTP is configured in production, or change this behavior (see [13](13
 ## Static public pages
 
 - `Church.API/wwwroot/account-deletion` and `privacy-policy`, served anonymously by the API (the deploy smoke test checks `/account-deletion`).
-- `docs/index.html`, `docs/privacy-policy`, `docs/account-deletion` for GitHub Pages (origin allowed in CORS).
+- `docs/privacy-policy.html`, `docs/privacy-policy/`, `docs/account-deletion/`, `docs/images/` for GitHub Pages
+  (origin allowed in CORS).
+
+## Documentation website (GitHub Pages)
+
+GitHub Pages is deployed by `.github/workflows/deploy-docs.yml` (Pages source: **GitHub Actions**).
+The workflow runs `node docs-site/scripts/build.mjs --site _site`, which:
+
+1. Converts every `docs/architecture/*.md` file into a static HTML page (`docs-site/index.html` and `docs-site/pages/`).
+2. Copies the whole `docs/` folder into `_site/` so the privacy policy, account deletion page and images keep their URLs.
+3. Adds the documentation website on top, so the site root shows the docs.
+
+It runs on pushes to `main` that touch `docs/**`, `docs-site/**` or the workflow file, and on manual runs.
+Note that `deploy-api.yml` has no path filter, so any push to `main` (even docs-only) also redeploys the API.
 - `Church.Mobile/moble_flutter/web/landing` (served by Firebase Hosting at `/`).
 
 ## Logging and monitoring

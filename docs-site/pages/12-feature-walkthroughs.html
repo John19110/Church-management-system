@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feature Implementation Walkthroughs · My Church Architecture</title>
+<meta name="description" content="Three real features traced end to end, followed by a reusable workflow for building new ones.">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem('docs-theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-root="../">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+  <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html"><svg viewBox="0 0 32 32" aria-hidden="true" class="logo"><rect width="32" height="32" rx="8"/><path d="M16 6v20M10 12h12" stroke-width="3"/></svg><span class="brand-name">My Church</span><span class="brand-sub">Architecture</span></a>
+  <div class="search" role="search">
+    <span class="search-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+    <input type="search" id="search-input" placeholder="Search docs" autocomplete="off" spellcheck="false" aria-label="Search documentation" aria-controls="search-results" aria-expanded="false">
+    <kbd class="search-kbd">/</kbd>
+    <div class="search-results" id="search-results" role="listbox" hidden></div>
+  </div>
+  <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark theme"><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  <a class="icon-btn" href="https://github.com/John19110/Church-management-system" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository"><svg viewBox="0 0 24 24" aria-hidden="true" class="filled"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><nav aria-label="Documentation"><div class="nav-group"><p class="nav-group-title">Start here</p><ul><li><a href="../index.html"><span>Home</span></a></li><li><a href="00-system-overview.html"><span class="nav-num">00</span><span>System Overview</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Backend</p><ul><li><a href="01-backend-architecture.html"><span class="nav-num">01</span><span>Backend Architecture</span></a></li><li><a href="02-api-request-lifecycle.html"><span class="nav-num">02</span><span>API and Request Lifecycle</span></a></li><li><a href="03-business-logic-and-repositories.html"><span class="nav-num">03</span><span>Business Logic and Repository Pattern</span></a></li><li><a href="04-database-architecture.html"><span class="nav-num">04</span><span>Database Architecture</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Security</p><ul><li><a href="05-authentication-authorization.html"><span class="nav-num">05</span><span>Authentication and Authorization</span></a></li><li><a href="06-multi-tenancy.html"><span class="nav-num">06</span><span>Multi-Tenant Architecture (CRITICAL)</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Frontend</p><ul><li><a href="07-flutter-architecture.html"><span class="nav-num">07</span><span>Flutter Architecture</span></a></li><li><a href="08-frontend-backend-integration.html"><span class="nav-num">08</span><span>Frontend and Backend Integration</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Operations and quality</p><ul><li><a href="09-external-services-infrastructure.html"><span class="nav-num">09</span><span>External Services and Infrastructure</span></a></li><li><a href="10-testing-and-quality.html"><span class="nav-num">10</span><span>Testing and Quality</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Guides</p><ul><li><a href="11-developer-guide.html"><span class="nav-num">11</span><span>Developer Guide</span></a></li><li><a href="12-feature-walkthroughs.html" class="active" aria-current="page"><span class="nav-num">12</span><span>Feature Implementation Walkthroughs</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Decisions</p><ul><li><a href="13-architecture-decisions-and-technical-debt.html"><span class="nav-num">13</span><span>Architecture Decisions and Technical Debt</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Reference</p><ul><li><a href="../index.html#glossary"><span>Glossary</span></a></li></ul></div></nav><div class="nav-group nav-public"><p class="nav-group-title">Public app pages</p><ul><li><a href="../privacy-policy.html">Privacy Policy</a></li><li><a href="../account-deletion/">Account Deletion</a></li><li><a href="../images/notifications/my-church-notification.png">Notification image</a></li></ul></div></aside>
+  <div class="sidebar-backdrop" hidden></div>
+  <main id="content" class="content">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Docs</a><span aria-hidden="true">/</span><span>Guides</span><span aria-hidden="true">/</span><span aria-current="page">Feature Implementation Walkthroughs</span></nav>
+    <article class="doc">
+<h1 id="12--feature-implementation-walkthroughs">12 — Feature Implementation Walkthroughs<a class="heading-anchor" href="#12--feature-implementation-walkthroughs" aria-label="Link to this section">#</a></h1>
+<p>Three real features traced end to end, followed by a reusable workflow for building new ones.</p>
+<ul>
+<li><strong>Stock (inventory)</strong> — the cleanest, newest code. Use it as the template.</li>
+<li><strong>Member creation</strong> — the most-used feature; shows older patterns and their problems.</li>
+<li><strong>Attendance</strong> — shows a feature with meeting-level vs classroom-level scope.</li>
+</ul>
+<hr>
+<h2 id="walkthrough-1-stock-optional-module">Walkthrough 1: Stock (optional module)<a class="heading-anchor" href="#walkthrough-1-stock-optional-module" aria-label="Link to this section">#</a></h2>
+<h3 id="files">Files<a class="heading-anchor" href="#files" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Flutter screen</td>
+<td><code>Church.<wbr>Mobile/<wbr>moble_flutter/<wbr>lib/<wbr>features/<wbr>optional_module/<wbr>screens/<wbr>stock_list_screen.<wbr>dart</code>, <code>stock_item_form_screen.<wbr>dart</code></td>
+</tr>
+<tr>
+<td>Flutter providers</td>
+<td><code>.<wbr>.<wbr>.<wbr>/<wbr>optional_module/<wbr>providers/<wbr>optional_module_providers.<wbr>dart</code></td>
+</tr>
+<tr>
+<td>Flutter repository</td>
+<td><code>.<wbr>.<wbr>.<wbr>/<wbr>optional_module/<wbr>repositories/<wbr>optional_module_repository.<wbr>dart</code> (<code>StockItemRepository</code>)</td>
+</tr>
+<tr>
+<td>Flutter models</td>
+<td><code>.<wbr>.<wbr>.<wbr>/<wbr>optional_module/<wbr>models/<wbr>optional_module_models.<wbr>dart</code></td>
+</tr>
+<tr>
+<td>Controller</td>
+<td><code>Church.<wbr>API/<wbr>Controllers/<wbr>StockItemController.<wbr>cs</code></td>
+</tr>
+<tr>
+<td>Manager</td>
+<td><code>Church.<wbr>BLL/<wbr>Manager/<wbr>Implementations/<wbr>StockItemManager.<wbr>cs</code></td>
+</tr>
+<tr>
+<td>Module switch</td>
+<td><code>Church.<wbr>BLL/<wbr>Manager/<wbr>Implementations/<wbr>OptionalModuleManager.<wbr>cs</code>, <code>Church.<wbr>BLL/<wbr>OptionalModules/<wbr>PredefinedModules.<wbr>cs</code></td>
+</tr>
+<tr>
+<td>DTOs</td>
+<td><code>Church.<wbr>BLL/<wbr>DTOS/<wbr>OptionalModules/</code> (<code>StockItemReadDto</code>, <code>StockItemCreateDto</code>, <code>StockItemUpdateDto</code>, <code>StockAmountChangeResultDto</code>)</td>
+</tr>
+<tr>
+<td>Repository</td>
+<td><code>Church.<wbr>DAL/<wbr>Repository/<wbr>Implementations/<wbr>StockItemRepository.<wbr>cs</code></td>
+</tr>
+<tr>
+<td>Entity</td>
+<td><code>Church.<wbr>DAL/<wbr>Models/<wbr>OptionalModules/<wbr>StockItem.<wbr>cs</code></td>
+</tr>
+<tr>
+<td>Configuration</td>
+<td><code>Church.<wbr>DAL/<wbr>Configurations/<wbr>OptionalModuleConfiguration.<wbr>cs</code> (check constraint <code>Amount &gt;= 0</code>)</td>
+</tr>
+<tr>
+<td>Tenant filter</td>
+<td><code>ProgramContext.<wbr>ApplyTenantQueryFilters</code> (church + church-wide or current meeting)</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td><code>Church.<wbr>Tests/<wbr>StockItemManagerTests.<wbr>cs</code></td>
+</tr>
+</tbody></table></div>
+<h3 id="step-0-the-module-must-be-enabled">Step 0: the module must be enabled<a class="heading-anchor" href="#step-0-the-module-must-be-enabled" aria-label="Link to this section">#</a></h3>
+<p>Stock is off by default. A SuperAdmin or Admin enables it with <code>PUT /<wbr>api/<wbr>optional-modules/<wbr>stock/<wbr>enabled</code>
+(policy <code>ManageActivation</code>). <code>OptionalModuleManager.<wbr>ResolveIsEnabled</code> decides:</p>
+<ul>
+<li>user has a meeting → meeting-level activation if it exists, else the church-wide activation, else <strong>disabled</strong>;</li>
+<li>SuperAdmin (no meeting) → church-wide activation only.</li>
+</ul>
+<p>Every stock operation starts with <code>EnsureStockEnabledAsync()</code>, which throws <code>UnauthorizedAccessException</code> (→ 401) when disabled.
+The Flutter screen checks <code>isStockModuleEnabledProvider</code> first so users normally never hit that.</p>
+<h3 id="flow-list-items">Flow: list items<a class="heading-anchor" href="#flow-list-items" aria-label="Link to this section">#</a></h3>
+<div class="mermaid-block"><div class="mermaid-toolbar"><span>Diagram</span><button type="button" class="mermaid-expand" aria-pressed="false">Expand</button></div><pre class="mermaid">sequenceDiagram
+    participant UI as StockListScreen
+    participant P as stockItemsProvider(search)
+    participant R as StockItemRepository (Dart)
+    participant C as StockItemController
+    participant M as StockItemManager
+    participant OM as OptionalModuleManager
+    participant DR as StockItemRepository (C#)
+    participant EF as ProgramContext
+
+    UI-&gt;&gt;P: ref.watch(stockItemsProvider(_query))
+    P-&gt;&gt;R: getItems(search)
+    R-&gt;&gt;C: GET /api/stock-items?search=...
+    Note over C: [Authorize(Policy = UseStock)]
+    C-&gt;&gt;M: GetAllAsync(search)
+    M-&gt;&gt;OM: EnsureModuleEnabledAsync(&quot;stock&quot;)
+    M-&gt;&gt;DR: GetAllAsync(search)
+    DR-&gt;&gt;EF: StockItems.AsNoTracking().Where(search)
+    Note over EF: + ChurchId = tenant AND (MeetingId null OR = tenant meeting)
+    EF--&gt;&gt;DR: rows
+    DR--&gt;&gt;M: list of StockItem
+    M--&gt;&gt;C: list of StockItemReadDto (ToDto)
+    C--&gt;&gt;R: 200 JSON
+    R--&gt;&gt;P: list of StockItemDto
+    P--&gt;&gt;UI: data → ListView</pre></div>
+<h3 id="flow-create-an-item">Flow: create an item<a class="heading-anchor" href="#flow-create-an-item" aria-label="Link to this section">#</a></h3>
+<ol>
+<li><code>stock_item_form_screen.<wbr>dart</code> calls <code>StockItemRepository.<wbr>createItem(.<wbr>.<wbr>.<wbr>)</code> → <code>POST /<wbr>api/<wbr>stock-items</code> with JSON.</li>
+<li><code>StockItemController.<wbr>Create</code> → <code>StockItemManager.<wbr>CreateAsync</code>:<ul>
+<li><code>EnsureStockEnabledAsync</code>, <code>EnsureCanManageStock</code>, <code>ValidateWrite</code> (name required, amount &gt;= 0 → <code>ValidationException</code>).</li>
+<li><code>ChurchId = RequireChurchId()</code>; <code>MeetingId = null</code> for SuperAdmin (church-wide), otherwise the tenant meeting.</li>
+<li><code>CreatedBy = _currentUser.<wbr>UserId</code>.</li>
+<li><code>_repository.<wbr>AddAsync(item)</code> then <code>_repository.<wbr>SaveChangesAsync()</code>.</li>
+</ul>
+</li>
+<li>Controller returns <code>201 Created</code> (<code>CreatedAtAction(nameof(GetById), .<wbr>.<wbr>.<wbr>)</code>).</li>
+<li>The screen calls <code>bumpStockItems(ref)</code>; <code>stockItemsProvider</code> refetches.</li>
+</ol>
+<h3 id="flow-increase--decrease-concurrency-safe">Flow: increase / decrease (concurrency-safe)<a class="heading-anchor" href="#flow-increase--decrease-concurrency-safe" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">C#</span></div><pre><code class="hljs language-csharp"><span class="hljs-comment">// StockItemRepository.TryDecreaseAmountAsync</span>
+<span class="hljs-keyword">var</span> rows = <span class="hljs-keyword">await</span> _context.StockItems
+    .Where(i =&gt; i.Id == id &amp;&amp; i.Amount &gt; <span class="hljs-number">0</span>)
+    .ExecuteUpdateAsync(s =&gt; s
+        .SetProperty(i =&gt; i.Amount, i =&gt; i.Amount - <span class="hljs-number">1</span>)
+        .SetProperty(i =&gt; i.UpdatedAtUtc, now));</code></pre></div>
+<p><strong>Why <code>ExecuteUpdateAsync</code>:</strong> the change happens in one SQL <code>UPDATE</code>, so two users tapping &quot;−&quot; at the same time cannot
+lose an update or go below zero. <code>StockItemManagerTests.<wbr>Concurrent_increments_do_not_lose_updates</code> proves this.
+<code>DetachLocalStockItem</code> removes any tracked copy so the next read is not stale.</p>
+<p>On the client, <code>StockListScreen</code> updates the number <strong>optimistically</strong> (<code>_optimisticAmounts</code>), then replaces it
+with the server&#39;s value, or rolls back and shows a snackbar on error.</p>
+<blockquote>
+<p>Retry risk: if the decrease request times out after the server applied it, <code>DioRetryInterceptor</code> sends it again
+and the amount decreases twice (see <a href="08-frontend-backend-integration.html">08</a>).</p>
+</blockquote>
+<h3 id="flow-upload-an-image">Flow: upload an image<a class="heading-anchor" href="#flow-upload-an-image" aria-label="Link to this section">#</a></h3>
+<p><code>POST /<wbr>api/<wbr>stock-items/<wbr>{id}/<wbr>image</code> (multipart field <code>image</code>):</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">C#</span></div><pre><code class="hljs language-csharp"><span class="hljs-keyword">var</span> key = <span class="hljs-keyword">await</span> _fileStorage.SaveImageAsync(image, ct, <span class="hljs-string">&quot;stock&quot;</span>);          <span class="hljs-comment">// wwwroot/uploads/stock/{guid}.ext</span>
+<span class="hljs-keyword">await</span> _manager.UpdateImageAsync(id, key, _fileStorage.GetPublicUrl(key)); <span class="hljs-comment">// stores key + absolute URL</span></code></pre></div>
+<p>The file is saved <strong>before</strong> the item is checked, so an invalid id leaves an orphan file, and the previous image
+is not deleted.</p>
+<h3 id="flow-delete">Flow: delete<a class="heading-anchor" href="#flow-delete" aria-label="Link to this section">#</a></h3>
+<p><code>StockItemRepository.<wbr>DeleteAsync</code> first deletes custom field values for the item (<code>IgnoreQueryFilters</code>, filtered by
+<code>EntityName == &quot;StockItem&quot;</code> and the id), then <code>ExecuteDeleteAsync</code> on the item (tenant-filtered). The manager checks
+<code>ExistsAsync</code> through the filter first, so you cannot delete another church&#39;s item.</p>
+<h3 id="what-makes-stock-a-good-template">What makes Stock a good template<a class="heading-anchor" href="#what-makes-stock-a-good-template" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Manager methods all start with the same guard calls.</li>
+<li>Manual <code>ToDto</code> mapping.</li>
+<li>Repository does not save on <code>AddAsync</code>; manager decides.</li>
+<li>Atomic updates for counters.</li>
+<li>Church-wide vs meeting-scoped data handled explicitly.</li>
+<li>Tests include cross-church isolation and concurrency.</li>
+</ul>
+<hr>
+<h2 id="walkthrough-2-member-creation">Walkthrough 2: Member creation<a class="heading-anchor" href="#walkthrough-2-member-creation" aria-label="Link to this section">#</a></h2>
+<h3 id="files-1">Files<a class="heading-anchor" href="#files-1" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Screen</td>
+<td><code>lib/<wbr>features/<wbr>member/<wbr>screens/<wbr>member_add_screen.<wbr>dart</code> (+ <code>widgets/<wbr>member_form.<wbr>dart</code>, <code>utils/<wbr>member_form_controller.<wbr>dart</code>)</td>
+</tr>
+<tr>
+<td>Repository</td>
+<td><code>lib/<wbr>features/<wbr>member/<wbr>repositories/<wbr>members_repository.<wbr>dart</code> (<code>create</code>, <code>createForMeeting</code>)</td>
+</tr>
+<tr>
+<td>Providers</td>
+<td><code>lib/<wbr>features/<wbr>member/<wbr>providers/<wbr>members_providers.<wbr>dart</code></td>
+</tr>
+<tr>
+<td>Controller</td>
+<td><code>Church.<wbr>API/<wbr>Controllers/<wbr>MemberController.<wbr>cs</code></td>
+</tr>
+<tr>
+<td>Manager</td>
+<td><code>Church.<wbr>BLL/<wbr>Manager/<wbr>Implementations/<wbr>MemberManager.<wbr>cs</code></td>
+</tr>
+<tr>
+<td>DTO</td>
+<td><code>Church.<wbr>BLL/<wbr>DTOS/<wbr>MemberAddDTO.<wbr>cs</code> (contains <code>IFormFile Image</code>)</td>
+</tr>
+<tr>
+<td>Mapping</td>
+<td><code>Church.<wbr>BLL/<wbr>AutoMapper/<wbr>MappingProfile.<wbr>cs</code></td>
+</tr>
+<tr>
+<td>Repository</td>
+<td><code>Church.<wbr>DAL/<wbr>Repository/<wbr>Implementations/<wbr>MemberRepository.<wbr>cs</code></td>
+</tr>
+</tbody></table></div>
+<h3 id="flow">Flow<a class="heading-anchor" href="#flow" aria-label="Link to this section">#</a></h3>
+<div class="mermaid-block"><div class="mermaid-toolbar"><span>Diagram</span><button type="button" class="mermaid-expand" aria-pressed="false">Expand</button></div><pre class="mermaid">sequenceDiagram
+    participant UI as MemberAddScreen
+    participant R as MembersRepository (Dart)
+    participant C as MemberController
+    participant M as MemberManager
+    participant UM as UserManager
+    participant CR as ClassroomRepository
+    participant MR as MeetingRepository
+    participant SR as ServantRepository
+    participant DR as MemberRepository
+    participant FS as Disk wwwroot/images
+
+    UI-&gt;&gt;R: create(classroomId, dto, image)
+    R-&gt;&gt;C: POST /api/classrooms/{id}/members (multipart, PascalCase keys)
+    C-&gt;&gt;M: AddAsync(dto, classroomId, meetingId?)
+    M-&gt;&gt;UM: FindByIdAsync(current user)
+    M-&gt;&gt;CR: GetByIdAsync(classroomId) (tenant-filtered)
+    M-&gt;&gt;M: classroom.ChurchId == user.ChurchId?
+    M-&gt;&gt;MR: GetByIdAsync(classroom.MeetingId)
+    M-&gt;&gt;M: meeting.HasClassrooms must be true
+    alt Servant
+        M-&gt;&gt;SR: EnsureServantProfileAsync (may auto-create profile)
+        M-&gt;&gt;CR: IsServantAssignedAsync(servant, classroom)
+    else Admin
+        M-&gt;&gt;M: classroom.MeetingId == user.MeetingId?
+    end
+    M-&gt;&gt;FS: MapNewMemberAsync: validate + save image
+    M-&gt;&gt;DR: AddAsync(member) (saves)
+    M-&gt;&gt;M: invalidate member-list, dashboard, statistics cache
+    M--&gt;&gt;C: new id
+    C--&gt;&gt;R: 201 MemberCreatedResponseDto { id, message }
+    R--&gt;&gt;UI: id
+    UI-&gt;&gt;UI: ref.invalidate(membersListProvider...), snackbar, context.pop()</pre></div>
+<p>For meetings <strong>without</strong> classrooms the client calls <code>POST /<wbr>api/<wbr>meetings/<wbr>{meetingId}/<wbr>members</code> instead, and
+<code>AddToMeetingAsync</code> requires <code>HasClassrooms == false</code>.</p>
+<h3 id="problems-visible-in-this-flow">Problems visible in this flow<a class="heading-anchor" href="#problems-visible-in-this-flow" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Image path</td>
+<td><code>MapNewMemberAsync</code> writes to <code>Path.<wbr>Combine(&quot;wwwroot&quot;, &quot;images&quot;)</code> — relative to the <strong>process working directory</strong>, not <code>IWebHostEnvironment.<wbr>WebRootPath</code>. Different from <code>IFileStorage</code>.</td>
+</tr>
+<tr>
+<td>File before DB</td>
+<td>The image is written before the database insert. If the insert fails, the file stays.</td>
+</tr>
+<tr>
+<td>BLL depends on HTTP</td>
+<td><code>MemberAddDTO.<wbr>Image</code> is an <code>IFormFile</code>.</td>
+</tr>
+<tr>
+<td>Error type</td>
+<td>Permission failures throw <code>UnauthorizedAccessException</code> (401), shown as &quot;session expired&quot;.</td>
+</tr>
+<tr>
+<td>Hidden side effect</td>
+<td>A servant without a profile may get one auto-created (<code>ServantProfileOptions.<wbr>AutoCreateMissingProfile</code>).</td>
+</tr>
+</tbody></table></div>
+<p>These are listed in <a href="13-architecture-decisions-and-technical-debt.html">13</a>. When changing member code, keep the
+behavior, but prefer <code>IFileStorage</code> and <code>ValidationException</code> in new code.</p>
+<hr>
+<h2 id="walkthrough-3-attendance">Walkthrough 3: Attendance<a class="heading-anchor" href="#walkthrough-3-attendance" aria-label="Link to this section">#</a></h2>
+<h3 id="files-2">Files<a class="heading-anchor" href="#files-2" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Screens</td>
+<td><code>lib/<wbr>features/<wbr>attendance/<wbr>screens/<wbr>attendance_take_screen.<wbr>dart</code>, <code>attendance_view_screen.<wbr>dart</code>, <code>attendance_history_screen.<wbr>dart</code>, <code>attendance_criteria_screen.<wbr>dart</code></td>
+</tr>
+<tr>
+<td>Repositories (Dart)</td>
+<td><code>lib/<wbr>features/<wbr>attendance/<wbr>repositories/<wbr>attendance_repository.<wbr>dart</code>, <code>attendance_criterion_repository.<wbr>dart</code></td>
+</tr>
+<tr>
+<td>Controllers</td>
+<td><code>AttendanceSessionController</code> (<code>api/<wbr>attendance-sessions</code>), <code>AttendanceCriterionController</code> (<code>api/<wbr>meetings/<wbr>{meetingId}/<wbr>attendance-criteria</code>)</td>
+</tr>
+<tr>
+<td>Managers</td>
+<td><code>AttendanceManager</code>, <code>AttendanceCriterionManager</code></td>
+</tr>
+<tr>
+<td>Repositories</td>
+<td><code>AttendanceRepository</code>, <code>AttendanceCriterionRepository</code></td>
+</tr>
+<tr>
+<td>Entities</td>
+<td><code>AttendanceSession</code>, <code>AttendanceRecord</code>, <code>AttendanceCriterion</code>, <code>AttendanceCriterionResult</code></td>
+</tr>
+</tbody></table></div>
+<h3 id="data-shape">Data shape<a class="heading-anchor" href="#data-shape" aria-label="Link to this section">#</a></h3>
+<div class="mermaid-block"><div class="mermaid-toolbar"><span>Diagram</span><button type="button" class="mermaid-expand" aria-pressed="false">Expand</button></div><pre class="mermaid">erDiagram
+    AttendanceSession ||--o{ AttendanceRecord : &quot;Records&quot;
+    AttendanceRecord ||--o{ AttendanceCriterionResult : &quot;CriterionResults&quot;
+    AttendanceCriterion ||--o{ AttendanceCriterionResult : &quot;Results&quot;
+    Member ||--o{ AttendanceRecord : &quot;MemberId&quot;</pre></div>
+<p>A session is either <strong>classroom-level</strong> (<code>ClassroomId</code> set, meeting must have classrooms) or <strong>meeting-level</strong>
+(<code>ClassroomId</code> null, meeting must not have classrooms). <code>ResolveSessionScopeAsync</code> enforces this.</p>
+<h3 id="flow-take-attendance">Flow: take attendance<a class="heading-anchor" href="#flow-take-attendance" aria-label="Link to this section">#</a></h3>
+<p><code>POST /<wbr>api/<wbr>attendance-sessions</code> → <code>AttendanceManager.<wbr>TakeAttendanceAsync</code>:</p>
+<ol>
+<li><code>ResolveSessionScopeAsync(meetingId, classroomId)</code> — loads the classroom/meeting through tenant filters (a servant can
+only load assigned classrooms) and validates the <code>HasClassrooms</code> rule.</li>
+<li><code>EnsureDefaultsForMeetingAsync</code> — creates the default criteria (<code>AttendanceCriterionNames.<wbr>HasTools</code> = <code>&quot;has_tools&quot;</code>,
+<code>DidHomework</code> = <code>&quot;did_homework&quot;</code>) if missing.</li>
+<li>Maps the DTO; <code>ApplyCriterionResults</code> validates each criterion result (must be active, no duplicates) and stores
+display-name snapshots. Old clients that send only <code>HasTools</code>/<code>MadeHomeWork</code> are mapped onto the default criteria, and
+the legacy columns are still written.</li>
+<li><code>AttendanceRepository.<wbr>Take</code>: for each non-absent record, loads the member and increments <code>TotalNumberOfDaysAttended</code>
+and updates <code>LastAttendanceDate</code>; then inserts the session and saves.</li>
+<li>Invalidates <code>statistics</code>, <code>attendance</code>, <code>dashboard</code> cache segments.</li>
+</ol>
+<h3 id="flow-edit-attendance">Flow: edit attendance<a class="heading-anchor" href="#flow-edit-attendance" aria-label="Link to this section">#</a></h3>
+<p><code>PUT /<wbr>api/<wbr>attendance-sessions/<wbr>{id}</code> → <code>EditAttendanceAsync</code> loads the tracked session, re-resolves scope, removes records not
+in the request, updates or adds the others, then saves.</p>
+<p>Observations (from code, not reproduced):</p>
+<ul>
+<li>A missing session throws <code>InvalidOperationException</code> → client gets <strong>400</strong> with a generic message, not 404.</li>
+<li>Editing does <strong>not</strong> adjust <code>TotalNumberOfDaysAttended</code> / <code>LastAttendanceDate</code> when a status changes from Present to Absent
+(or back), so these counters can drift from the real records.</li>
+<li><code>Take</code> loads members one by one (N+1 queries).</li>
+<li>Records reference <code>MemberId</code> directly; there is no check that the member belongs to the session&#39;s classroom (the member lookup
+is tenant-filtered, so cross-church is blocked, but a member from another classroom of the same church/meeting is not explicitly rejected).</li>
+</ul>
+<hr>
+<h2 id="reusable-workflow-for-a-new-feature">Reusable workflow for a new feature<a class="heading-anchor" href="#reusable-workflow-for-a-new-feature" aria-label="Link to this section">#</a></h2>
+<p>Use this checklist for any new feature (example name: <code>Event</code>).</p>
+<h3 id="1-decide-the-scope">1. Decide the scope<a class="heading-anchor" href="#1-decide-the-scope" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Consequence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Belongs to a church?</td>
+<td>Inherit <code>ChurchEntity</code>. (Almost always yes.)</td>
+</tr>
+<tr>
+<td>Can it be church-wide <strong>and</strong> meeting-specific?</td>
+<td>Add a special filter allowing <code>MeetingId == null</code> (copy <code>StockItem</code>).</td>
+</tr>
+<tr>
+<td>Belongs to a classroom?</td>
+<td>Add <code>ClassroomId</code>; the generic filter will classroom-scope it for servants.</td>
+</tr>
+<tr>
+<td>Who can read / write?</td>
+<td>Pick roles or create a policy in <code>Church.<wbr>BLL/<wbr>Authorization/</code>.</td>
+</tr>
+<tr>
+<td>Can it be switched off?</td>
+<td>Add it to <code>PredefinedModules</code> and call <code>EnsureModuleEnabledAsync</code>.</td>
+</tr>
+</tbody></table></div>
+<h3 id="2-backend">2. Backend<a class="heading-anchor" href="#2-backend" aria-label="Link to this section">#</a></h3>
+<div class="mermaid-block"><div class="mermaid-toolbar"><span>Diagram</span><button type="button" class="mermaid-expand" aria-pressed="false">Expand</button></div><pre class="mermaid">flowchart TD
+    A[&quot;Entity : ChurchEntity&lt;br/&gt;Church.DAL/Models&quot;] --&gt; B[&quot;DbSet + IEntityTypeConfiguration&lt;br/&gt;ProgramContext / Configurations&quot;]
+    B --&gt; C[&quot;Special query filter if needed&lt;br/&gt;ApplyTenantQueryFilters&quot;]
+    C --&gt; D[&quot;Migration&lt;br/&gt;dotnet ef migrations add AddEvent&quot;]
+    D --&gt; E[&quot;IEventRepository + EventRepository&lt;br/&gt;register in AddRepositoryServices&quot;]
+    E --&gt; F[&quot;DTOs + IEventManager + EventManager&lt;br/&gt;register in AddManagerServices&quot;]
+    F --&gt; G[&quot;EventController&lt;br/&gt;[Authorize(...)]&quot;]
+    G --&gt; H[&quot;Tests: CRUD + ChurchA_cannot_see_ChurchB&quot;]</pre></div>
+<p>Manager template (based on <code>StockItemManager</code>):</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">C#</span></div><pre><code class="hljs language-csharp"><span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">async</span> Task&lt;EventReadDto&gt; <span class="hljs-title">CreateAsync</span>(<span class="hljs-params">EventCreateDto dto</span>)</span>
+{
+    EnsureAuthenticated();                 <span class="hljs-comment">// _currentUser.IsAuthenticated</span>
+    EnsureCanManage();                     <span class="hljs-comment">// role check</span>
+    Validate(dto);                         <span class="hljs-comment">// throw ValidationException(dict)</span>
+
+    <span class="hljs-keyword">var</span> entity = <span class="hljs-keyword">new</span> Event
+    {
+        Name = dto.Name.Trim(),
+        ChurchId = _tenantContext.ChurchId ?? <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> UnauthorizedAccessException(<span class="hljs-string">&quot;Church context is required.&quot;</span>),
+        MeetingId = _currentUser.IsInRole(<span class="hljs-string">&quot;SuperAdmin&quot;</span>) ? <span class="hljs-literal">null</span> : _tenantContext.MeetingId
+    };
+
+    <span class="hljs-keyword">await</span> _repository.AddAsync(entity);
+    <span class="hljs-keyword">await</span> _repository.SaveChangesAsync();
+    <span class="hljs-keyword">return</span> ToDto(entity);
+}</code></pre></div>
+<h3 id="3-flutter">3. Flutter<a class="heading-anchor" href="#3-flutter" aria-label="Link to this section">#</a></h3>
+<ol>
+<li><code>lib/<wbr>features/<wbr>event/<wbr>models/<wbr>event_models.<wbr>dart</code> — DTO with <code>fromJson</code>.</li>
+<li><code>lib/<wbr>core/<wbr>constants/<wbr>app_constants.<wbr>dart</code> — <code>eventsEndpoint</code>.</li>
+<li><code>lib/<wbr>features/<wbr>event/<wbr>repositories/<wbr>event_repository.<wbr>dart</code> — methods wrapped in <code>apiCall</code>.</li>
+<li><code>lib/<wbr>features/<wbr>event/<wbr>providers/<wbr>event_providers.<wbr>dart</code> — repository provider, revision counter, <code>FutureProvider</code> watching
+the counter and <code>authSessionEpochProvider</code>.</li>
+<li><code>lib/<wbr>features/<wbr>event/<wbr>screens/<wbr>.<wbr>.<wbr>.</code> — <code>ConsumerWidget</code>s; show errors with <code>userFriendlyMessage</code>.</li>
+<li>Route in <code>AppRoutes</code> + <code>GoRoute</code> in <code>app_router.<wbr>dart</code>.</li>
+<li>Strings in <code>app_localizations.<wbr>dart</code> (en + ar).</li>
+<li>Role-based UI helper in <code>auth_role_utils.<wbr>dart</code> if needed.</li>
+</ol>
+<h3 id="4-before-merging">4. Before merging<a class="heading-anchor" href="#4-before-merging" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><input disabled="" type="checkbox"> Tenant checklist in <a href="06-multi-tenancy.html#checklist-for-every-change">06</a>.</li>
+<li><input disabled="" type="checkbox"> <code>dotnet test Church.<wbr>Tests/<wbr>Church.<wbr>Tests.<wbr>csproj</code> passes.</li>
+<li><input disabled="" type="checkbox"> <code>flutter analyze</code> and <code>flutter test</code> pass.</li>
+<li><input disabled="" type="checkbox"> Migration reviewed.</li>
+<li><input disabled="" type="checkbox"> No secrets added to any file.</li>
+</ul>
+<h2 id="what-to-read-next">What to read next<a class="heading-anchor" href="#what-to-read-next" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="13-architecture-decisions-and-technical-debt.html">13 — Decisions and Technical Debt</a></li>
+</ul>
+
+    </article>
+    <nav class="pager" aria-label="Previous and next"><a class="pager-prev" href="11-developer-guide.html"><span class="pager-label">Previous</span><span class="pager-title">Developer Guide</span></a><a class="pager-next" href="13-architecture-decisions-and-technical-debt.html"><span class="pager-label">Next</span><span class="pager-title">Architecture Decisions and Technical Debt</span></a></nav>
+    <footer class="doc-footer">
+      Generated from <a href="https://github.com/John19110/Church-management-system/blob/main/docs/architecture/12-feature-walkthroughs.md" target="_blank" rel="noopener noreferrer">docs/architecture/12-feature-walkthroughs.md</a>. Edit the Markdown, not this page.
+    </footer>
+  </main>
+  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="toc-d2"><a href="#walkthrough-1-stock-optional-module">Walkthrough 1: Stock (optional module)</a></li><li class="toc-d3"><a href="#files">Files</a></li><li class="toc-d3"><a href="#step-0-the-module-must-be-enabled">Step 0: the module must be enabled</a></li><li class="toc-d3"><a href="#flow-list-items">Flow: list items</a></li><li class="toc-d3"><a href="#flow-create-an-item">Flow: create an item</a></li><li class="toc-d3"><a href="#flow-increase--decrease-concurrency-safe">Flow: increase / decrease (concurrency-safe)</a></li><li class="toc-d3"><a href="#flow-upload-an-image">Flow: upload an image</a></li><li class="toc-d3"><a href="#flow-delete">Flow: delete</a></li><li class="toc-d3"><a href="#what-makes-stock-a-good-template">What makes Stock a good template</a></li><li class="toc-d2"><a href="#walkthrough-2-member-creation">Walkthrough 2: Member creation</a></li><li class="toc-d3"><a href="#files-1">Files</a></li><li class="toc-d3"><a href="#flow">Flow</a></li><li class="toc-d3"><a href="#problems-visible-in-this-flow">Problems visible in this flow</a></li><li class="toc-d2"><a href="#walkthrough-3-attendance">Walkthrough 3: Attendance</a></li><li class="toc-d3"><a href="#files-2">Files</a></li><li class="toc-d3"><a href="#data-shape">Data shape</a></li><li class="toc-d3"><a href="#flow-take-attendance">Flow: take attendance</a></li><li class="toc-d3"><a href="#flow-edit-attendance">Flow: edit attendance</a></li><li class="toc-d2"><a href="#reusable-workflow-for-a-new-feature">Reusable workflow for a new feature</a></li><li class="toc-d3"><a href="#1-decide-the-scope">1. Decide the scope</a></li><li class="toc-d3"><a href="#2-backend">2. Backend</a></li><li class="toc-d3"><a href="#3-flutter">3. Flutter</a></li><li class="toc-d3"><a href="#4-before-merging">4. Before merging</a></li><li class="toc-d2"><a href="#what-to-read-next">What to read next</a></li></ul></aside>
+</div>
+<script src="../assets/vendor/mermaid.min.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

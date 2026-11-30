@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flutter Architecture · My Church Architecture</title>
+<meta name="description" content="All paths in this document are relative to Church.Mobile/moble_flutter/.">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem('docs-theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-root="../">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+  <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html"><svg viewBox="0 0 32 32" aria-hidden="true" class="logo"><rect width="32" height="32" rx="8"/><path d="M16 6v20M10 12h12" stroke-width="3"/></svg><span class="brand-name">My Church</span><span class="brand-sub">Architecture</span></a>
+  <div class="search" role="search">
+    <span class="search-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+    <input type="search" id="search-input" placeholder="Search docs" autocomplete="off" spellcheck="false" aria-label="Search documentation" aria-controls="search-results" aria-expanded="false">
+    <kbd class="search-kbd">/</kbd>
+    <div class="search-results" id="search-results" role="listbox" hidden></div>
+  </div>
+  <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark theme"><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  <a class="icon-btn" href="https://github.com/John19110/Church-management-system" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository"><svg viewBox="0 0 24 24" aria-hidden="true" class="filled"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><nav aria-label="Documentation"><div class="nav-group"><p class="nav-group-title">Start here</p><ul><li><a href="../index.html"><span>Home</span></a></li><li><a href="00-system-overview.html"><span class="nav-num">00</span><span>System Overview</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Backend</p><ul><li><a href="01-backend-architecture.html"><span class="nav-num">01</span><span>Backend Architecture</span></a></li><li><a href="02-api-request-lifecycle.html"><span class="nav-num">02</span><span>API and Request Lifecycle</span></a></li><li><a href="03-business-logic-and-repositories.html"><span class="nav-num">03</span><span>Business Logic and Repository Pattern</span></a></li><li><a href="04-database-architecture.html"><span class="nav-num">04</span><span>Database Architecture</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Security</p><ul><li><a href="05-authentication-authorization.html"><span class="nav-num">05</span><span>Authentication and Authorization</span></a></li><li><a href="06-multi-tenancy.html"><span class="nav-num">06</span><span>Multi-Tenant Architecture (CRITICAL)</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Frontend</p><ul><li><a href="07-flutter-architecture.html" class="active" aria-current="page"><span class="nav-num">07</span><span>Flutter Architecture</span></a></li><li><a href="08-frontend-backend-integration.html"><span class="nav-num">08</span><span>Frontend and Backend Integration</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Operations and quality</p><ul><li><a href="09-external-services-infrastructure.html"><span class="nav-num">09</span><span>External Services and Infrastructure</span></a></li><li><a href="10-testing-and-quality.html"><span class="nav-num">10</span><span>Testing and Quality</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Guides</p><ul><li><a href="11-developer-guide.html"><span class="nav-num">11</span><span>Developer Guide</span></a></li><li><a href="12-feature-walkthroughs.html"><span class="nav-num">12</span><span>Feature Implementation Walkthroughs</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Decisions</p><ul><li><a href="13-architecture-decisions-and-technical-debt.html"><span class="nav-num">13</span><span>Architecture Decisions and Technical Debt</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Reference</p><ul><li><a href="../index.html#glossary"><span>Glossary</span></a></li></ul></div></nav><div class="nav-group nav-public"><p class="nav-group-title">Public app pages</p><ul><li><a href="../privacy-policy.html">Privacy Policy</a></li><li><a href="../account-deletion/">Account Deletion</a></li><li><a href="../images/notifications/my-church-notification.png">Notification image</a></li></ul></div></aside>
+  <div class="sidebar-backdrop" hidden></div>
+  <main id="content" class="content">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Docs</a><span aria-hidden="true">/</span><span>Frontend</span><span aria-hidden="true">/</span><span aria-current="page">Flutter Architecture</span></nav>
+    <article class="doc">
+<h1 id="07--flutter-architecture">07 — Flutter Architecture<a class="heading-anchor" href="#07--flutter-architecture" aria-label="Link to this section">#</a></h1>
+<p>All paths in this document are relative to <code>Church.<wbr>Mobile/<wbr>moble_flutter/</code>.</p>
+<h2 id="overview">Overview<a class="heading-anchor" href="#overview" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Package name</td>
+<td><code>church_app</code> (<code>pubspec.<wbr>yaml</code>, version <code>1.<wbr>0.<wbr>1+12</code>)</td>
+</tr>
+<tr>
+<td>Dart SDK</td>
+<td><code>&gt;=3.<wbr>10.<wbr>0 &lt;4.<wbr>0.<wbr>0</code></td>
+</tr>
+<tr>
+<td>Targets</td>
+<td>Android, iOS, Web (Firebase Hosting)</td>
+</tr>
+<tr>
+<td>State management</td>
+<td>Riverpod 2 (<code>flutter_riverpod ^2.<wbr>6.<wbr>1</code>). No code generation is used (no <code>@riverpod</code> annotations), even though <code>riverpod_annotation</code> is listed.</td>
+</tr>
+<tr>
+<td>Routing</td>
+<td><code>go_router ^17.<wbr>3.<wbr>0</code></td>
+</tr>
+<tr>
+<td>HTTP</td>
+<td><code>dio ^5.<wbr>4.<wbr>0</code></td>
+</tr>
+<tr>
+<td>Secure storage</td>
+<td><code>flutter_secure_storage</code> (JWT)</td>
+</tr>
+<tr>
+<td>Local cache</td>
+<td><code>hive</code> / <code>hive_flutter</code> (JSON with TTL)</td>
+</tr>
+<tr>
+<td>Preferences</td>
+<td><code>shared_preferences</code> (theme, locale)</td>
+</tr>
+<tr>
+<td>Push</td>
+<td><code>firebase_core</code>, <code>firebase_messaging</code>, <code>flutter_local_notifications</code></td>
+</tr>
+<tr>
+<td>Media</td>
+<td><code>image_picker</code> (+ Android Photo Picker), <code>permission_handler</code>, <code>image</code>, <code>file_picker</code>, <code>flutter_contacts</code></td>
+</tr>
+<tr>
+<td>Lints</td>
+<td><code>flutter_lints</code> (<code>analysis_options.<wbr>yaml</code>)</td>
+</tr>
+</tbody></table></div>
+<h2 id="folder-structure">Folder structure<a class="heading-anchor" href="#folder-structure" aria-label="Link to this section">#</a></h2>
+<div class="code-block"><div class="code-head"><span class="code-lang">Text</span></div><pre><code class="hljs">lib/
+├── main.dart                 # bootstrap + ChurchApp widget
+├── firebase_options.dart     # generated, gitignored
+├── core/                     # cross-feature infrastructure
+│   ├── api/                  # dio_client.dart, dio_retry_interceptor.dart, select_api.dart, selection_service.dart
+│   ├── cache/                # cache_manager.dart, local_cache_service.dart, tenant_cache_sync.dart
+│   ├── constants/            # app_constants.dart (base URL, all endpoint paths)
+│   ├── error/                # app_exception.dart (exception types + API error parsing)
+│   ├── l10n/                 # app_localizations.dart (hand-written en/ar strings) + helpers
+│   ├── media/                # picked_image.dart, photo picker / camera permission helpers
+│   ├── notifications/        # notification_service.dart, fcm_token_registrar.dart, inbox store, listener
+│   ├── providers/            # locale, theme, shared_preferences, cache providers
+│   ├── routing/              # app_router.dart (AppRoutes + GoRouter)
+│   ├── startup/              # splash + deferred startup helpers
+│   ├── storage/              # token_storage.dart
+│   ├── theme/                # colors, dimensions, AppTheme
+│   └── utils/                # api_image_url.dart, member_image_url.dart
+├── features/                 # one folder per business feature
+│   └── &lt;feature&gt;/
+│       ├── models/           # DTO classes with fromJson / toJson
+│       ├── providers/        # Riverpod providers
+│       ├── repositories/     # API calls through Dio
+│       ├── screens/          # pages (routes)
+│       ├── widgets/          # feature-specific widgets
+│       └── utils/            # feature helpers
+└── shared/widgets/           # reusable UI widgets (21 files)</code></pre></div>
+<p>Feature folders (Dart file count): <code>admin</code> (7), <code>attendance</code> (9), <code>auth</code> (14), <code>church</code> (1), <code>classroom</code> (7),
+<code>custom_feature</code> (16), <code>custom_field</code> (17), <code>dashboard</code> (1), <code>landing</code> (3), <code>meeting</code> (6), <code>member</code> (29),
+<code>notifications</code> (3), <code>optional_module</code> (7), <code>servant</code> (14), <code>settings</code> (8), <code>super_admin</code> (6), <code>unified_form</code> (14).</p>
+<p><strong>Why feature-first folders:</strong> each feature can be read and changed in one place. <code>core/</code> holds things every feature needs.</p>
+<h2 id="layers-inside-a-feature">Layers inside a feature<a class="heading-anchor" href="#layers-inside-a-feature" aria-label="Link to this section">#</a></h2>
+<div class="mermaid-block"><div class="mermaid-toolbar"><span>Diagram</span><button type="button" class="mermaid-expand" aria-pressed="false">Expand</button></div><pre class="mermaid">flowchart LR
+    S[&quot;Screen&lt;br/&gt;ConsumerWidget / ConsumerStatefulWidget&quot;] --&gt;|&quot;ref.watch&quot;| P[&quot;Providers&lt;br/&gt;FutureProvider, StateProvider&quot;]
+    S --&gt;|&quot;ref.read(...).create()&quot;| R[&quot;Repository&lt;br/&gt;features/x/repositories&quot;]
+    P --&gt; R
+    R --&gt;|&quot;apiCall + Dio&quot;| D[&quot;dioProvider&lt;br/&gt;core/api/dio_client.dart&quot;]
+    R --&gt; C[&quot;CacheManager / Hive&lt;br/&gt;(some features)&quot;]
+    D --&gt; API[&quot;Church.API&quot;]</pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Responsibility</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Screen</td>
+<td>Layout, user input, navigation, showing loading/error</td>
+<td><code>features/<wbr>optional_module/<wbr>screens/<wbr>stock_list_screen.<wbr>dart</code></td>
+</tr>
+<tr>
+<td>Provider</td>
+<td>Holds async data, refetches when dependencies change</td>
+<td><code>stockItemsProvider</code> in <code>optional_module_providers.<wbr>dart</code></td>
+</tr>
+<tr>
+<td>Repository</td>
+<td>One method per API call, JSON ↔ model, error mapping</td>
+<td><code>StockItemRepository</code> in <code>optional_module_repository.<wbr>dart</code></td>
+</tr>
+<tr>
+<td>Model</td>
+<td>Typed DTO with <code>fromJson</code></td>
+<td><code>StockItemDto</code> in <code>optional_module_models.<wbr>dart</code></td>
+</tr>
+</tbody></table></div>
+<h2 id="startup-libmaindart">Startup (<code>lib/<wbr>main.<wbr>dart</code>)<a class="heading-anchor" href="#startup-libmaindart" aria-label="Link to this section">#</a></h2>
+<div class="mermaid-block"><div class="mermaid-toolbar"><span>Diagram</span><button type="button" class="mermaid-expand" aria-pressed="false">Expand</button></div><pre class="mermaid">sequenceDiagram
+    participant M as main()
+    participant TS as TokenStorage
+    participant NS as NotificationService
+    participant APP as ChurchApp
+
+    M-&gt;&gt;M: configureAndroidPhotoPicker()
+    M-&gt;&gt;M: path URL strategy (web only)
+    M-&gt;&gt;M: SharedPreferences.getInstance()
+    M-&gt;&gt;TS: warmCache() (read JWT into memory)
+    M-&gt;&gt;NS: bootstrap() (Firebase, local notifications)
+    M-&gt;&gt;APP: runApp(ProviderScope(overrides: sharedPreferencesProvider))
+    APP-&gt;&gt;APP: restore session, set authStateProvider
+    APP-&gt;&gt;APP: MaterialApp.router(routerProvider), RTL for Arabic</pre></div>
+<p>If startup throws, <code>_StartupErrorApp</code> is shown instead of a blank screen.</p>
+<p><strong>Why <code>warmCache</code>:</strong> the router redirect and the Dio auth interceptor need the token synchronously on every
+navigation/request. Reading secure storage each time is slow, so the token is cached in memory.</p>
+<h2 id="state-management-patterns">State management patterns<a class="heading-anchor" href="#state-management-patterns" aria-label="Link to this section">#</a></h2>
+<p>The app uses plain Riverpod providers (no generated code):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Provider type</th>
+<th>Used for</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Provider</code></td>
+<td>Singletons (Dio, repositories, router)</td>
+<td><code>dioProvider</code>, <code>authRepositoryProvider</code>, <code>routerProvider</code></td>
+</tr>
+<tr>
+<td><code>FutureProvider</code> / <code>FutureProvider.<wbr>family</code></td>
+<td>Loading API data</td>
+<td><code>currentUserRoleProvider</code>, <code>stockItemsProvider(search)</code></td>
+</tr>
+<tr>
+<td><code>StateProvider&lt;int&gt;</code> &quot;revision&quot; / &quot;epoch&quot; counters</td>
+<td>Forcing a refetch</td>
+<td><code>stockItemsRevisionProvider</code>, <code>authSessionEpochProvider</code></td>
+</tr>
+<tr>
+<td><code>StreamProvider</code></td>
+<td>Cache-first data streams</td>
+<td>members lists (<code>cacheFirstStream</code>)</td>
+</tr>
+<tr>
+<td><code>StateNotifierProvider</code></td>
+<td>Theme and locale (3 uses)</td>
+<td><code>theme_provider.<wbr>dart</code>, <code>locale_provider.<wbr>dart</code></td>
+</tr>
+</tbody></table></div>
+<h3 id="the-revision-counter-pattern">The &quot;revision counter&quot; pattern<a class="heading-anchor" href="#the-revision-counter-pattern" aria-label="Link to this section">#</a></h3>
+<p>Instead of <code>ref.<wbr>invalidate</code>, many features keep an integer that providers watch:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">Dart</span></div><pre><code class="hljs language-dart"><span class="hljs-keyword">final</span> stockItemsRevisionProvider = StateProvider&lt;<span class="hljs-built_in">int</span>&gt;((ref) =&gt; <span class="hljs-number">0</span>);
+
+<span class="hljs-keyword">void</span> bumpStockItems(WidgetRef ref) {
+  ref.read(stockItemsRevisionProvider.notifier).state++;
+}
+
+<span class="hljs-keyword">final</span> stockItemsProvider =
+    FutureProvider.family&lt;<span class="hljs-built_in">List</span>&lt;StockItemDto&gt;, <span class="hljs-built_in">String</span>&gt;((ref, search) <span class="hljs-keyword">async</span> {
+  ref.watch(stockItemsRevisionProvider);
+  ref.watch(authSessionEpochProvider);   <span class="hljs-comment">// refetch after login/logout</span>
+  <span class="hljs-keyword">return</span> ref.read(stockItemRepositoryProvider).getItems(search: search);
+});</code></pre></div>
+<p>After a create/update/delete, the screen calls <code>bumpStockItems(ref)</code> and every list refetches. Some older
+features (for example members) use <code>ref.<wbr>invalidate(.<wbr>.<wbr>.<wbr>)</code> instead. Both work.</p>
+<h3 id="authsessionepochprovider"><code>authSessionEpochProvider</code><a class="heading-anchor" href="#authsessionepochprovider" aria-label="Link to this section">#</a></h3>
+<p>Incremented on login, logout and register. Providers that depend on &quot;who is logged in&quot; watch it, so data from the
+previous account is never shown after switching users on the same device.</p>
+<h2 id="authentication-on-the-client">Authentication on the client<a class="heading-anchor" href="#authentication-on-the-client" aria-label="Link to this section">#</a></h2>
+<p>Files: <code>features/<wbr>auth/</code> and <code>core/<wbr>storage/<wbr>token_storage.<wbr>dart</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>File</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>AuthRepository</code></td>
+<td><code>features/<wbr>auth/<wbr>repositories/<wbr>auth_repository.<wbr>dart</code></td>
+<td><code>login</code> (JSON) saves the token; register calls (multipart <code>FormData</code>, PascalCase keys); <code>logout</code>; <code>deleteAccount</code></td>
+</tr>
+<tr>
+<td><code>TokenStorage</code></td>
+<td><code>core/<wbr>storage/<wbr>token_storage.<wbr>dart</code></td>
+<td>JWT in <code>FlutterSecureStorage</code> under key <code>jwt_token</code>, plus an in-memory copy</td>
+</tr>
+<tr>
+<td><code>AuthRoleUtils</code></td>
+<td><code>features/<wbr>auth/<wbr>utils/<wbr>auth_role_utils.<wbr>dart</code></td>
+<td>Decodes the JWT payload <strong>on the device</strong> to read role, <code>ChurchId</code>, user id; <code>routeForRole</code>; UI permission helpers (<code>canManageCustomFields</code>, <code>canDeleteMeeting</code>, ...)</td>
+</tr>
+<tr>
+<td>Auth providers</td>
+<td><code>features/<wbr>auth/<wbr>providers/<wbr>auth_providers.<wbr>dart</code></td>
+<td><code>dioProvider</code>, <code>authStateProvider</code>, <code>authSessionEpochProvider</code>, <code>currentUserRoleProvider</code>, <code>currentChurchIdProvider</code>, <code>currentUserIdProvider</code>, <code>whenAuthenticated</code></td>
+</tr>
+<tr>
+<td><code>logoutSession</code></td>
+<td><code>features/<wbr>auth/<wbr>utils/<wbr>auth_session.<wbr>dart</code></td>
+<td>Clears token and data, bumps the epoch</td>
+</tr>
+<tr>
+<td><code>AccountDataCleaner</code></td>
+<td><code>features/<wbr>auth/<wbr>utils/<wbr>account_data_cleaner.<wbr>dart</code></td>
+<td>Clears local data on logout/account deletion</td>
+</tr>
+</tbody></table></div>
+<p>The client-side permission helpers only hide buttons. <strong>The server is the real authority.</strong></p>
+<h2 id="routing-coreroutingapp_routerdart">Routing (<code>core/<wbr>routing/<wbr>app_router.<wbr>dart</code>)<a class="heading-anchor" href="#routing-coreroutingapp_routerdart" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><code>AppRoutes</code> holds every path constant (<code>/<wbr>login</code>, <code>/<wbr>super-admin-home</code>, <code>/<wbr>admin-home</code>, <code>/<wbr>classrooms-home</code>, <code>/<wbr>stock</code>, ...).</li>
+<li><code>routerProvider</code> builds a <code>GoRouter</code>. On web, the initial location follows the browser URL; on mobile it is <code>/<wbr>login</code>.</li>
+<li>The global <code>redirect</code>:</li>
+</ul>
+<div class="code-block"><div class="code-head"><span class="code-lang">Dart</span></div><pre><code class="hljs language-dart"><span class="hljs-keyword">if</span> (!hasToken &amp;&amp; !onAuthPage) <span class="hljs-keyword">return</span> AppRoutes.login;
+
+<span class="hljs-keyword">if</span> (hasToken) {
+  <span class="hljs-keyword">if</span> (NotificationService.instance.takeNotificationsNavigationRequest()) {
+    <span class="hljs-keyword">if</span> (loc != AppRoutes.notifications) <span class="hljs-keyword">return</span> AppRoutes.notifications;
+  }
+  <span class="hljs-keyword">if</span> (onAuthPage) {
+    <span class="hljs-keyword">final</span> role = AuthRoleUtils.extractPrimaryRole(token);
+    <span class="hljs-keyword">return</span> AuthRoleUtils.routeForRole(role);   <span class="hljs-comment">// superadmin / admin / servant / dashboard</span>
+  }
+}
+<span class="hljs-keyword">return</span> <span class="hljs-keyword">null</span>;</code></pre></div>
+<p>The redirect checks only that a token <strong>exists</strong>, not that it is still valid. An expired token keeps the user inside
+the app until an API call fails with 401 (see <a href="08-frontend-backend-integration.html">08</a>).</p>
+<h2 id="local-cache-hive">Local cache (Hive)<a class="heading-anchor" href="#local-cache-hive" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>File</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>LocalCacheService</code></td>
+<td><code>core/<wbr>cache/<wbr>local_cache_service.<wbr>dart</code></td>
+<td>Hive box <code>local_cache_v1</code>; stores JSON with an expiry timestamp; <code>clearTenant</code></td>
+</tr>
+<tr>
+<td><code>CacheManager</code></td>
+<td><code>core/<wbr>cache/<wbr>cache_manager.<wbr>dart</code></td>
+<td><code>cacheFirstStream</code>: emit cached data immediately, then fetch from the API and emit again; tenant key helpers <code>tenant_{id}_.<wbr>.<wbr>.</code></td>
+</tr>
+<tr>
+<td><code>tenant_cache_sync.<wbr>dart</code></td>
+<td><code>core/<wbr>cache/<wbr>tenant_cache_sync.<wbr>dart</code></td>
+<td>Clears the old church&#39;s cache when <code>ChurchId</code> changes</td>
+</tr>
+</tbody></table></div>
+<p><strong>Why cache-first:</strong> church halls often have poor connectivity. Showing the last known list immediately makes the app usable offline for reading.
+Writes are <strong>not</strong> queued offline.</p>
+<h2 id="localization">Localization<a class="heading-anchor" href="#localization" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><code>core/<wbr>l10n/<wbr>app_localizations.<wbr>dart</code> is a <strong>hand-written</strong> map of English and Arabic strings accessed through getters
+(about 2,850 lines). It does not use ARB files or <code>flutter gen-l10n</code>.</li>
+<li>Locale is stored in SharedPreferences under <code>app_locale</code> (default Arabic). Arabic switches the whole app to RTL.</li>
+<li>Organization languages (<code>core/<wbr>l10n/<wbr>organization_languages.<wbr>dart</code>) mirror the church&#39;s <code>SupportedLanguages</code> on the server, used for bilingual names (<code>Name</code> / <code>NameAr</code>).</li>
+</ul>
+<h2 id="theme">Theme<a class="heading-anchor" href="#theme" aria-label="Link to this section">#</a></h2>
+<p><code>core/<wbr>theme/</code> defines colors, dimensions and <code>AppTheme</code>. Theme mode is stored under <code>app_theme_mode</code> (default light).</p>
+<h2 id="notifications">Notifications<a class="heading-anchor" href="#notifications" aria-label="Link to this section">#</a></h2>
+<p><code>core/<wbr>notifications/<wbr>notification_service.<wbr>dart</code> sets up Firebase Messaging (including a background handler), local notifications,
+and token refresh. <code>NotificationNavigationListener</code> opens the Notifications screen when a notification is tapped.</p>
+<p>The device token is <strong>not sent to the backend</strong>: <code>AppConstants.<wbr>deviceTokenEndpoint</code> is an empty string and
+<code>fcm_token_registrar.<wbr>dart</code> does nothing. So the server cannot target a user with a push today. See <a href="09-external-services-infrastructure.html">09</a>.</p>
+<h2 id="tests">Tests<a class="heading-anchor" href="#tests" aria-label="Link to this section">#</a></h2>
+<p>12 files in <code>test/</code> (listed in <a href="10-testing-and-quality.html">10</a>). They cover error mapping, picked images, some widgets and localization helpers.
+There are no tests for repositories against a fake server, or for routing.</p>
+<h2 id="what-to-read-next">What to read next<a class="heading-anchor" href="#what-to-read-next" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="08-frontend-backend-integration.html">08 — Frontend and Backend Integration</a></li>
+</ul>
+
+    </article>
+    <nav class="pager" aria-label="Previous and next"><a class="pager-prev" href="06-multi-tenancy.html"><span class="pager-label">Previous</span><span class="pager-title">Multi-Tenant Architecture (CRITICAL)</span></a><a class="pager-next" href="08-frontend-backend-integration.html"><span class="pager-label">Next</span><span class="pager-title">Frontend and Backend Integration</span></a></nav>
+    <footer class="doc-footer">
+      Generated from <a href="https://github.com/John19110/Church-management-system/blob/main/docs/architecture/07-flutter-architecture.md" target="_blank" rel="noopener noreferrer">docs/architecture/07-flutter-architecture.md</a>. Edit the Markdown, not this page.
+    </footer>
+  </main>
+  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="toc-d2"><a href="#overview">Overview</a></li><li class="toc-d2"><a href="#folder-structure">Folder structure</a></li><li class="toc-d2"><a href="#layers-inside-a-feature">Layers inside a feature</a></li><li class="toc-d2"><a href="#startup-libmaindart">Startup (lib/main.dart)</a></li><li class="toc-d2"><a href="#state-management-patterns">State management patterns</a></li><li class="toc-d3"><a href="#the-revision-counter-pattern">The &quot;revision counter&quot; pattern</a></li><li class="toc-d3"><a href="#authsessionepochprovider">authSessionEpochProvider</a></li><li class="toc-d2"><a href="#authentication-on-the-client">Authentication on the client</a></li><li class="toc-d2"><a href="#routing-coreroutingapp_routerdart">Routing (core/routing/app_router.dart)</a></li><li class="toc-d2"><a href="#local-cache-hive">Local cache (Hive)</a></li><li class="toc-d2"><a href="#localization">Localization</a></li><li class="toc-d2"><a href="#theme">Theme</a></li><li class="toc-d2"><a href="#notifications">Notifications</a></li><li class="toc-d2"><a href="#tests">Tests</a></li><li class="toc-d2"><a href="#what-to-read-next">What to read next</a></li></ul></aside>
+</div>
+<script src="../assets/vendor/mermaid.min.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

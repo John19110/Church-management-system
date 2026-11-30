@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture Decisions and Technical Debt · My Church Architecture</title>
+<meta name="description" content="This document has four parts:">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem('docs-theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-root="../">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+  <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html"><svg viewBox="0 0 32 32" aria-hidden="true" class="logo"><rect width="32" height="32" rx="8"/><path d="M16 6v20M10 12h12" stroke-width="3"/></svg><span class="brand-name">My Church</span><span class="brand-sub">Architecture</span></a>
+  <div class="search" role="search">
+    <span class="search-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+    <input type="search" id="search-input" placeholder="Search docs" autocomplete="off" spellcheck="false" aria-label="Search documentation" aria-controls="search-results" aria-expanded="false">
+    <kbd class="search-kbd">/</kbd>
+    <div class="search-results" id="search-results" role="listbox" hidden></div>
+  </div>
+  <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark theme"><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  <a class="icon-btn" href="https://github.com/John19110/Church-management-system" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository"><svg viewBox="0 0 24 24" aria-hidden="true" class="filled"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><nav aria-label="Documentation"><div class="nav-group"><p class="nav-group-title">Start here</p><ul><li><a href="../index.html"><span>Home</span></a></li><li><a href="00-system-overview.html"><span class="nav-num">00</span><span>System Overview</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Backend</p><ul><li><a href="01-backend-architecture.html"><span class="nav-num">01</span><span>Backend Architecture</span></a></li><li><a href="02-api-request-lifecycle.html"><span class="nav-num">02</span><span>API and Request Lifecycle</span></a></li><li><a href="03-business-logic-and-repositories.html"><span class="nav-num">03</span><span>Business Logic and Repository Pattern</span></a></li><li><a href="04-database-architecture.html"><span class="nav-num">04</span><span>Database Architecture</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Security</p><ul><li><a href="05-authentication-authorization.html"><span class="nav-num">05</span><span>Authentication and Authorization</span></a></li><li><a href="06-multi-tenancy.html"><span class="nav-num">06</span><span>Multi-Tenant Architecture (CRITICAL)</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Frontend</p><ul><li><a href="07-flutter-architecture.html"><span class="nav-num">07</span><span>Flutter Architecture</span></a></li><li><a href="08-frontend-backend-integration.html"><span class="nav-num">08</span><span>Frontend and Backend Integration</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Operations and quality</p><ul><li><a href="09-external-services-infrastructure.html"><span class="nav-num">09</span><span>External Services and Infrastructure</span></a></li><li><a href="10-testing-and-quality.html"><span class="nav-num">10</span><span>Testing and Quality</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Guides</p><ul><li><a href="11-developer-guide.html"><span class="nav-num">11</span><span>Developer Guide</span></a></li><li><a href="12-feature-walkthroughs.html"><span class="nav-num">12</span><span>Feature Implementation Walkthroughs</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Decisions</p><ul><li><a href="13-architecture-decisions-and-technical-debt.html" class="active" aria-current="page"><span class="nav-num">13</span><span>Architecture Decisions and Technical Debt</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Reference</p><ul><li><a href="../index.html#glossary"><span>Glossary</span></a></li></ul></div></nav><div class="nav-group nav-public"><p class="nav-group-title">Public app pages</p><ul><li><a href="../privacy-policy.html">Privacy Policy</a></li><li><a href="../account-deletion/">Account Deletion</a></li><li><a href="../images/notifications/my-church-notification.png">Notification image</a></li></ul></div></aside>
+  <div class="sidebar-backdrop" hidden></div>
+  <main id="content" class="content">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Docs</a><span aria-hidden="true">/</span><span>Decisions</span><span aria-hidden="true">/</span><span aria-current="page">Architecture Decisions and Technical Debt</span></nav>
+    <article class="doc">
+<h1 id="13--architecture-decisions-and-technical-debt">13 — Architecture Decisions and Technical Debt<a class="heading-anchor" href="#13--architecture-decisions-and-technical-debt" aria-label="Link to this section">#</a></h1>
+<p>This document has four parts:</p>
+<ol>
+<li><strong>Decisions</strong> — choices visible in the code, with the likely reason. Reasons are inferred from code and comments.</li>
+<li><strong>Confirmed issues</strong> — problems you can see by reading the code. Each has a file reference.</li>
+<li><strong>Potential risks</strong> — problems that follow from the code but were <strong>not reproduced</strong> at runtime.</li>
+<li><strong>Recommendations</strong> — suggested changes, in priority order. None of them exist yet.</li>
+</ol>
+<hr>
+<h2 id="1-architecture-decisions">1. Architecture decisions<a class="heading-anchor" href="#1-architecture-decisions" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Decision</th>
+<th>Why (inferred)</th>
+<th>Trade-off</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>D1</td>
+<td>Layered Controller → Manager → Repository → <code>ProgramContext</code>, no CQRS/MediatR</td>
+<td>Simple to learn; one place per rule</td>
+<td>Managers grow large (<code>AccountManager</code> ~930 lines, <code>MemberManager</code> ~740)</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>Shared database, tenant column (<code>ChurchId</code>) + EF global query filters</td>
+<td>One database for all churches is cheap on shared hosting</td>
+<td>Isolation depends on every query going through filters</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>Tenant from JWT claims only, written to scoped <code>TenantContextState</code></td>
+<td>Client cannot choose a tenant; DAL stays independent of <code>HttpContext</code></td>
+<td>Claims are frozen for the token lifetime</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>Fail-closed filters (<code>CurrentChurchId.<wbr>HasValue &amp;&amp; .<wbr>.<wbr>.</code>)</td>
+<td>A bug that loses the tenant shows nothing instead of everything</td>
+<td>Anonymous flows must explicitly <code>IgnoreQueryFilters</code></td>
+</tr>
+<tr>
+<td>D5</td>
+<td>Re-check the user in the DB on every authenticated request</td>
+<td>Deleted/unapproved users and church moves take effect immediately</td>
+<td>One extra query per request; roles/classrooms still not re-checked</td>
+</tr>
+<tr>
+<td>D6</td>
+<td>7-day JWT, no refresh token</td>
+<td>Simple mobile UX on unreliable networks</td>
+<td>Long window for stale roles; no server logout</td>
+</tr>
+<tr>
+<td>D7</td>
+<td>Login by phone number, user names not unique</td>
+<td>Target users identify by phone</td>
+<td>Custom <code>ApplicationUserValidator</code> needed</td>
+</tr>
+<tr>
+<td>D8</td>
+<td>Start Kestrel before migrations; DB startup gate returns 503</td>
+<td>Azure health probes vs slow remote SQL</td>
+<td>API is &quot;up&quot; but unusable for a while after start</td>
+</tr>
+<tr>
+<td>D9</td>
+<td>Migrations + schema repair at startup</td>
+<td>No separate migration pipeline; IP-blocked SQL host</td>
+<td>Startup is slower; repair code must stay idempotent; snapshot drift is tolerated (<code>PendingModelChangesWarning</code> ignored)</td>
+</tr>
+<tr>
+<td>D10</td>
+<td>EAV custom fields + JSON custom feature records</td>
+<td>Each church customizes without schema changes</td>
+<td>Weaker integrity (no FK from <code>EntityId</code>), harder reporting</td>
+</tr>
+<tr>
+<td>D11</td>
+<td>In-memory cache (<code>MemoryCacheService</code>) behind <code>ICacheService</code></td>
+<td>Cheap; abstraction allows Redis later</td>
+<td>Single instance only; key design must carry scope (see R1)</td>
+</tr>
+<tr>
+<td>D12</td>
+<td>Local disk file storage behind <code>IFileStorage</code></td>
+<td>No extra cloud service</td>
+<td>Not shared across instances; deploy cleaning risk (R5)</td>
+</tr>
+<tr>
+<td>D13</td>
+<td>Hand-written localization map</td>
+<td>No codegen step</td>
+<td>2,850-line file; no compile-time check of missing keys</td>
+</tr>
+<tr>
+<td>D14</td>
+<td>Riverpod without codegen, &quot;revision counter&quot; refresh pattern</td>
+<td>Avoids build_runner</td>
+<td>Repetitive boilerplate</td>
+</tr>
+<tr>
+<td>D15</td>
+<td>Publish only <code>Church.<wbr>API</code> and verify the package in CI</td>
+<td>A previous multi-runtimeconfig package started the wrong DLL</td>
+<td>—</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="2-confirmed-issues-from-reading-the-code">2. Confirmed issues (from reading the code)<a class="heading-anchor" href="#2-confirmed-issues-from-reading-the-code" aria-label="Link to this section">#</a></h2>
+<h3 id="security--correctness">Security / correctness<a class="heading-anchor" href="#security--correctness" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Issue</th>
+<th>Where</th>
+<th>Impact</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>C1</td>
+<td>Many cache keys omit meeting / classroom / user. <code>MeetingManager.<wbr>GetVisibleMeetings</code> and <code>GetMeetingsForSelection</code> load the <strong>caller&#39;s</strong> meeting but cache under <code>TenantRole(role, &quot;events&quot;, .<wbr>.<wbr>.<wbr>)</code>. <code>MemberManager.<wbr>GetAllAsync</code> uses <code>(&quot;scope&quot;,&quot;all&quot;)</code>; <code>MemberManager.<wbr>GetByIdAsync</code> uses <code>Tenant(&quot;members&quot;, id)</code> for all roles. <code>ClassroomManager.<wbr>GetVisibleClassrooms</code> keys only by role + meeting id parameter.</td>
+<td><code>Church.<wbr>BLL/<wbr>Manager/<wbr>Implementations/<wbr>MeetingManager.<wbr>cs</code>, <code>MemberManager.<wbr>cs</code>, <code>ClassroomManager.<wbr>cs</code>, <code>AttendanceManager.<wbr>cs</code></td>
+<td>Users of the same role in the same church can be served each other&#39;s results until the TTL expires. <code>ServantManager</code> already fixed this pattern (comment in the file).</td>
+</tr>
+<tr>
+<td>C2</td>
+<td><code>UseHsts()</code> is inside <code>if (!app.<wbr>Environment.<wbr>IsProduction())</code></td>
+<td><code>Church.<wbr>API/<wbr>Infrastructure/<wbr>DependencyInjection/<wbr>WebApplicationExtensions.<wbr>cs</code></td>
+<td>HSTS is sent in development but <strong>not</strong> in production. Looks inverted.</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>Roles, <code>MeetingId</code>, <code>ClassroomIds</code> are not re-validated after login</td>
+<td><code>AuthenticationServiceCollectionExtensions.<wbr>ValidateAccountStillAuthorizedAsync</code> (checks only existence, approval, ChurchId)</td>
+<td>Demotion or classroom reassignment takes up to 7 days to apply (until re-login). The code comment mentions &quot;demotion&quot; but the code does not check it.</td>
+</tr>
+<tr>
+<td>C4</td>
+<td>When SMTP is not configured, the full email body (with the deletion confirmation link) is logged</td>
+<td><code>Church.<wbr>API/<wbr>Infrastructure/<wbr>Email/<wbr>SmtpEmailSender.<wbr>cs</code></td>
+<td>Anyone with log access could confirm an account deletion.</td>
+</tr>
+<tr>
+<td>C5</td>
+<td>Static files under <code>/<wbr>uploads</code> and <code>/<wbr>images</code> are public with <code>Access-Control-Allow-Origin: *</code></td>
+<td><code>WebApplicationExtensions.<wbr>cs</code></td>
+<td>Member photos (children) are reachable by anyone with the URL. GUID names make guessing hard, but there is no access control.</td>
+</tr>
+<tr>
+<td>C6</td>
+<td>JWT issuer and audience are not validated</td>
+<td><code>AuthenticationServiceCollectionExtensions.<wbr>cs</code></td>
+<td>Acceptable with a unique secret; becomes a risk if the same <code>SecretKey</code> is reused elsewhere.</td>
+</tr>
+</tbody></table></div>
+<h3 id="error-handling--integration">Error handling / integration<a class="heading-anchor" href="#error-handling--integration" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Issue</th>
+<th>Where</th>
+<th>Impact</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>C7</td>
+<td>Permission denials use <code>UnauthorizedAccessException</code> → <strong>401</strong></td>
+<td>Managers (<code>MemberManager</code>, <code>StockItemManager</code>, <code>OptionalModuleManager.<wbr>EnsureModuleEnabledAsync</code>, ...) + <code>GlobalExceptionMiddleware</code></td>
+<td>Flutter shows &quot;session expired&quot; for &quot;not allowed&quot; and &quot;module disabled&quot;. Should be 403.</td>
+</tr>
+<tr>
+<td>C8</td>
+<td><code>InvalidOperationException</code> / <code>ArgumentException</code> messages are replaced by a generic message</td>
+<td><code>GlobalExceptionMiddleware.<wbr>MapException</code></td>
+<td>Business messages thrown with these types never reach the user.</td>
+</tr>
+<tr>
+<td>C9</td>
+<td><code>EditAttendanceAsync</code> throws <code>InvalidOperationException</code> for a missing session</td>
+<td><code>AttendanceManager.<wbr>cs</code></td>
+<td>Client gets 400 generic instead of 404.</td>
+</tr>
+<tr>
+<td>C10</td>
+<td>No global 401 handling in Flutter; router only checks that a token exists</td>
+<td><code>lib/<wbr>core/<wbr>api/<wbr>dio_client.<wbr>dart</code>, <code>lib/<wbr>core/<wbr>routing/<wbr>app_router.<wbr>dart</code></td>
+<td>Expired sessions are not sent back to login.</td>
+</tr>
+<tr>
+<td>C11</td>
+<td>Unmapped custom exceptions: <code>MeetingAlreadyExistsException</code>, <code>ProfileNotCompletedException</code>, <code>ServantAlreayAssigned</code></td>
+<td><code>Church.<wbr>BLL/<wbr>Exceptions/</code></td>
+<td>If ever thrown → 500. Currently unused.</td>
+</tr>
+</tbody></table></div>
+<h3 id="data--consistency">Data / consistency<a class="heading-anchor" href="#data--consistency" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Issue</th>
+<th>Where</th>
+<th>Impact</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>C12</td>
+<td>Three different image storage mechanisms</td>
+<td><code>LocalFileStorage</code> (<code>uploads/</code>, absolute URL from request host), <code>FileManager</code> (<code>{webRoot}/<wbr>{folder}</code>, relative URL), <code>MemberManager.<wbr>MapNewMemberAsync</code> (relative path <code>wwwroot/<wbr>images</code>)</td>
+<td>Confusing; <code>MemberManager</code>&#39;s path depends on the process working directory.</td>
+</tr>
+<tr>
+<td>C13</td>
+<td>Files written before the DB operation; old images not deleted</td>
+<td><code>MemberManager.<wbr>MapNewMemberAsync</code>, <code>StockItemController.<wbr>UploadImage</code></td>
+<td>Orphan files accumulate.</td>
+</tr>
+<tr>
+<td>C14</td>
+<td>Attendance edits don&#39;t recompute <code>TotalNumberOfDaysAttended</code> / <code>LastAttendanceDate</code></td>
+<td><code>AttendanceManager.<wbr>UpdateAttendanceRecords</code>, <code>AttendanceRepository.<wbr>Take</code></td>
+<td>Counters drift from records.</td>
+</tr>
+<tr>
+<td>C15</td>
+<td>Inconsistent save responsibility (some repositories save in <code>AddAsync</code>, some don&#39;t)</td>
+<td>e.g. <code>ChurchRepository.<wbr>AddAsync</code> vs <code>StockItemRepository.<wbr>AddAsync</code></td>
+<td>Easy to double-save or forget to save.</td>
+</tr>
+<tr>
+<td>C16</td>
+<td><code>ChurchRepository.<wbr>GetByIdAsync</code> includes <code>Members</code>, <code>Servants</code>, <code>Meetings</code> to read church settings</td>
+<td><code>Church.<wbr>DAL/<wbr>Repository/<wbr>Implementations/<wbr>ChurchRepository.<wbr>cs</code></td>
+<td>Loads the whole church&#39;s people just to show a name; slow as churches grow.</td>
+</tr>
+<tr>
+<td>C17</td>
+<td>Migration snapshot drift; <code>PendingModelChangesWarning</code> suppressed; startup schema repair compensates</td>
+<td><code>DatabaseServiceCollectionExtensions.<wbr>cs</code>, <code>Infrastructure/<wbr>Database/<wbr>*SchemaRepair.<wbr>cs</code>, <code>ModelSnapshotSyncTests.<wbr>cs</code></td>
+<td>New migrations can contain surprises; schema truth is split between migrations and repair code.</td>
+</tr>
+<tr>
+<td>C18</td>
+<td><code>CustomFieldValue.<wbr>EntityId</code> has no foreign key</td>
+<td><code>CustomFieldConfiguration.<wbr>cs</code></td>
+<td>Orphan values if a delete path forgets cleanup.</td>
+</tr>
+</tbody></table></div>
+<h3 id="layering--code-health">Layering / code health<a class="heading-anchor" href="#layering--code-health" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Issue</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>C19</td>
+<td>BLL depends on ASP.NET HTTP types (<code>IFormFile</code>)</td>
+<td><code>MemberAddDTO</code>, <code>MemberUpdateDTO</code>, <code>ServantAddDTO</code>, register DTOs, <code>ImageUploadValidator</code>, <code>FileManager</code></td>
+</tr>
+<tr>
+<td>C20</td>
+<td>BLL uses <code>ProgramContext</code> directly</td>
+<td><code>Church.<wbr>BLL/<wbr>Services/<wbr>AccountDeletion/<wbr>AccountDeletionService.<wbr>cs</code></td>
+</tr>
+<tr>
+<td>C21</td>
+<td>Dead code</td>
+<td><code>Church.<wbr>API/<wbr>Middlewares/<wbr>ChurchMiddleware.<wbr>cs</code>, <code>MeetingMiddleware.<wbr>cs</code> (not registered); <code>Church.<wbr>API/<wbr>Infrastructure/<wbr>Caching/<wbr>CacheDurations.<wbr>cs</code> (duplicate of <code>CacheTtls</code>); commented-out block in <code>AccountManager</code>; role names <code>Pastor</code>, <code>Secretary</code>, <code>Member</code> in <code>HttpCacheContextAccessor</code> that do not exist; unused entities <code>SpiritualCurriculum</code>, <code>Tool</code></td>
+</tr>
+<tr>
+<td>C22</td>
+<td>Naming / typos</td>
+<td><code>PassordsMissMatchException</code>, <code>ServantAlreayAssigned</code>, <code>NotFoundException.<wbr>.<wbr>cs</code>, <code>ClassroomServant .<wbr>cs</code> (space in file name), <code>RegisterServamtinAddAdmin</code>, <code>DateOFthecall</code>, <code>NumberOfDisplineMembers</code>, namespace <code>ClsssroomDtos</code>, folder <code>moble_flutter</code>, env var <code>SUN_DAYSCHOOLS_DETAILED_ERRORS</code></td>
+</tr>
+<tr>
+<td>C23</td>
+<td>Mixed namespaces</td>
+<td><code>Church.<wbr>Domain</code> (Member, Servant, Classroom), <code>Church.<wbr>DAL.<wbr>Models</code>, global namespace (<code>UnitOfWork</code>, <code>FileManager</code>, <code>MemberContact</code>, <code>ClassroomServant</code>); <code>Church.<wbr>Excel</code> uses root namespace <code>Church.<wbr>BLL.<wbr>Manager.<wbr>Implementations</code></td>
+</tr>
+<tr>
+<td>C24</td>
+<td><code>appsettings.<wbr>Development.<wbr>json.<wbr>example</code> lacks <code>SecretKey</code></td>
+<td><code>Church.<wbr>API/<wbr>appsettings.<wbr>Development.<wbr>json.<wbr>example</code> — new developers&#39; API fails to start</td>
+</tr>
+<tr>
+<td>C25</td>
+<td>Outdated docs/comments</td>
+<td>Root <code>README.<wbr>md</code> says edit <code>baseUrl</code> (app uses <code>--dart-define</code>) and that cache keys include user segments; <code>dio_client.<wbr>dart</code> comment mentions &quot;Azure SQL Serverless&quot;</td>
+</tr>
+<tr>
+<td>C26</td>
+<td>FCM half-wired</td>
+<td><code>AppConstants.<wbr>deviceTokenEndpoint = &#39;&#39;</code>; backend has no device-token endpoint or Firebase code</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="3-potential-risks-not-reproduced">3. Potential risks (not reproduced)<a class="heading-anchor" href="#3-potential-risks-not-reproduced" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Risk</th>
+<th>Reasoning</th>
+<th>How to verify</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>R1</td>
+<td><strong>Cross-meeting / cross-classroom data exposure through the cache</strong> (C1)</td>
+<td>Same key for different scopes</td>
+<td>Two Admins of different meetings in one church: call <code>GET /<wbr>api/<wbr>meetings/<wbr>visible</code> (or the members list) with A, then B, within 5 min</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>Editing church-wide rows moves them into a meeting</td>
+<td><code>ProgramContext.<wbr>ApplyMeetingId</code> stamps <code>MeetingId</code> on <strong>Modified</strong> <code>ChurchEntity</code> rows when it is null. An Admin editing a SuperAdmin-created (church-wide) stock item / custom feature would set its <code>MeetingId</code></td>
+<td>Create a stock item as SuperAdmin, edit it as Admin, check <code>MeetingId</code> in the DB</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>Duplicate writes from client retries</td>
+<td><code>DioRetryInterceptor</code> retries POST/PUT on <code>receiveTimeout</code></td>
+<td>Slow the server (breakpoint) during &quot;take attendance&quot; or stock &quot;−&quot;</td>
+</tr>
+<tr>
+<td>R4</td>
+<td>Rate limiting shared by all users</td>
+<td>Partition by <code>RemoteIpAddress</code>, no <code>UseForwardedHeaders</code>; behind Azure&#39;s front end all clients may share an address</td>
+<td>Log <code>RemoteIpAddress</code> in production</td>
+</tr>
+<tr>
+<td>R5</td>
+<td>Deploys delete uploaded images</td>
+<td>Uploads live inside the deployed folder; workflow uses <code>az webapp deploy --clean true</code></td>
+<td>Upload an image, deploy, check if the URL still works</td>
+</tr>
+<tr>
+<td>R6</td>
+<td>Attendance records for members outside the session&#39;s classroom</td>
+<td><code>TakeAttendanceAsync</code> does not check member ↔ classroom; tenant filters only limit to church/meeting(/classroom for servants on reads)</td>
+<td>Post a record with a member id from another classroom of the same meeting as an Admin</td>
+</tr>
+<tr>
+<td>R7</td>
+<td>Classroom-scoped servants and entities without <code>ClassroomId</code></td>
+<td>Generic filter scopes only entities that have <code>ClassroomId</code>; e.g. <code>Servant</code>, <code>Exam</code>, custom entities are visible meeting-wide to servants</td>
+<td>Review per entity whether meeting-wide visibility is intended</td>
+</tr>
+<tr>
+<td>R8</td>
+<td>Scale-out breaks cache and files</td>
+<td>In-memory cache and local disk are per instance</td>
+<td>Only if the App Service plan scales to &gt;1 instance</td>
+</tr>
+<tr>
+<td>R9</td>
+<td>Startup repair failure on schema changes</td>
+<td>Repair classes run raw SQL each start</td>
+<td>Test repair classes against a copy of production</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="4-recommendations-priority-order">4. Recommendations (priority order)<a class="heading-anchor" href="#4-recommendations-priority-order" aria-label="Link to this section">#</a></h2>
+<h3 id="priority-1--security-and-data-isolation">Priority 1 — security and data isolation<a class="heading-anchor" href="#priority-1--security-and-data-isolation" aria-label="Link to this section">#</a></h3>
+<ol>
+<li><strong>Fix cache keys (C1/R1).</strong> Include <code>MeetingId</code> (or <code>&quot;all&quot;</code>), and for classroom-scoped users the user id or classroom ids,
+in every scoped key — follow <code>ServantManager</code>. Or remove caching from scoped lists. Add the cache isolation test from <a href="10-testing-and-quality.html#recommended-next-tests-recommendation">10</a>.</li>
+<li><strong>Fix HSTS (C2):</strong> call <code>UseHsts()</code> in Production (keep it off in Development).</li>
+<li><strong>Stop logging email bodies (C4)</strong> when SMTP is off; log only the recipient domain.</li>
+<li><strong>Verify R5</strong> (uploads vs <code>--clean true</code>); if confirmed, move uploads outside the deploy folder (for example <code>/<wbr>home/<wbr>data</code>) or to Blob Storage via <code>IFileStorage</code>.</li>
+<li><strong>Verify R2</strong>; if confirmed, restrict <code>ApplyMeetingId</code> to <code>Added</code> entries.</li>
+</ol>
+<h3 id="priority-2--correct-error-semantics">Priority 2 — correct error semantics<a class="heading-anchor" href="#priority-2--correct-error-semantics" aria-label="Link to this section">#</a></h3>
+<ol start="6">
+<li>Introduce a <code>ForbiddenException</code> (→ 403 <code>FORBIDDEN</code>) and use it for permission/module denials instead of <code>UnauthorizedAccessException</code> (C7).</li>
+<li>Replace business <code>InvalidOperationException</code>s with <code>ValidationException</code> / <code>NotFoundException</code> (C8, C9).</li>
+<li>Flutter: on <code>UnauthorizedException</code>, clear the token and go to <code>/<wbr>login</code> (C10).</li>
+<li>Flutter: limit <code>DioRetryInterceptor</code> to <code>GET</code> (and other idempotent requests) (R3).</li>
+<li>Re-check roles (or a &quot;security stamp&quot;) in <code>OnTokenValidated</code>, or shorten token lifetime (C3).</li>
+</ol>
+<h3 id="priority-3--consistency">Priority 3 — consistency<a class="heading-anchor" href="#priority-3--consistency" aria-label="Link to this section">#</a></h3>
+<ol start="11">
+<li>Use <code>IFileStorage</code> everywhere; remove the direct write in <code>MemberManager</code> and retire <code>FileManager</code> (C12, C13).</li>
+<li>Make repositories never save; managers call <code>SaveChangesAsync</code> / <code>IUnitOfWork</code> (C15).</li>
+<li>Recompute attendance counters on edit (C14).</li>
+<li>Add <code>UseForwardedHeaders</code> configured for App Service if R4 is confirmed.</li>
+<li>Add <code>SecretKey</code> (placeholder) to <code>appsettings.<wbr>Development.<wbr>json.<wbr>example</code> (C24) and update root <code>README.<wbr>md</code> (C25).</li>
+</ol>
+<h3 id="priority-4--code-health">Priority 4 — code health<a class="heading-anchor" href="#priority-4--code-health" aria-label="Link to this section">#</a></h3>
+<ol start="16">
+<li>Delete dead code (C21) and fix names (C22) in small, separate PRs.</li>
+<li>Move <code>IFormFile</code> out of BLL DTOs (pass a stream + file name) (C19).</li>
+<li>Add a CI workflow for Flutter (<code>flutter analyze</code>, <code>flutter test</code>).</li>
+<li>Either finish FCM (device-token endpoint + server sender) or remove the registrar stub (C26).</li>
+<li>Bring the migration snapshot back in sync, then stop suppressing <code>PendingModelChangesWarning</code> (C17).</li>
+</ol>
+<h2 id="undocumented-or-lightly-documented-areas">Undocumented or lightly documented areas<a class="heading-anchor" href="#undocumented-or-lightly-documented-areas" aria-label="Link to this section">#</a></h2>
+<p>These exist in the code but are only summarized in this documentation set. Read the code directly before changing them:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Main files</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Unified forms (schema-driven forms for built-in + custom fields)</td>
+<td><code>Church.<wbr>BLL/<wbr>Manager/<wbr>Implementations/<wbr>UnifiedEntityFormManager.<wbr>cs</code>, <code>Church.<wbr>BLL/<wbr>Services/<wbr>UnifiedForms/<wbr>*</code> (<code>EntityFormSchemaRegistry</code>, <code>EntityDefaultFieldProvisioner</code>, <code>EntityColumnSyncRegistry</code>, ...), <code>lib/<wbr>features/<wbr>unified_form/</code></td>
+</tr>
+<tr>
+<td>Custom features internals (field types, permissions, references)</td>
+<td><code>CustomFeatureManager.<wbr>cs</code>, <code>Church.<wbr>BLL/<wbr>Services/<wbr>CustomFeatures/</code>, <code>lib/<wbr>features/<wbr>custom_feature/</code></td>
+</tr>
+<tr>
+<td>Custom field validation and provisioning</td>
+<td><code>CustomFieldManager.<wbr>cs</code>, <code>Church.<wbr>BLL/<wbr>Services/<wbr>CustomFields/</code>, <code>CustomFieldValidator</code></td>
+</tr>
+<tr>
+<td>Excel import/export</td>
+<td><code>Church.<wbr>Excel/<wbr>MemberExcelService.<wbr>cs</code>, <code>MemberExcelController.<wbr>cs</code>, <code>lib/<wbr>features/<wbr>member/<wbr>screens/<wbr>member_excel_screen.<wbr>dart</code></td>
+</tr>
+<tr>
+<td>Account deletion details</td>
+<td><code>AccountDeletionService.<wbr>cs</code> (~530 lines)</td>
+</tr>
+<tr>
+<td>Public IDs (join codes)</td>
+<td><code>PublicIdResolver</code>, church/meeting public id services, <code>PublicIdSchemaRepair</code></td>
+</tr>
+<tr>
+<td>Schema repair classes</td>
+<td><code>Church.<wbr>API/<wbr>Infrastructure/<wbr>Database/<wbr>*SchemaRepair.<wbr>cs</code></td>
+</tr>
+<tr>
+<td>Servant profile service</td>
+<td><code>Church.<wbr>BLL/<wbr>Application/<wbr>Servants/<wbr>ServantProfileService.<wbr>cs</code></td>
+</tr>
+<tr>
+<td>Notifications inbox (client)</td>
+<td><code>lib/<wbr>core/<wbr>notifications/<wbr>notification_inbox_store.<wbr>dart</code>, <code>lib/<wbr>features/<wbr>notifications/</code></td>
+</tr>
+</tbody></table></div>
+
+    </article>
+    <nav class="pager" aria-label="Previous and next"><a class="pager-prev" href="12-feature-walkthroughs.html"><span class="pager-label">Previous</span><span class="pager-title">Feature Implementation Walkthroughs</span></a><span></span></nav>
+    <footer class="doc-footer">
+      Generated from <a href="https://github.com/John19110/Church-management-system/blob/main/docs/architecture/13-architecture-decisions-and-technical-debt.md" target="_blank" rel="noopener noreferrer">docs/architecture/13-architecture-decisions-and-technical-debt.md</a>. Edit the Markdown, not this page.
+    </footer>
+  </main>
+  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="toc-d2"><a href="#1-architecture-decisions">1. Architecture decisions</a></li><li class="toc-d2"><a href="#2-confirmed-issues-from-reading-the-code">2. Confirmed issues (from reading the code)</a></li><li class="toc-d3"><a href="#security--correctness">Security / correctness</a></li><li class="toc-d3"><a href="#error-handling--integration">Error handling / integration</a></li><li class="toc-d3"><a href="#data--consistency">Data / consistency</a></li><li class="toc-d3"><a href="#layering--code-health">Layering / code health</a></li><li class="toc-d2"><a href="#3-potential-risks-not-reproduced">3. Potential risks (not reproduced)</a></li><li class="toc-d2"><a href="#4-recommendations-priority-order">4. Recommendations (priority order)</a></li><li class="toc-d3"><a href="#priority-1--security-and-data-isolation">Priority 1 — security and data isolation</a></li><li class="toc-d3"><a href="#priority-2--correct-error-semantics">Priority 2 — correct error semantics</a></li><li class="toc-d3"><a href="#priority-3--consistency">Priority 3 — consistency</a></li><li class="toc-d3"><a href="#priority-4--code-health">Priority 4 — code health</a></li><li class="toc-d2"><a href="#undocumented-or-lightly-documented-areas">Undocumented or lightly documented areas</a></li></ul></aside>
+</div>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

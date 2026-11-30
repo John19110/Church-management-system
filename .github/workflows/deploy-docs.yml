@@ -1,0 +1,69 @@
+# Publishes GitHub Pages: the architecture documentation website plus the existing
+# public pages in docs/ (privacy policy, account deletion, notification image),
+# which keep their current URLs.
+#
+# Requires Settings -> Pages -> Build and deployment -> Source = "GitHub Actions".
+
+name: Deploy documentation to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'docs/**'
+      - 'docs-site/**'
+      - '.github/workflows/deploy-docs.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Build documentation site
+        run: node docs-site/scripts/build.mjs --site _site
+
+      - name: Verify site contents
+        run: |
+          test -f _site/index.html
+          test -f _site/pages/06-multi-tenancy.html
+          test -f _site/assets/vendor/mermaid.min.js
+          test -f _site/privacy-policy.html
+          test -f _site/account-deletion/index.html
+          test -f _site/images/notifications/my-church-notification.png
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

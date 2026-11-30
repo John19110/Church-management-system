@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backend Architecture · My Church Architecture</title>
+<meta name="description" content="The backend is one Visual Studio solution (Church.sln) with five projects.">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem('docs-theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-root="../">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+  <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html"><svg viewBox="0 0 32 32" aria-hidden="true" class="logo"><rect width="32" height="32" rx="8"/><path d="M16 6v20M10 12h12" stroke-width="3"/></svg><span class="brand-name">My Church</span><span class="brand-sub">Architecture</span></a>
+  <div class="search" role="search">
+    <span class="search-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+    <input type="search" id="search-input" placeholder="Search docs" autocomplete="off" spellcheck="false" aria-label="Search documentation" aria-controls="search-results" aria-expanded="false">
+    <kbd class="search-kbd">/</kbd>
+    <div class="search-results" id="search-results" role="listbox" hidden></div>
+  </div>
+  <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark theme"><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  <a class="icon-btn" href="https://github.com/John19110/Church-management-system" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository"><svg viewBox="0 0 24 24" aria-hidden="true" class="filled"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><nav aria-label="Documentation"><div class="nav-group"><p class="nav-group-title">Start here</p><ul><li><a href="../index.html"><span>Home</span></a></li><li><a href="00-system-overview.html"><span class="nav-num">00</span><span>System Overview</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Backend</p><ul><li><a href="01-backend-architecture.html" class="active" aria-current="page"><span class="nav-num">01</span><span>Backend Architecture</span></a></li><li><a href="02-api-request-lifecycle.html"><span class="nav-num">02</span><span>API and Request Lifecycle</span></a></li><li><a href="03-business-logic-and-repositories.html"><span class="nav-num">03</span><span>Business Logic and Repository Pattern</span></a></li><li><a href="04-database-architecture.html"><span class="nav-num">04</span><span>Database Architecture</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Security</p><ul><li><a href="05-authentication-authorization.html"><span class="nav-num">05</span><span>Authentication and Authorization</span></a></li><li><a href="06-multi-tenancy.html"><span class="nav-num">06</span><span>Multi-Tenant Architecture (CRITICAL)</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Frontend</p><ul><li><a href="07-flutter-architecture.html"><span class="nav-num">07</span><span>Flutter Architecture</span></a></li><li><a href="08-frontend-backend-integration.html"><span class="nav-num">08</span><span>Frontend and Backend Integration</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Operations and quality</p><ul><li><a href="09-external-services-infrastructure.html"><span class="nav-num">09</span><span>External Services and Infrastructure</span></a></li><li><a href="10-testing-and-quality.html"><span class="nav-num">10</span><span>Testing and Quality</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Guides</p><ul><li><a href="11-developer-guide.html"><span class="nav-num">11</span><span>Developer Guide</span></a></li><li><a href="12-feature-walkthroughs.html"><span class="nav-num">12</span><span>Feature Implementation Walkthroughs</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Decisions</p><ul><li><a href="13-architecture-decisions-and-technical-debt.html"><span class="nav-num">13</span><span>Architecture Decisions and Technical Debt</span></a></li></ul></div><div class="nav-group"><p class="nav-group-title">Reference</p><ul><li><a href="../index.html#glossary"><span>Glossary</span></a></li></ul></div></nav><div class="nav-group nav-public"><p class="nav-group-title">Public app pages</p><ul><li><a href="../privacy-policy.html">Privacy Policy</a></li><li><a href="../account-deletion/">Account Deletion</a></li><li><a href="../images/notifications/my-church-notification.png">Notification image</a></li></ul></div></aside>
+  <div class="sidebar-backdrop" hidden></div>
+  <main id="content" class="content">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Docs</a><span aria-hidden="true">/</span><span>Backend</span><span aria-hidden="true">/</span><span aria-current="page">Backend Architecture</span></nav>
+    <article class="doc">
+<h1 id="01--backend-architecture">01 — Backend Architecture<a class="heading-anchor" href="#01--backend-architecture" aria-label="Link to this section">#</a></h1>
+<h2 id="solution-layout">Solution layout<a class="heading-anchor" href="#solution-layout" aria-label="Link to this section">#</a></h2>
+<p>The backend is one Visual Studio solution (<code>Church.<wbr>sln</code>) with five projects.</p>
+<div class="mermaid-block"><div class="mermaid-toolbar"><span>Diagram</span><button type="button" class="mermaid-expand" aria-pressed="false">Expand</button></div><pre class="mermaid">flowchart TD
+    API[&quot;Church.API&lt;br/&gt;(Web host)&quot;] --&gt; BLL[&quot;Church.BLL&lt;br/&gt;(business logic)&quot;]
+    API --&gt; EXCEL[&quot;Church.Excel&lt;br/&gt;(Excel import/export)&quot;]
+    API --&gt; DAL[&quot;Church.DAL&lt;br/&gt;(EF Core, entities)&quot;]
+    BLL --&gt; DAL
+    EXCEL --&gt; BLL
+    TESTS[&quot;Church.Tests&quot;] --&gt; API
+    TESTS --&gt; BLL
+    TESTS --&gt; EXCEL</pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Project</th>
+<th>Type</th>
+<th>References</th>
+<th>Why it is separate</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Church.<wbr>API</code></td>
+<td>ASP.NET Core Web API</td>
+<td>BLL, Excel, DAL</td>
+<td>Only project that knows about HTTP hosting, middleware, Kestrel, Swagger.</td>
+</tr>
+<tr>
+<td><code>Church.<wbr>BLL</code></td>
+<td>Class library</td>
+<td>DAL</td>
+<td>Business rules. Can be tested without a web server.</td>
+</tr>
+<tr>
+<td><code>Church.<wbr>DAL</code></td>
+<td>Class library (uses <code>Microsoft.<wbr>AspNetCore.<wbr>App</code> framework reference)</td>
+<td>—</td>
+<td>Owns the database model, migrations and tenant filters.</td>
+</tr>
+<tr>
+<td><code>Church.<wbr>Excel</code></td>
+<td>Class library</td>
+<td>BLL</td>
+<td>Keeps ClosedXML / ExcelDataReader dependencies out of the BLL. Its <code>RootNamespace</code> is <code>Church.<wbr>BLL.<wbr>Manager.<wbr>Implementations</code>, so <code>MemberExcelService</code> looks like a BLL class.</td>
+</tr>
+<tr>
+<td><code>Church.<wbr>Tests</code></td>
+<td>xUnit test project</td>
+<td>API, BLL, Excel</td>
+<td>Tests (see <a href="10-testing-and-quality.html">10</a>).</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>Note:</strong> <code>Church.<wbr>API</code> references <code>Church.<wbr>DAL</code> directly. This is needed for <code>ProgramContext</code>
+registration, migrations at startup and the JWT database check, but it also means controllers
+<em>could</em> reach the database without a manager. Today they do not.</p>
+</blockquote>
+<h2 id="folder-guide">Folder guide<a class="heading-anchor" href="#folder-guide" aria-label="Link to this section">#</a></h2>
+<h3 id="churchapi"><code>Church.<wbr>API</code><a class="heading-anchor" href="#churchapi" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Folder / file</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Program.<wbr>cs</code></td>
+<td>Composition root: registers services, builds the pipeline, starts the server, then initializes the database.</td>
+</tr>
+<tr>
+<td><code>Controllers/</code></td>
+<td>16 controllers + <code>AuthResponseHelper</code>. Thin HTTP layer.</td>
+</tr>
+<tr>
+<td><code>Infrastructure/<wbr>DependencyInjection/</code></td>
+<td>One extension class per concern (<code>AddApiServices</code>, <code>AddApplicationServices</code>, <code>AddAuthenticationServices</code>, ...). Keeps <code>Program.<wbr>cs</code> short.</td>
+</tr>
+<tr>
+<td><code>Infrastructure/<wbr>Database/</code></td>
+<td>Startup gate, migration runner, schema repair classes, diagnostics.</td>
+</tr>
+<tr>
+<td><code>Infrastructure/<wbr>DatabaseBootstrap.<wbr>cs</code></td>
+<td>Runs migrations, then the schema repair classes.</td>
+</tr>
+<tr>
+<td><code>Infrastructure/<wbr>Auth/<wbr>JwtTokenService.<wbr>cs</code></td>
+<td>Creates JWT access tokens.</td>
+</tr>
+<tr>
+<td><code>Infrastructure/<wbr>Tenant/</code></td>
+<td><code>TenantContextPopulationMiddleware</code>, <code>HttpCurrentUserContext</code>.</td>
+</tr>
+<tr>
+<td><code>Infrastructure/<wbr>Caching/</code></td>
+<td><code>MemoryCacheService</code>, <code>TenantAwareCacheKeyBuilder</code>, <code>HttpCacheContextAccessor</code>.</td>
+</tr>
+<tr>
+<td><code>Infrastructure/<wbr>Email/<wbr>SmtpEmailSender.<wbr>cs</code></td>
+<td>Sends email (account deletion), or logs it if SMTP is not configured.</td>
+</tr>
+<tr>
+<td><code>Middlewares/<wbr>GlobalExceptionMiddleware.<wbr>cs</code></td>
+<td>Turns exceptions into ProblemDetails JSON.</td>
+</tr>
+<tr>
+<td><code>Middlewares/<wbr>ChurchMiddleware.<wbr>cs</code>, <code>MeetingMiddleware.<wbr>cs</code></td>
+<td><strong>Dead code.</strong> Not registered anywhere.</td>
+</tr>
+<tr>
+<td><code>Filters/<wbr>FormDataExceptionFilter.<wbr>cs</code></td>
+<td>Extra error detail for <code>form-data</code> endpoints in development.</td>
+</tr>
+<tr>
+<td><code>Services/<wbr>Implementations/<wbr>LocalFileStorage.<wbr>cs</code></td>
+<td><code>IFileStorage</code> implementation, saves files under <code>wwwroot/<wbr>uploads</code>.</td>
+</tr>
+<tr>
+<td><code>Json/<wbr>TimeOnlyJsonConverter.<wbr>cs</code></td>
+<td>Serializes <code>TimeOnly</code> as <code>HH:mm:ss</code>.</td>
+</tr>
+<tr>
+<td><code>wwwroot/</code></td>
+<td>Uploaded images and the compliance pages (<code>account-deletion</code>, <code>privacy-policy</code>).</td>
+</tr>
+</tbody></table></div>
+<h3 id="churchbll"><code>Church.<wbr>BLL</code><a class="heading-anchor" href="#churchbll" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Manager/<wbr>Interfaces</code>, <code>Manager/<wbr>Implementations</code></td>
+<td><code>IXxxManager</code> + <code>XxxManager</code>. The core of the business logic.</td>
+</tr>
+<tr>
+<td><code>DTOS/</code></td>
+<td>Request/response classes. Some sub-folders per feature.</td>
+</tr>
+<tr>
+<td><code>Services/</code></td>
+<td>Helpers that are not tied to one entity: <code>AccountDeletion</code>, <code>Auth</code> (<code>PhoneNumberNormalizer</code>), <code>CustomFields</code>, <code>CustomFeatures</code>, <code>UnifiedForms</code>, <code>Email</code>, <code>PublicIdResolver</code>, <code>ImageUploadValidator</code>.</td>
+</tr>
+<tr>
+<td><code>Abstractions/</code></td>
+<td>Interfaces the API implements: <code>ICurrentUserContext</code>, <code>ITokenService</code>, and caching (<code>Abstractions/<wbr>Caching</code>: <code>ICacheService</code>, <code>ICacheKeyBuilder</code>, <code>ICacheContextAccessor</code>, <code>CacheTtls</code>). Note that <code>IFileStorage</code> is <strong>not</strong> here; it lives in <code>Church.<wbr>API/<wbr>Services/<wbr>Interfaces</code>, so only controllers can use it.</td>
+</tr>
+<tr>
+<td><code>Authorization/</code></td>
+<td>Policy name constants: <code>CustomFieldPolicies</code>, <code>CustomFeaturePolicies</code>, <code>OptionalModulePolicies</code>.</td>
+</tr>
+<tr>
+<td><code>OptionalModules/<wbr>PredefinedModules.<wbr>cs</code></td>
+<td>The list of optional modules (only <code>stock</code>).</td>
+</tr>
+<tr>
+<td><code>AutoMapper/<wbr>MappingProfile.<wbr>cs</code></td>
+<td>AutoMapper maps (used by some managers, not all).</td>
+</tr>
+<tr>
+<td><code>Exceptions/</code></td>
+<td>Domain exceptions mapped to HTTP codes by <code>GlobalExceptionMiddleware</code>.</td>
+</tr>
+<tr>
+<td><code>Configuration/</code>, <code>Identity/</code>, <code>Json/</code>, <code>Utilities/</code>, <code>Application/<wbr>Servants</code></td>
+<td>Options classes, user validator, helpers.</td>
+</tr>
+</tbody></table></div>
+<h3 id="churchdal"><code>Church.<wbr>DAL</code><a class="heading-anchor" href="#churchdal" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>DBcontext/<wbr>ProgramContext.<wbr>cs</code></td>
+<td>The EF Core context. <strong>Contains all tenant filters.</strong></td>
+</tr>
+<tr>
+<td><code>DBcontext/<wbr>ProgramContextFactory.<wbr>cs</code></td>
+<td>Design-time factory so <code>dotnet ef</code> can build the context.</td>
+</tr>
+<tr>
+<td><code>DBcontext/<wbr>IdentitySeeder.<wbr>cs</code></td>
+<td>Seeds the roles <code>Admin</code>, <code>Servant</code>, <code>SuperAdmin</code>.</td>
+</tr>
+<tr>
+<td><code>Abstractions/</code></td>
+<td><code>ITenantContext</code>, <code>TenantContextState</code>, <code>TenantScopes</code>.</td>
+</tr>
+<tr>
+<td><code>Models/</code></td>
+<td>Entities. Sub-folders <code>CustomFields</code>, <code>CustomFeatures</code>, <code>OptionalModules</code>.</td>
+</tr>
+<tr>
+<td><code>Configurations/</code></td>
+<td><code>IEntityTypeConfiguration&lt;T&gt;</code> classes (keys, indexes, delete behavior).</td>
+</tr>
+<tr>
+<td><code>Repository/<wbr>Interfaces</code>, <code>Repository/<wbr>Implementations</code></td>
+<td>Repositories + <code>UnitOfWork</code>.</td>
+</tr>
+<tr>
+<td><code>Infrastructure/<wbr>SqlServerResilience.<wbr>cs</code></td>
+<td>Connection-string preparation, retry settings, transient error list.</td>
+</tr>
+<tr>
+<td><code>Migrations/</code></td>
+<td>22 EF migrations + model snapshot.</td>
+</tr>
+<tr>
+<td><code>Scripts/</code></td>
+<td>Hand-run SQL scripts and <code>README-Migrations.<wbr>md</code>.</td>
+</tr>
+</tbody></table></div>
+<h2 id="startup-sequence">Startup sequence<a class="heading-anchor" href="#startup-sequence" aria-label="Link to this section">#</a></h2>
+<p><code>Program.<wbr>cs</code> is short because every concern lives in an extension method:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">C#</span></div><pre><code class="hljs language-csharp">builder.Services
+    .AddSingleton&lt;DatabaseStartupGate&gt;()
+    .AddApiServices()
+    .AddApplicationServices(builder.Configuration)
+    .AddDatabaseServices(builder.Configuration)
+    .AddIdentityServices()
+    .AddAuthenticationServices(builder.Configuration)
+    .AddAuthorizationServices()
+    .AddCorsServices(builder.Configuration, builder.Environment)
+    .AddRateLimitingServices()
+    .AddSwaggerServices();
+
+<span class="hljs-keyword">var</span> app = builder.Build();
+
+app.UseApplicationMiddleware();
+app.MapApplicationEndpoints();
+
+<span class="hljs-keyword">await</span> app.StartAsync();</code></pre></div>
+<p><strong>Why the server starts before the database is ready:</strong> Azure Linux App Service pings the container
+as soon as the process starts. Migrations and schema repair can take minutes against the remote SQL
+host. So the API starts listening first, and the database is initialized afterwards.</p>
+<div class="mermaid-block"><div class="mermaid-toolbar"><span>Diagram</span><button type="button" class="mermaid-expand" aria-pressed="false">Expand</button></div><pre class="mermaid">sequenceDiagram
+    participant P as Program.cs
+    participant K as Kestrel
+    participant G as DatabaseStartupGate
+    participant DB as SQL Server
+
+    P-&gt;&gt;K: app.StartAsync() (listening)
+    loop up to 12 attempts, 5s backoff doubling to max 60s
+        P-&gt;&gt;DB: InitializeDatabaseAsync (migrate + schema repair)
+        P-&gt;&gt;DB: SeedIdentityAsync (roles)
+        alt success
+            P-&gt;&gt;G: MarkReady()
+        else transient SQL / timeout error
+            P-&gt;&gt;G: MarkRetrying(category)
+        else permanent error
+            P-&gt;&gt;G: MarkFailed(category) and stop trying
+        end
+    end
+    Note over K,G: While the gate is not ready, /api requests get 503 DATABASE_UNAVAILABLE</pre></div>
+<p>Database initialization steps (<code>Infrastructure/<wbr>DatabaseBootstrap.<wbr>cs</code>):</p>
+<ol>
+<li><code>MigrationRunner</code> runs <code>MigrateAsync</code> and logs applied/pending migrations.</li>
+<li>Schema repair classes run in order: <code>PublicIdSchemaRepair</code>, <code>RegistrationSchemaRepair</code>,
+<code>CustomFieldSchemaRepair</code>, <code>IdentitySchemaRepair</code>, <code>ConstraintSchemaRepair</code>.
+They exist because some schema changes were applied by hand or drifted from the migration
+snapshot (see <a href="04-database-architecture.html">04</a>).</li>
+<li><code>IdentitySeeder.<wbr>SeedIdentityAsync</code> creates missing roles. A seed failure is logged and ignored.</li>
+</ol>
+<p><code>ConfigureAppServiceListening</code> binds Kestrel to <code>PORT</code> or <code>WEBSITES_PORT</code> when <code>ASPNETCORE_URLS</code>
+is not set, because the custom startup command on Linux App Service does not inherit the default URL wiring.</p>
+<h2 id="dependency-injection-map">Dependency injection map<a class="heading-anchor" href="#dependency-injection-map" aria-label="Link to this section">#</a></h2>
+<p>All registrations are in <code>Infrastructure/<wbr>DependencyInjection/</code>. Lifetimes are <strong>scoped</strong> (one per
+HTTP request) unless stated otherwise.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Registrations</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>HTTP basics</td>
+<td><code>AddProblemDetails</code>, <code>AddHttpContextAccessor</code>, controllers + <code>FormDataExceptionFilter</code>, JSON options, 8 MB multipart limit</td>
+<td><code>ApiServiceCollectionExtensions.<wbr>cs</code></td>
+</tr>
+<tr>
+<td>Tenant</td>
+<td><code>TenantContextState</code> (scoped) and <code>ITenantContext</code> → the same instance</td>
+<td><code>ApplicationServiceCollectionExtensions.<wbr>cs</code></td>
+</tr>
+<tr>
+<td>Current user</td>
+<td><code>ICurrentUserContext</code> → <code>HttpCurrentUserContext</code></td>
+<td>same</td>
+</tr>
+<tr>
+<td>Tokens</td>
+<td><code>ITokenService</code> → <code>JwtTokenService</code></td>
+<td>same</td>
+</tr>
+<tr>
+<td>Files</td>
+<td><code>IFileStorage</code> → <code>LocalFileStorage</code>, <code>IFileManager</code> → <code>FileManager</code></td>
+<td>same</td>
+</tr>
+<tr>
+<td>Email</td>
+<td><code>IEmailSender</code> → <code>SmtpEmailSender</code> (<strong>singleton</strong>)</td>
+<td>same</td>
+</tr>
+<tr>
+<td>Caching</td>
+<td><code>ICacheService</code> → <code>MemoryCacheService</code> (<strong>singleton</strong>), key builder and context accessor (scoped)</td>
+<td><code>Infrastructure/<wbr>Caching/<wbr>CachingServiceCollectionExtensions.<wbr>cs</code></td>
+</tr>
+<tr>
+<td>Repositories</td>
+<td>13 repositories (<code>AddRepositoryServices</code>) + <code>IUnitOfWork</code> → <code>UnitOfWork</code></td>
+<td><code>ApplicationServiceCollectionExtensions.<wbr>cs</code></td>
+</tr>
+<tr>
+<td>Managers</td>
+<td>15 managers (<code>AddManagerServices</code>) + <code>IMemberExcelService</code> → <code>MemberExcelService</code></td>
+<td>same</td>
+</tr>
+<tr>
+<td>Other services</td>
+<td><code>IAccountDeletionService</code>, <code>IPublicIdResolver</code>, <code>IChurchPublicIdService</code>, <code>IMeetingPublicIdService</code>, <code>UserRegistrationApprovalService</code>, <code>ICustomFieldValidator</code>, <code>CustomFieldHelper</code>, <code>IServantProfileService</code>, AutoMapper <code>MappingProfile</code></td>
+<td>same</td>
+</tr>
+<tr>
+<td>Options</td>
+<td><code>ServantProfileOptions</code> (section <code>Servants</code>), <code>AccountDeletionOptions</code>, <code>SmtpEmailOptions</code></td>
+<td>same</td>
+</tr>
+<tr>
+<td>Database</td>
+<td><code>AddDbContext&lt;ProgramContext&gt;</code> with SQL Server, retry on failure, migrations assembly <code>Church.<wbr>DAL</code></td>
+<td><code>DatabaseServiceCollectionExtensions.<wbr>cs</code></td>
+</tr>
+<tr>
+<td>Identity</td>
+<td><code>AddIdentityCore&lt;ApplicationUser&gt;</code>, roles, EF stores, custom <code>ApplicationUserValidator</code></td>
+<td><code>IdentityServiceCollectionExtensions.<wbr>cs</code></td>
+</tr>
+<tr>
+<td>Auth</td>
+<td>JWT scheme <code>jwt</code>, fallback policy, custom policies</td>
+<td><code>AuthenticationServiceCollectionExtensions.<wbr>cs</code>, <code>AuthorizationServiceCollectionExtensions.<wbr>cs</code></td>
+</tr>
+<tr>
+<td>CORS</td>
+<td>Policy <code>FlutterWeb</code></td>
+<td><code>CorsServiceCollectionExtensions.<wbr>cs</code></td>
+</tr>
+<tr>
+<td>Rate limiting</td>
+<td>Policy <code>auth</code> and a global limiter</td>
+<td><code>RateLimitingServiceCollectionExtensions.<wbr>cs</code></td>
+</tr>
+<tr>
+<td>Swagger</td>
+<td>Bearer security definition</td>
+<td><code>SwaggerServiceCollectionExtensions.<wbr>cs</code></td>
+</tr>
+</tbody></table></div>
+<p><strong>Why <code>TenantContextState</code> and <code>ITenantContext</code> are the same object:</strong> the middleware needs to <em>write</em>
+the tenant (it uses <code>TenantContextState</code>), but everything else should only <em>read</em> it (through <code>ITenantContext</code>).
+Registering both against one scoped instance gives write access in one place and read-only access everywhere else.</p>
+<h2 id="database-connection-resilience">Database connection resilience<a class="heading-anchor" href="#database-connection-resilience" aria-label="Link to this section">#</a></h2>
+<p><code>Church.<wbr>DAL/<wbr>Infrastructure/<wbr>SqlServerResilience.<wbr>cs</code> prepares the connection string and EF options:</p>
+<ul>
+<li><code>EnableRetryOnFailure</code> with max 10 retries and max 10 s delay.</li>
+<li>Connection timeout raised to at least 120 s (remote host can be slow).</li>
+<li><code>IsTransientSqlError</code> lists SQL error numbers treated as temporary (network errors, Azure SQL throttling, etc.).</li>
+</ul>
+<p>Because retries are enabled, <strong>manual transactions must run inside an execution strategy</strong>. That is why
+<code>UnitOfWork.<wbr>ExecuteInTransactionAsync</code> uses <code>CreateExecutionStrategy()</code> (see <a href="03-business-logic-and-repositories.html">03</a>).</p>
+<h2 id="configuration-keys">Configuration keys<a class="heading-anchor" href="#configuration-keys" aria-label="Link to this section">#</a></h2>
+<p>Only key names are listed. Values are never stored in this documentation.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Used by</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ConnectionStrings:cs</code></td>
+<td><code>DatabaseServiceCollectionExtensions</code></td>
+<td>Empty in committed <code>appsettings.<wbr>json</code>. Set locally in gitignored <code>appsettings.<wbr>Development.<wbr>json</code> or as an Azure app setting.</td>
+</tr>
+<tr>
+<td><code>SecretKey</code></td>
+<td><code>AuthenticationServiceCollectionExtensions</code>, <code>JwtTokenService</code></td>
+<td>Must be at least 32 bytes or startup fails.</td>
+</tr>
+<tr>
+<td><code>Cors:AllowedOrigins</code></td>
+<td><code>CorsServiceCollectionExtensions</code></td>
+<td>Required outside Development.</td>
+</tr>
+<tr>
+<td><code>DetailedErrors</code></td>
+<td><code>FormDataExceptionFilter</code></td>
+<td>Adds stack traces to form-data errors.</td>
+</tr>
+<tr>
+<td><code>AccountDeletion:PublicBaseUrl</code>, <code>TokenLifetimeHours</code>, <code>SupportEmail</code></td>
+<td><code>AccountDeletionService</code></td>
+<td>Link base for deletion emails.</td>
+</tr>
+<tr>
+<td><code>Smtp:Host</code>, <code>Port</code>, <code>EnableSsl</code>, <code>UserName</code>, <code>Password</code>, <code>FromAddress</code>, <code>FromDisplayName</code></td>
+<td><code>SmtpEmailSender</code></td>
+<td>Empty host means &quot;log instead of send&quot;.</td>
+</tr>
+<tr>
+<td><code>Swagger:EnableInProduction</code></td>
+<td><code>SwaggerServiceCollectionExtensions</code></td>
+<td>Swagger is off in Production by default.</td>
+</tr>
+<tr>
+<td><code>Servants</code> section</td>
+<td><code>ServantProfileOptions</code></td>
+<td>Servant profile behavior.</td>
+</tr>
+</tbody></table></div>
+<p>Local files <code>appsettings.<wbr>Development.<wbr>json</code> and <code>appsettings.<wbr>Production.<wbr>json</code> are gitignored and must stay that way.</p>
+<h2 id="what-to-read-next">What to read next<a class="heading-anchor" href="#what-to-read-next" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="02-api-request-lifecycle.html">02 — API and Request Lifecycle</a></li>
+<li><a href="03-business-logic-and-repositories.html">03 — Business Logic and Repositories</a></li>
+</ul>
+
+    </article>
+    <nav class="pager" aria-label="Previous and next"><a class="pager-prev" href="00-system-overview.html"><span class="pager-label">Previous</span><span class="pager-title">System Overview</span></a><a class="pager-next" href="02-api-request-lifecycle.html"><span class="pager-label">Next</span><span class="pager-title">API and Request Lifecycle</span></a></nav>
+    <footer class="doc-footer">
+      Generated from <a href="https://github.com/John19110/Church-management-system/blob/main/docs/architecture/01-backend-architecture.md" target="_blank" rel="noopener noreferrer">docs/architecture/01-backend-architecture.md</a>. Edit the Markdown, not this page.
+    </footer>
+  </main>
+  <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="toc-d2"><a href="#solution-layout">Solution layout</a></li><li class="toc-d2"><a href="#folder-guide">Folder guide</a></li><li class="toc-d3"><a href="#churchapi">Church.API</a></li><li class="toc-d3"><a href="#churchbll">Church.BLL</a></li><li class="toc-d3"><a href="#churchdal">Church.DAL</a></li><li class="toc-d2"><a href="#startup-sequence">Startup sequence</a></li><li class="toc-d2"><a href="#dependency-injection-map">Dependency injection map</a></li><li class="toc-d2"><a href="#database-connection-resilience">Database connection resilience</a></li><li class="toc-d2"><a href="#configuration-keys">Configuration keys</a></li><li class="toc-d2"><a href="#what-to-read-next">What to read next</a></li></ul></aside>
+</div>
+<script src="../assets/vendor/mermaid.min.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

@@ -8,12 +8,12 @@ from the code, it is marked **Unverified** or **Unknown**. When the text recomme
 that does not exist yet, it is marked **Recommendation**.
 
 > Snapshot date: 2026-11-30. Backend: .NET 10 / EF Core 10.0.11. Flutter: Dart SDK >= 3.10, Riverpod 2.
+> The code described here is commit `d826d42` on `main`, which includes the startup database gate
+> (`Church.API/Infrastructure/Database/DatabaseStartupGate.cs`) described in [01](01-backend-architecture.md)
+> and [02](02-api-request-lifecycle.md).
 >
-> The snapshot is the **working copy**, including changes that were not committed yet:
-> `Church.API/Program.cs`, `WebApplicationExtensions.cs`, `AuthenticationServiceCollectionExtensions.cs`
-> and the new `Church.API/Infrastructure/Database/DatabaseStartupGate.cs` (the startup database gate and
-> retry loop). If those changes are discarded, the startup and "503 DATABASE_UNAVAILABLE" sections in
-> [01](01-backend-architecture.md) and [02](02-api-request-lifecycle.md) will no longer match the code.
+> These docs are also published as a website: <https://john19110.github.io/Church-management-system/>
+> (generated from these Markdown files by `docs-site/`; see `docs-site/README.md`).
 
 ---
 
@@ -129,4 +129,7 @@ flowchart LR
   and it says cache keys include user segments (most keys do not; see [doc 13](13-architecture-decisions-and-technical-debt.md)).
 - `Church.DAL/Scripts/README-Migrations.md` explains how to apply migrations when the hosted SQL server blocks your IP.
 - `TEST_COVERAGE_REPORT.md`, `CUSTOM_FIELDS_TEST_PLAN.md`, `CUSTOM_FEATURES_TEST_PLAN.md` cover custom fields/features testing.
-- `docs/index.html`, `docs/privacy-policy`, `docs/account-deletion` are public web pages, not developer docs.
+- `docs/privacy-policy.html`, `docs/privacy-policy/`, `docs/account-deletion/` and `docs/images/` are public web pages
+  and assets, not developer docs. They are published unchanged at the same URLs by the GitHub Pages workflow
+  (`.github/workflows/deploy-docs.yml`). The site root now shows this documentation instead of `docs/index.html`
+  (the old "Public assets" link list); its links are in the website sidebar under "Public app pages".
