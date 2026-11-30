@@ -2,9 +2,11 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
 using Church.DAL.DBcontext;
+using Church.DAL.Infrastructure;
 using Church.DAL.Models;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 
@@ -105,9 +107,8 @@ namespace Church.API.Infrastructure.DependencyInjection
         }
 
         /// <summary>
-        /// Re-checks the database on every authenticated request. Nested scope is required
-        /// because the JWT bearer handler is not itself a request-scoped consumer of
-        /// <see cref="ProgramContext"/>.
+        /// Re-checks the database on every authenticated request using the request-scoped
+        /// <see cref="ProgramContext"/> (auth runs inside the HTTP request scope).
         /// </summary>
         private static async Task ValidateAccountStillAuthorizedAsync(TokenValidatedContext context)
         {
@@ -122,33 +123,71 @@ namespace Church.API.Infrastructure.DependencyInjection
                 return;
             }
 
-            await using var scope = context.HttpContext.RequestServices.CreateAsyncScope();
-            var db = scope.ServiceProvider.GetRequiredService<ProgramContext>();
-            var account = await db.Users
-                .AsNoTracking()
-                .IgnoreQueryFilters()
-                .Where(u => u.Id == userId)
-                .Select(u => new { u.IsApproved, u.RegistrationStatus, u.ChurchId })
-                .FirstOrDefaultAsync(context.HttpContext.RequestAborted);
-
-            if (account is null)
+            try
             {
-                context.Fail("Account no longer exists.");
-                return;
+                // Use the ambient request scope. A nested CreateAsyncScope() previously raced DI
+                // activation for ProgramContext during JWT processing and surfaced as
+                // InvalidCastException (RuntimeMethodInfo → ConstructorInfo) on authenticated calls.
+                var db = context.HttpContext.RequestServices.GetRequiredService<ProgramContext>();
+                var account = await db.Users
+                    .AsNoTracking()
+                    .IgnoreQueryFilters()
+                    .Where(u => u.Id == userId)
+                    .Select(u => new { u.IsApproved, u.RegistrationStatus, u.ChurchId })
+                    .FirstOrDefaultAsync(context.HttpContext.RequestAborted);
+
+                if (account is null)
+                {
+                    context.Fail("Account no longer exists.");
+                    return;
+                }
+
+                if (!account.IsApproved || account.RegistrationStatus != RegistrationStatus.Approved)
+                {
+                    context.Fail("Account is no longer approved.");
+                    return;
+                }
+
+                var tokenChurchId = FindClaimValue(context.Principal, "ChurchId", "churchId");
+                if (!int.TryParse(tokenChurchId, out var claimChurchId)
+                    || account.ChurchId != claimChurchId)
+                {
+                    context.Fail("Church assignment has changed; sign in again.");
+                }
+            }
+            catch (Exception ex) when (IsDatabaseConnectivityFailure(ex))
+            {
+                // Let GlobalExceptionMiddleware map this to DATABASE_UNAVAILABLE / DATABASE_ERROR.
+                // Do not context.Fail() — that becomes a generic 401 and hides the real outage.
+                context.HttpContext.RequestServices
+                    .GetService<ILoggerFactory>()
+                    ?.CreateLogger("Church.API.Auth.TokenValidation")
+                    .LogError(ex, "JWT re-validation query failed due to database connectivity.");
+                throw;
+            }
+        }
+
+        private static bool IsDatabaseConnectivityFailure(Exception exception)
+        {
+            for (var ex = exception; ex != null; ex = ex.InnerException)
+            {
+                if (ex is SqlException sql &&
+                    sql.Errors.Cast<SqlError>().Any(e => SqlServerResilience.IsTransientSqlError(e.Number)))
+                {
+                    return true;
+                }
+
+                if (ex is SqlException)
+                    return true;
+
+                if (ex is InvalidOperationException invalidOp &&
+                    invalidOp.Message.Contains("transient failure", StringComparison.OrdinalIgnoreCase))
+                {
+                    return true;
+                }
             }
 
-            if (!account.IsApproved || account.RegistrationStatus != RegistrationStatus.Approved)
-            {
-                context.Fail("Account is no longer approved.");
-                return;
-            }
-
-            var tokenChurchId = FindClaimValue(context.Principal, "ChurchId", "churchId");
-            if (!int.TryParse(tokenChurchId, out var claimChurchId)
-                || account.ChurchId != claimChurchId)
-            {
-                context.Fail("Church assignment has changed; sign in again.");
-            }
+            return false;
         }
 
         private static string? FindClaimValue(ClaimsPrincipal? principal, params string[] types)

@@ -402,6 +402,16 @@ All production secrets are configured in **Azure Portal → App Service `mychurc
 
 Do **not** set `SCM_DO_BUILD_DURING_DEPLOYMENT` — the ZIP is already `dotnet publish` output. Do **not** set `WEBSITE_RUN_FROM_PACKAGE` for this `az webapp deploy --type zip` flow.
 
+### SQL firewall (required)
+
+Production SQL is MonsterASP (`db66355.public.databaseasp.net`). App Service lives in **Germany West Central** and reaches SQL over the public internet. If MonsterASP blocks Azure outbound IPs, every API call fails with `DATABASE_ERROR` / connection timeout.
+
+Allowlist **all** `possibleOutboundIpAddresses` for `mychurchwebapp` in the MonsterASP firewall / remote access panel:
+
+```bash
+az webapp show -g mychurchwebapp_group -n mychurchwebapp --query possibleOutboundIpAddresses -o tsv
+```
+
 `appsettings.Production.json` is gitignored and is **not** part of the deployment package; the workflow fails the build if it ever appears in the publish output.
 
 ### Notes

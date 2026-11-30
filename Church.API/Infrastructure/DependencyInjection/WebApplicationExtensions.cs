@@ -1,3 +1,4 @@
+using Church.API.Infrastructure.Database;
 using Church.API.Infrastructure.Tenant;
 using Church.API.Middlewares;
 using Church.DAL.DBcontext;
@@ -43,6 +44,31 @@ namespace Church.API.Infrastructure.DependencyInjection
         {
             // Must be first so it catches exceptions from all middleware/controllers.
             app.UseMiddleware<GlobalExceptionMiddleware>();
+
+            // While EF migrate/repair is retrying (e.g. Azure→SQL timeout), fail API calls fast
+            // with 503 instead of letting every request hang on ConnectTimeout × EF retries.
+            // Static compliance pages and GET / stay available for platform probes.
+            app.Use(async (context, next) =>
+            {
+                var gate = context.RequestServices.GetRequiredService<DatabaseStartupGate>();
+                if (!gate.IsReady && context.Request.Path.StartsWithSegments("/api"))
+                {
+                    const int serviceUnavailable = 503;
+                    context.Response.StatusCode = serviceUnavailable;
+                    context.Response.ContentType = "application/problem+json; charset=utf-8";
+                    await context.Response.WriteAsJsonAsync(new Dictionary<string, object?>
+                    {
+                        ["type"] = "DATABASE_UNAVAILABLE",
+                        ["title"] = "A database error occurred. Please try again later or contact support.",
+                        ["status"] = serviceUnavailable,
+                        ["detail"] = "A database error occurred. Please try again later or contact support.",
+                        ["databaseStatus"] = gate.Status
+                    });
+                    return;
+                }
+
+                await next();
+            });
 
             // CSP is intentionally omitted here: the API also serves static privacy/deletion
             // pages, and a wrong policy would break them. CSP belongs on the Flutter Web host.
