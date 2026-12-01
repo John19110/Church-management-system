@@ -84,7 +84,7 @@ namespace Church.API.Controllers
         [Produces(MediaTypeNames.Application.Json)]
         public async Task<ActionResult<StockItemReadDto>> UploadImage(
             int id,
-            IFormFile image,
+            [FromForm] IFormFile image,
             CancellationToken ct)
         {
             if (id <= 0) return BadRequest("Stock item id must be a positive integer.");

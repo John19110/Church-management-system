@@ -1,6 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 using Church.BLL.Abstractions;
+using Church.BLL.Utilities;
 using Church.BLL.DTOS.AccountDtos;
 using Church.BLL.Exceptions;
 using Church.BLL.Services.Auth;
@@ -499,17 +500,27 @@ namespace Church.BLL.Services.AccountDeletion
 
             var root = Path.GetFullPath(webRootPath);
             var imagesRoot = Path.GetFullPath(Path.Combine(root, "images"));
-            var uploadsRoot = Path.GetFullPath(Path.Combine(root, "uploads"));
+            var legacyUploads = Path.GetFullPath(Path.Combine(root, "uploads"));
+            var persistentUploads = Path.GetFullPath(
+                UploadStorageLocation.ResolveRoot(webRootPath, contentRootPath: null));
             foreach (var fileKey in fileNames)
             {
                 DeleteIfContained(
                     imagesRoot,
                     Path.Combine(imagesRoot, Path.GetFileName(fileKey)));
                 DeleteIfContained(
-                    uploadsRoot,
+                    legacyUploads,
                     Path.Combine(
-                        uploadsRoot,
+                        legacyUploads,
                         fileKey.Replace('/', Path.DirectorySeparatorChar)));
+                if (!string.Equals(persistentUploads, legacyUploads, StringComparison.OrdinalIgnoreCase))
+                {
+                    DeleteIfContained(
+                        persistentUploads,
+                        Path.Combine(
+                            persistentUploads,
+                            fileKey.Replace('/', Path.DirectorySeparatorChar)));
+                }
             }
         }
 

@@ -45,6 +45,7 @@ class StockItemDto {
   final String? description;
   final String? descriptionAr;
   final int amount;
+  final String? imageFileName;
   final String? imageUrl;
   final DateTime? createdAtUtc;
   final DateTime? updatedAtUtc;
@@ -56,26 +57,45 @@ class StockItemDto {
     this.description,
     this.descriptionAr,
     required this.amount,
+    this.imageFileName,
     this.imageUrl,
     this.createdAtUtc,
     this.updatedAtUtc,
   });
 
+  /// Prefer the API URL. Fall back to the storage key (`stock/{guid}.ext`) so a
+  /// row that only has a file name still resolves under `/uploads`.
+  String? get displayImageUrl {
+    final raw = imageUrl?.trim();
+    if (raw != null && raw.isNotEmpty) return raw;
+    final file = imageFileName?.trim();
+    if (file == null || file.isEmpty) return null;
+    return file;
+  }
+
   factory StockItemDto.fromJson(Map<String, dynamic> json) {
     return StockItemDto(
-      id: json['id'] as int? ?? 0,
+      id: json['id'] as int? ?? json['Id'] as int? ?? 0,
       name: json['name'] as String? ?? '',
       nameAr: json['nameAr'] as String?,
       description: json['description'] as String?,
       descriptionAr: json['descriptionAr'] as String?,
       amount: json['amount'] as int? ?? 0,
-      imageUrl: json['imageUrl'] as String?,
+      imageFileName: _string(json, 'imageFileName', 'ImageFileName'),
+      imageUrl: _string(json, 'imageUrl', 'ImageUrl'),
       createdAtUtc: DateTime.tryParse(json['createdAtUtc'] as String? ?? ''),
       updatedAtUtc: DateTime.tryParse(json['updatedAtUtc'] as String? ?? ''),
     );
   }
 
-  StockItemDto copyWith({int? amount, String? imageUrl}) {
+  static String? _string(Map<String, dynamic> json, String camel, String pascal) {
+    final value = json[camel] ?? json[pascal];
+    if (value == null) return null;
+    final text = value.toString().trim();
+    return text.isEmpty ? null : text;
+  }
+
+  StockItemDto copyWith({int? amount, String? imageFileName, String? imageUrl}) {
     return StockItemDto(
       id: id,
       name: name,
@@ -83,6 +103,7 @@ class StockItemDto {
       description: description,
       descriptionAr: descriptionAr,
       amount: amount ?? this.amount,
+      imageFileName: imageFileName ?? this.imageFileName,
       imageUrl: imageUrl ?? this.imageUrl,
       createdAtUtc: createdAtUtc,
       updatedAtUtc: updatedAtUtc,

@@ -45,8 +45,21 @@ String? resolveApiImageUrl(String? raw) {
     return _joinBaseUrl('/$value');
   }
 
+  // LocalFileStorage keys are "{folder}/{guid}.ext". These are not registration
+  // photos; mapping them to /images/ requests a file that was never written there.
+  if (_isUploadFolderKey(value)) {
+    return _joinBaseUrl('/uploads/$value');
+  }
+
   // Bare file name from legacy rows — registration photos live under /images/.
   return _joinBaseUrl('/images/$value');
+}
+
+bool _isUploadFolderKey(String value) {
+  final normalized = value.toLowerCase();
+  return normalized.startsWith('members/') ||
+      normalized.startsWith('servants/') ||
+      normalized.startsWith('stock/');
 }
 
 String _joinBaseUrl(String path) {

@@ -180,4 +180,34 @@ public sealed class StockItemManagerTests
         Assert.Equal(10, restored!.Amount);
         Assert.Equal("Cups", restored.Name);
     }
+
+    [Fact]
+    public async Task Image_url_is_normalized_and_missing_images_stay_null()
+    {
+        var (connection, db, _, _, modules, stock) = await CreateAsync();
+        await using var _ = connection;
+        await using var __ = db;
+
+        await modules.SetEnabledAsync(PredefinedModules.Stock, true);
+        var created = await stock.CreateAsync(new StockItemCreateDto
+        {
+            Name = "Candles",
+            Amount = 1
+        });
+
+        Assert.Null(created.ImageUrl);
+        Assert.Null(created.ImageFileName);
+
+        await stock.UpdateImageAsync(
+            created.Id,
+            "stock/candle.jpg",
+            "http://127.0.0.1:5000/uploads/stock/candle.jpg");
+
+        var withImage = await stock.GetByIdAsync(created.Id);
+        Assert.Equal("stock/candle.jpg", withImage!.ImageFileName);
+        Assert.Equal("/uploads/stock/candle.jpg", withImage.ImageUrl);
+
+        var listed = await stock.GetAllAsync();
+        Assert.Equal("/uploads/stock/candle.jpg", Assert.Single(listed).ImageUrl);
+    }
 }

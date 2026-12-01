@@ -1,9 +1,12 @@
 using Church.API.Infrastructure.Database;
 using Church.API.Infrastructure.Tenant;
 using Church.API.Middlewares;
+using Church.BLL.Utilities;
 using Church.DAL.DBcontext;
 using Church.DAL.Models;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.StaticFiles;
+using Microsoft.Extensions.FileProviders;
 
 namespace Church.API.Infrastructure.DependencyInjection
 {
@@ -124,24 +127,14 @@ namespace Church.API.Infrastructure.DependencyInjection
                 await next();
             });
 
+            // Persistent uploads (outside the deploy folder) must be registered before the
+            // wwwroot provider. A missing file falls through, so legacy wwwroot/uploads
+            // files are still served by the middleware below.
+            UsePersistentUploadFiles(app);
+
             app.UseStaticFiles(new StaticFileOptions
             {
-                OnPrepareResponse = ctx =>
-                {
-                    // UseStaticFiles short-circuits before UseCors. Flutter Web loads member/
-                    // servant images cross-origin from this API host, so public asset paths need
-                    // an ACAO header here. These paths are intentionally public read-only files.
-                    var path = ctx.Context.Request.Path.Value ?? string.Empty;
-                    if (path.StartsWith("/uploads", StringComparison.OrdinalIgnoreCase) ||
-                        path.StartsWith("/images", StringComparison.OrdinalIgnoreCase) ||
-                        path.StartsWith("/account-deletion", StringComparison.OrdinalIgnoreCase) ||
-                        path.StartsWith("/privacy-policy", StringComparison.OrdinalIgnoreCase))
-                    {
-                        ctx.Context.Response.Headers["Access-Control-Allow-Origin"] = "*";
-                        ctx.Context.Response.Headers["Access-Control-Allow-Headers"] = "*";
-                        ctx.Context.Response.Headers["Access-Control-Allow-Methods"] = "GET, HEAD, OPTIONS";
-                    }
-                }
+                OnPrepareResponse = PreparePublicAssetHeaders
             });
 
             // Before authentication so OPTIONS preflight succeeds without a JWT.
@@ -174,6 +167,63 @@ namespace Church.API.Infrastructure.DependencyInjection
                 .AllowAnonymous();
 
             return app;
+        }
+
+        /// <summary>
+        /// Serves <c>/uploads</c> from the deploy-safe directory when that directory is
+        /// not already <c>wwwroot/uploads</c>. Missing files call the next middleware.
+        /// </summary>
+        private static void UsePersistentUploadFiles(WebApplication app)
+        {
+            var webRoot = app.Environment.WebRootPath
+                ?? Path.Combine(app.Environment.ContentRootPath, "wwwroot");
+            string uploadsRoot;
+            try
+            {
+                uploadsRoot = UploadStorageLocation.ResolveRoot(webRoot, app.Environment.ContentRootPath);
+                Directory.CreateDirectory(uploadsRoot);
+            }
+            catch (Exception ex)
+            {
+                app.Logger.LogError(
+                    ex,
+                    "Upload directory could not be created. Newly uploaded images will not be saved.");
+                return;
+            }
+
+            var legacyUploads = Path.GetFullPath(Path.Combine(webRoot, "uploads"));
+            var persistent = Path.GetFullPath(uploadsRoot);
+            if (string.Equals(
+                    persistent.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar),
+                    legacyUploads.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar),
+                    StringComparison.OrdinalIgnoreCase))
+            {
+                return;
+            }
+
+            app.UseStaticFiles(new StaticFileOptions
+            {
+                FileProvider = new PhysicalFileProvider(persistent),
+                RequestPath = "/uploads",
+                OnPrepareResponse = PreparePublicAssetHeaders
+            });
+        }
+
+        private static void PreparePublicAssetHeaders(StaticFileResponseContext ctx)
+        {
+            // UseStaticFiles short-circuits before UseCors. Flutter Web loads member/
+            // servant/stock images cross-origin from this API host, so public asset paths need
+            // an ACAO header here. These paths are intentionally public read-only files.
+            var path = ctx.Context.Request.Path.Value ?? string.Empty;
+            if (path.StartsWith("/uploads", StringComparison.OrdinalIgnoreCase) ||
+                path.StartsWith("/images", StringComparison.OrdinalIgnoreCase) ||
+                path.StartsWith("/account-deletion", StringComparison.OrdinalIgnoreCase) ||
+                path.StartsWith("/privacy-policy", StringComparison.OrdinalIgnoreCase))
+            {
+                ctx.Context.Response.Headers["Access-Control-Allow-Origin"] = "*";
+                ctx.Context.Response.Headers["Access-Control-Allow-Headers"] = "*";
+                ctx.Context.Response.Headers["Access-Control-Allow-Methods"] = "GET, HEAD, OPTIONS";
+            }
         }
 
         private static void MapAnonymousHtmlFile(

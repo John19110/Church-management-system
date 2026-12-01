@@ -4,6 +4,7 @@ using Church.BLL.DTOS.OptionalModules;
 using Church.BLL.Exceptions;
 using Church.BLL.Manager.Interfaces;
 using Church.BLL.OptionalModules;
+using Church.BLL.Utilities;
 using Church.DAL.Abstractions;
 using Church.DAL.Models.OptionalModules;
 using Church.DAL.Repository.Interfaces;
@@ -202,7 +203,8 @@ namespace Church.BLL.Manager.Implementations
                 Description = item.Description,
                 DescriptionAr = item.DescriptionAr,
                 Amount = item.Amount,
-                ImageUrl = item.ImageUrl,
+                ImageFileName = item.ImageFileName,
+                ImageUrl = ImageUrlNormalizer.ToPublicRelativePath(item.ImageUrl, item.ImageFileName),
                 CreatedAtUtc = item.CreatedAtUtc,
                 UpdatedAtUtc = item.UpdatedAtUtc
             };

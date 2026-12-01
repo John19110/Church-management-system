@@ -198,7 +198,8 @@ class _StockListScreenState extends ConsumerState<StockListScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
                                   AppNetworkAvatar(
-                                    imageUrl: item.imageUrl,
+                                    imageUrl: item.displayImageUrl,
+                                    debugTag: 'stock-list-${item.id}',
                                     radius: 28,
                                     placeholder: const Icon(
                                       Icons.inventory_2_outlined,

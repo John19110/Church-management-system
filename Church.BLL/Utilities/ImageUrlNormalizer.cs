@@ -19,8 +19,7 @@ public static class ImageUrlNormalizer
         if (fileName.StartsWith('/'))
             return fileName;
 
-        if (fileName.StartsWith("members/", StringComparison.OrdinalIgnoreCase) ||
-            fileName.StartsWith("servants/", StringComparison.OrdinalIgnoreCase))
+        if (IsKnownUploadKey(fileName))
             return $"/uploads/{fileName}";
 
         // Registration photos are stored under wwwroot/images via FileManager.
@@ -47,6 +46,16 @@ public static class ImageUrlNormalizer
             trimmed.StartsWith("images/", StringComparison.OrdinalIgnoreCase))
             return $"/{trimmed}";
 
+        // LocalFileStorage keys are "{folder}/{guid}.ext" (stock, members, servants).
+        // Leaving them bare makes clients treat them as registration photos under /images/.
+        if (IsKnownUploadKey(trimmed))
+            return $"/uploads/{trimmed}";
+
         return trimmed;
     }
+
+    private static bool IsKnownUploadKey(string value) =>
+        value.StartsWith("members/", StringComparison.OrdinalIgnoreCase) ||
+        value.StartsWith("servants/", StringComparison.OrdinalIgnoreCase) ||
+        value.StartsWith("stock/", StringComparison.OrdinalIgnoreCase);
 }

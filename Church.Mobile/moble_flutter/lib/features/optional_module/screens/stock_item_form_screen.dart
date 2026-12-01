@@ -160,7 +160,7 @@ class _StockItemFormScreenState extends ConsumerState<StockItemFormScreen> {
           : (item.descriptionAr ?? '');
       _description.text = seededDescription;
       _amount.text = '${item.amount}';
-      _existingImageUrl = item.imageUrl;
+      _existingImageUrl = item.displayImageUrl;
       _seeded = true;
     });
   }
@@ -220,6 +220,7 @@ class _StockItemFormScreenState extends ConsumerState<StockItemFormScreen> {
                             )
                           : AppNetworkAvatar(
                               imageUrl: _existingImageUrl,
+                              debugTag: 'stock-form',
                               radius: 48,
                               placeholder: const Icon(
                                 Icons.inventory_2_outlined,

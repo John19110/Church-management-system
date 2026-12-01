@@ -1,30 +1,23 @@
 using Church.API.Services.Interfaces;
 using Church.BLL.Services;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Church.BLL.Utilities;
 
 namespace Church.API.Services.Implementations
 {
     public class LocalFileStorage : IFileStorage
     {
         private readonly IWebHostEnvironment _env;
-        private readonly IHttpContextAccessor _http;
 
-        public LocalFileStorage(IWebHostEnvironment env, IHttpContextAccessor http)
+        public LocalFileStorage(IWebHostEnvironment env)
         {
             _env = env;
-            _http = http;
         }
 
-        public async Task<string> SaveImageAsync(IFormFile file, CancellationToken ct = default,string foldername=default)
+        public async Task<string> SaveImageAsync(IFormFile file, CancellationToken ct = default, string foldername = default)
         {
             var ext = await ImageUploadValidator.ValidateAndGetExtensionAsync(file);
 
-            var webRoot = _env.WebRootPath ?? Path.Combine(_env.ContentRootPath, "wwwroot");
-            var uploads = Path.Combine(webRoot, "uploads", foldername);
+            var uploads = Path.Combine(UploadsRoot, foldername);
             Directory.CreateDirectory(uploads);
 
             var fileName = $"{Guid.NewGuid()}{ext}";
@@ -33,30 +26,60 @@ namespace Church.API.Services.Implementations
             await using var stream = File.Create(fullPath);
             await file.CopyToAsync(stream, ct);
 
-            // key saved in DB
+            // key saved in DB: "{folder}/{guid}.ext"
             return $"{foldername}/{fileName}";
         }
 
         public string GetPublicUrl(string key)
         {
-            var req = _http.HttpContext!.Request;
-            return $"{req.Scheme}://{req.Host}/uploads/{key}";
+            // Relative path, same contract as servant uploads. Clients join this to the
+            // active API host. An absolute URL built from Request.Scheme/Host is http
+            // behind Azure TLS termination and points at the wrong host after a move.
+            var normalized = (key ?? string.Empty).Replace('\\', '/').TrimStart('/');
+            return $"/uploads/{normalized}";
         }
 
         public Task DeleteAsync(string key, CancellationToken ct = default)
         {
-            var webRoot = _env.WebRootPath ?? Path.Combine(_env.ContentRootPath, "wwwroot");
-            var uploadsRoot = Path.GetFullPath(Path.Combine(webRoot, "uploads"));
+            if (string.IsNullOrWhiteSpace(key))
+                return Task.CompletedTask;
+
+            TryDeleteUnder(UploadsRoot, key);
+
+            var legacy = Path.Combine(LegacyWebRoot, "uploads");
+            if (!PathsEqual(legacy, UploadsRoot))
+                TryDeleteUnder(legacy, key);
+
+            return Task.CompletedTask;
+        }
+
+        private string UploadsRoot =>
+            UploadStorageLocation.ResolveRoot(_env.WebRootPath, _env.ContentRootPath);
+
+        private string LegacyWebRoot =>
+            _env.WebRootPath ?? Path.Combine(_env.ContentRootPath, "wwwroot");
+
+        private static void TryDeleteUnder(string uploadsRoot, string key)
+        {
+            var root = Path.GetFullPath(uploadsRoot);
             var fullPath = Path.GetFullPath(
-                Path.Combine(uploadsRoot, key.Replace("/", Path.DirectorySeparatorChar.ToString())));
+                Path.Combine(root, key.Replace("/", Path.DirectorySeparatorChar.ToString()).Replace("\\", Path.DirectorySeparatorChar.ToString())));
 
             // Containment check: a key holding "../" segments would otherwise delete arbitrary
             // files outside the uploads directory.
-            if (!fullPath.StartsWith(uploadsRoot + Path.DirectorySeparatorChar, StringComparison.Ordinal))
-                return Task.CompletedTask;
+            var prefix = root.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)
+                + Path.DirectorySeparatorChar;
+            if (!fullPath.StartsWith(prefix, StringComparison.Ordinal))
+                return;
 
-            if (File.Exists(fullPath)) File.Delete(fullPath);
-            return Task.CompletedTask;
+            if (File.Exists(fullPath))
+                File.Delete(fullPath);
         }
+
+        private static bool PathsEqual(string left, string right) =>
+            string.Equals(
+                Path.GetFullPath(left).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar),
+                Path.GetFullPath(right).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar),
+                StringComparison.OrdinalIgnoreCase);
     }
 }

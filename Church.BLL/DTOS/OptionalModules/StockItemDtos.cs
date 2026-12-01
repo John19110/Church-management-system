@@ -8,6 +8,7 @@ namespace Church.BLL.DTOS.OptionalModules
         public string? Description { get; set; }
         public string? DescriptionAr { get; set; }
         public int Amount { get; set; }
+        public string? ImageFileName { get; set; }
         public string? ImageUrl { get; set; }
         public DateTime CreatedAtUtc { get; set; }
         public DateTime? UpdatedAtUtc { get; set; }
